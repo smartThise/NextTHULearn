@@ -1,0 +1,7 @@
+node_modules/
+dist/
+test-output/
+build/
+.DS_Store
+._*
+*.xpi

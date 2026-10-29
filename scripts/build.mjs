@@ -1,0 +1,13 @@
+import {build} from 'esbuild';
+import {execFileSync} from 'node:child_process';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+process.chdir(root);
+execFileSync(process.execPath,['generate-assets.mjs'],{stdio:'inherit'});
+mkdirSync('extension',{recursive:true});
+mkdirSync('build',{recursive:true});
+const result=await build({entryPoints:['src/content.ts'],bundle:true,platform:'browser',format:'iife',target:['firefox115','chrome110'],loader:{'.css':'text'},outfile:'extension/content.js',metafile:true,logLevel:'info'});
+writeFileSync('build/meta.json',JSON.stringify(result.metafile,null,2)+'\n');
+const manifest=JSON.parse(readFileSync('manifest.json','utf8'));
+console.log(`Built ${manifest.name} ${manifest.version}`);

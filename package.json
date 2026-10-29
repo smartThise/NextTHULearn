@@ -1,0 +1,24 @@
+{
+  "name": "nextthulearn",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "OneTHU learning workspace for learn.tsinghua.edu.cn",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --import tsx test/core.mts",
+    "test:browser": "node test/browser.cjs",
+    "typecheck": "tsc --noEmit --module esnext --target es2022 --moduleResolution bundler --lib es2023,dom --skipLibCheck src/assets.d.ts src/content.ts",
+    "pack": "npm run build && python3 scripts/package.py"
+  },
+  "dependencies": {
+    "aes-js": "3.1.2",
+    "sm-crypto": "0.5.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "playwright": "1.60.0"
+  }
+}

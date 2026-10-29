@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/smartThise/OneTHU",
+  "commit": "47aba55c0d1b1a90f5d1be1792c18c1706cc59c9",
+  "files": {
+    "packages/core/src/crypto/webvpn.ts": "1f40cfc1505e5e4e6c40c3b674fa5ef814f6d0a5209fb88ab9be5a46669dde6b",
+    "packages/core/src/http.ts": "40236b13915655e6de78455f19e1119653d3d9284e776748b5dd13e73527a1be",
+    "packages/core/src/crypto/sm2.ts": "2aedf7adc839ac08767a33517954ae1f654a3e34efbc80237a56c41e0181d528",
+    "packages/core/src/learn/urls.ts": "387907341a7d1895be9e7f391ff75bc6bf6d8596957a729b089429aea3c97f1d",
+    "packages/core/src/learn/pagination.ts": "68be2fb31b05ca30e2965f838dfd5ecfeb5fad192bdb2d784b8e9c3ce8e18acf",
+    "packages/core/src/info/htmltext.ts": "0339885d724a56450dcf58f151c42f61b7e2dbf720db12fd5d0ac4fd8a77c8e5",
+    "packages/core/src/learn/time.ts": "6c2fa0f885e04df7fc67e3f5c76860c746a686c338e34b3a0cbeb951d61bffec",
+    "packages/core/src/learn/attachmentName.ts": "e9a9172e22c8e3f7fdc582c1866526d182fe53fb23ea0122e9363d5e469ef1eb",
+    "packages/core/src/learn/client.ts": "19853f6c777480322cc3060d5d32f2a4179576cc81b5b30834ab1f62dcb3b730",
+    "packages/core/src/learn/types.ts": "74d613e4cc5888372779eaccadac8f95c817e323e228aeb134b9844b78a0dbae",
+    "packages/core/src/exthw/types.ts": "91c1e4d7303197e14a80220fb920bac5f5b6791be24d818b0a04e5ceab72e22c",
+    "packages/gui/src/components/icons.tsx": "76d9b6acb98a3e0fd36b0cf929b80fdeb3a97a13b4c892b6ec524aa481361583",
+    "apps/desktop/src/components/BrandLogo.tsx": "036934c3ba26a6b419cbcb1a035a51b49bb9e56b16a35bc59e134ff5162d4ffe",
+    "apps/desktop/src/styles/global.css": "d787655b2a455c5e1224568fa43d75467f345e90a615bb7123f882470073a235",
+    "LICENSE": "9599cff777cc0c83409eff52dc380b44bc58eecffd4b7d1c44b09fdf0bfbc5b3",
+    "LICENSES/THIRD-PARTY.md": "64c8bc9fa62581cf96cf2b57f453ac9d9d14884aad1b0073c0892fe998f53c87"
+  }
+}
