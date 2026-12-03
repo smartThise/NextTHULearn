@@ -11,7 +11,7 @@ out.mkdir(exist_ok=True)
 def archive(path, files):
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for item in sorted(set(files)):
-            entry = zipfile.ZipInfo(item.as_posix(), (2026, 10, 29, 0, 0, 0))
+            entry = zipfile.ZipInfo(item.as_posix(), (1980, 1, 1, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
             entry.external_attr = 0o100644 << 16
             z.writestr(entry, (root / item).read_bytes())

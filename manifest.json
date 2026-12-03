@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "OneTHU NextTHULearn",
-  "version": "0.2.1",
-  "description": "以 OneTHU 石墨风格浏览网络学堂。",
+  "version": "0.3.0",
+  "description": "以 OneTHU Tahoe 液态玻璃设计体系浏览网络学堂。",
   "content_scripts": [
     {
       "matches": [
