@@ -29,7 +29,10 @@ for(const size of [{width:1600,height:1000},{width:390,height:844}]){
   }
   if(p.includes('pageListXsbyYgq'))return json({object:{aaData:cid==='c1'?[{ggid:'n2',bt:'往期通知',ggnr:Buffer.from('<p>过期通知正文</p>').toString('base64'),fbsjStr:'2025-10-20',wlkcid:'c1',sfyd:'是'}]:[],iTotalRecords:cid==='c1'?1:0}});
   if(p.includes('pageListXsbyWgq'))return json({object:{aaData:cid==='c1'?[{ggid:'n1',bt:'课程通知',ggnr:Buffer.from('<p>重要通知正文</p>').toString('base64'),fbsjStr:'2026-10-20',wlkcid:'c1',sfyd:'否'}]:[],iTotalRecords:cid==='c1'?1:0}});
-  if(p.includes('kjxxbByWlkcid'))return json({object:cid==='c1'?[{wjid:'f1',bt:'课件第一讲',wjlx:'pdf',scsj:'2026-10-20'}]:[]});
+  if(p.includes('kjxxbByWlkcid'))return json({object:cid==='c1'?[
+    {wjid:'f1',bt:'课件第一讲',wjlx:'pdf',scsj:'2026-10-20'},
+    {wjid:'f2',bt:'课堂演示',wjlx:'pptx',scsj:'2026-10-19'}
+  ]:[{wjid:'f3',bt:'讲义',wjlx:'pdf',scsj:'2026-10-18'}]});
   if(p.includes('downloadFile'))return route.fulfill({contentType:'application/pdf',body:'%PDF-1.4\n%%EOF'});
   if(p.endsWith('/detail'))return json({msg:'<p>请完成作业正文。<img src="x" onerror="alert(1)"><script>alert(2)</script></p>'});
   if(p.includes('/tijiao')||p.includes('/viewCj'))return web('<html><body><div class="c55">作业正文</div><textarea name="zynr"></textarea><div class="list fujian clearfix"><a href="/b/wlxt/kczy/zy/student/downloadFile?wjid=att1">教师附件.pdf</a></div></body></html>');
@@ -62,7 +65,33 @@ for(const size of [{width:1600,height:1000},{width:390,height:844}]){
  await root.locator('#homework-form [type=submit]').click();await root.getByText('模拟拒绝：请核对附件').waitFor();assert.equal(writes,1);assert.match(await root.locator('#hw-content').innerText(),/模拟提交内容/);await root.locator('#homework-form [type=submit]').click();await root.getByText('作业已提交，已核对学校状态').waitFor();assert.equal(writes,2);assert.match(posted[0],/answer.txt/);assert.match(posted[0],/xszyid/);
  page.on('dialog',d=>d.accept());await root.locator('[data-action=close-detail]').click();
  await root.locator('[data-view=notices]').click();await root.locator('[data-filter=expired]').click();await root.getByText('往期通知',{exact:true}).waitFor();await root.locator('[data-filter=all]').click();await root.locator('[data-open=notices]').click();await root.getByText('重要通知正文').waitFor();assert.equal(await root.locator('.attachment').count(),1);await root.locator('[data-action=close-detail]').click();
- await root.locator('[data-view=files]').click();await root.locator('[data-open=files]').click();await root.locator('.attachment').waitFor();assert.match(await root.locator('.attachment').getAttribute('href'),/_csrf=test-token/);await root.locator('[data-action=preview-file]').click();await root.locator('.file-preview').waitFor();assert.match(await root.locator('.file-preview').getAttribute('src'),/^blob:/);await root.locator('[data-action=close-detail]').click();
+ await root.locator('[data-view=files]').click();await root.locator('[data-open=files][data-id=f1]').click();await root.locator('.attachment').waitFor();assert.match(await root.locator('.attachment').getAttribute('href'),/_csrf=test-token/);await root.locator('[data-action=preview-file]').click();await root.locator('.file-preview').waitFor();assert.match(await root.locator('.file-preview').getAttribute('src'),/^blob:/);await root.locator('[data-action=close-detail]').click();
+ const zipButton=root.locator('[data-action=download-zip]');
+ const selectVisible=root.locator('#select-visible');
+ async function downloadFiles(){
+   const [download]=await Promise.all([page.waitForEvent('download'),zipButton.click()]);
+   const data=fs.readFileSync(await download.path());
+   assert.equal(data.subarray(0,2).toString(),'PK');
+   return data;
+ }
+ await root.locator('#resource-course').selectOption('c1');
+ assert.match(await zipButton.innerText(),/下载全部（2）/);
+ const courseZip=await downloadFiles();
+ assert.ok(courseZip.includes('课件第一讲.pdf')&&courseZip.includes('课堂演示.pptx'));
+ assert.ok(!courseZip.includes('讲义.pdf'));
+ await root.locator('[data-filter=slides]').click();
+ assert.match(await zipButton.innerText(),/下载筛选结果（1）/);
+ await selectVisible.check();
+ await root.locator('[data-filter=all]').click();
+ assert.ok(await selectVisible.evaluate(el=>el.indeterminate));
+ await root.locator('#resource-course').selectOption('c2');
+ await root.locator('[data-file-index]').check();
+ assert.match(await zipButton.innerText(),/下载所选（2）/);
+ const selectedZip=await downloadFiles();
+ assert.ok(selectedZip.includes('数据结构/课堂演示.pptx')&&selectedZip.includes('线性代数/讲义.pdf'));
+ assert.ok(!selectedZip.includes('课件第一讲.pdf'));
+ await root.locator('[data-action=clear-selection]').click();
+ assert.equal(await root.locator('[data-file-index]:checked').count(),0);
  await root.locator('[data-view=courses]').click();await root.locator('[data-action=forum]').first().click();await root.getByText('第一个讨论',{exact:true}).waitFor();await root.locator('[data-action=thread]').click();await root.getByText('讨论正文',{exact:true}).waitFor();await root.locator('#reply-content').fill('模拟回复');await root.locator('#reply-form [type=submit]').click();await root.getByText('回复已发送').waitFor();assert.equal(writes,3);await root.locator('[data-action=close-detail]').click();
  await root.locator('[data-section=courses][data-cid=c1]').first().click();await root.locator('[data-course-tab=questionnaires]').click();await root.locator('#native-frame').waitFor();assert.match(await root.locator('#native-frame').getAttribute('src'),/beforePageList_wks/);await page.frameLocator('#native-frame').locator('form').waitFor();const native=page.frames().find(f=>f!==page.mainFrame()&&f.url().includes('beforePageList_wks'));await native.locator('form').waitFor();await native.addScriptTag({path:bundle});assert.equal(await native.locator('#banner').isVisible(),false);assert.equal(await native.locator('.navlef').isVisible(),false);assert.equal(await native.evaluate(()=>Math.abs(document.querySelector('#content').getBoundingClientRect().width-document.body.getBoundingClientRect().width)<2),true);
  await page.reload();await page.addScriptTag({path:bundle});await root.locator('#native-frame').waitFor();assert.match(await root.locator('#native-frame').getAttribute('src'),/beforePageList_wks/);
