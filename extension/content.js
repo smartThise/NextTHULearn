@@ -37,8 +37,8 @@
           if (!checkInt(arrayish.length)) {
             return false;
           }
-          for (var i = 0; i < arrayish.length; i++) {
-            if (!checkInt(arrayish[i]) || arrayish[i] < 0 || arrayish[i] > 255) {
+          for (var i2 = 0; i2 < arrayish.length; i2++) {
+            if (!checkInt(arrayish[i2]) || arrayish[i2] < 0 || arrayish[i2] > 255) {
               return false;
             }
           }
@@ -81,13 +81,13 @@
         }
         var convertUtf8 = /* @__PURE__ */ (function() {
           function toBytes(text2) {
-            var result = [], i = 0;
+            var result = [], i2 = 0;
             text2 = encodeURI(text2);
-            while (i < text2.length) {
-              var c = text2.charCodeAt(i++);
+            while (i2 < text2.length) {
+              var c = text2.charCodeAt(i2++);
               if (c === 37) {
-                result.push(parseInt(text2.substr(i, 2), 16));
-                i += 2;
+                result.push(parseInt(text2.substr(i2, 2), 16));
+                i2 += 2;
               } else {
                 result.push(c);
               }
@@ -95,18 +95,18 @@
             return coerceArray(result);
           }
           function fromBytes(bytes) {
-            var result = [], i = 0;
-            while (i < bytes.length) {
-              var c = bytes[i];
+            var result = [], i2 = 0;
+            while (i2 < bytes.length) {
+              var c = bytes[i2];
               if (c < 128) {
                 result.push(String.fromCharCode(c));
-                i++;
+                i2++;
               } else if (c > 191 && c < 224) {
-                result.push(String.fromCharCode((c & 31) << 6 | bytes[i + 1] & 63));
-                i += 2;
+                result.push(String.fromCharCode((c & 31) << 6 | bytes[i2 + 1] & 63));
+                i2 += 2;
               } else {
-                result.push(String.fromCharCode((c & 15) << 12 | (bytes[i + 1] & 63) << 6 | bytes[i + 2] & 63));
-                i += 3;
+                result.push(String.fromCharCode((c & 15) << 12 | (bytes[i2 + 1] & 63) << 6 | bytes[i2 + 2] & 63));
+                i2 += 3;
               }
             }
             return result.join("");
@@ -119,17 +119,17 @@
         var convertHex = /* @__PURE__ */ (function() {
           function toBytes(text2) {
             var result = [];
-            for (var i = 0; i < text2.length; i += 2) {
-              result.push(parseInt(text2.substr(i, 2), 16));
+            for (var i2 = 0; i2 < text2.length; i2 += 2) {
+              result.push(parseInt(text2.substr(i2, 2), 16));
             }
             return result;
           }
           var Hex = "0123456789abcdef";
           function fromBytes(bytes) {
             var result = [];
-            for (var i = 0; i < bytes.length; i++) {
-              var v = bytes[i];
-              result.push(Hex[(v & 240) >> 4] + Hex[v & 15]);
+            for (var i2 = 0; i2 < bytes.length; i2++) {
+              var v2 = bytes[i2];
+              result.push(Hex[(v2 & 240) >> 4] + Hex[v2 & 15]);
             }
             return result.join("");
           }
@@ -140,7 +140,7 @@
         })();
         var numberOfRounds = { 16: 10, 24: 12, 32: 14 };
         var rcon = [1, 2, 4, 8, 16, 32, 64, 128, 27, 54, 108, 216, 171, 77, 154, 47, 94, 188, 99, 198, 151, 53, 106, 212, 179, 125, 250, 239, 197, 145];
-        var S = [99, 124, 119, 123, 242, 107, 111, 197, 48, 1, 103, 43, 254, 215, 171, 118, 202, 130, 201, 125, 250, 89, 71, 240, 173, 212, 162, 175, 156, 164, 114, 192, 183, 253, 147, 38, 54, 63, 247, 204, 52, 165, 229, 241, 113, 216, 49, 21, 4, 199, 35, 195, 24, 150, 5, 154, 7, 18, 128, 226, 235, 39, 178, 117, 9, 131, 44, 26, 27, 110, 90, 160, 82, 59, 214, 179, 41, 227, 47, 132, 83, 209, 0, 237, 32, 252, 177, 91, 106, 203, 190, 57, 74, 76, 88, 207, 208, 239, 170, 251, 67, 77, 51, 133, 69, 249, 2, 127, 80, 60, 159, 168, 81, 163, 64, 143, 146, 157, 56, 245, 188, 182, 218, 33, 16, 255, 243, 210, 205, 12, 19, 236, 95, 151, 68, 23, 196, 167, 126, 61, 100, 93, 25, 115, 96, 129, 79, 220, 34, 42, 144, 136, 70, 238, 184, 20, 222, 94, 11, 219, 224, 50, 58, 10, 73, 6, 36, 92, 194, 211, 172, 98, 145, 149, 228, 121, 231, 200, 55, 109, 141, 213, 78, 169, 108, 86, 244, 234, 101, 122, 174, 8, 186, 120, 37, 46, 28, 166, 180, 198, 232, 221, 116, 31, 75, 189, 139, 138, 112, 62, 181, 102, 72, 3, 246, 14, 97, 53, 87, 185, 134, 193, 29, 158, 225, 248, 152, 17, 105, 217, 142, 148, 155, 30, 135, 233, 206, 85, 40, 223, 140, 161, 137, 13, 191, 230, 66, 104, 65, 153, 45, 15, 176, 84, 187, 22];
+        var S2 = [99, 124, 119, 123, 242, 107, 111, 197, 48, 1, 103, 43, 254, 215, 171, 118, 202, 130, 201, 125, 250, 89, 71, 240, 173, 212, 162, 175, 156, 164, 114, 192, 183, 253, 147, 38, 54, 63, 247, 204, 52, 165, 229, 241, 113, 216, 49, 21, 4, 199, 35, 195, 24, 150, 5, 154, 7, 18, 128, 226, 235, 39, 178, 117, 9, 131, 44, 26, 27, 110, 90, 160, 82, 59, 214, 179, 41, 227, 47, 132, 83, 209, 0, 237, 32, 252, 177, 91, 106, 203, 190, 57, 74, 76, 88, 207, 208, 239, 170, 251, 67, 77, 51, 133, 69, 249, 2, 127, 80, 60, 159, 168, 81, 163, 64, 143, 146, 157, 56, 245, 188, 182, 218, 33, 16, 255, 243, 210, 205, 12, 19, 236, 95, 151, 68, 23, 196, 167, 126, 61, 100, 93, 25, 115, 96, 129, 79, 220, 34, 42, 144, 136, 70, 238, 184, 20, 222, 94, 11, 219, 224, 50, 58, 10, 73, 6, 36, 92, 194, 211, 172, 98, 145, 149, 228, 121, 231, 200, 55, 109, 141, 213, 78, 169, 108, 86, 244, 234, 101, 122, 174, 8, 186, 120, 37, 46, 28, 166, 180, 198, 232, 221, 116, 31, 75, 189, 139, 138, 112, 62, 181, 102, 72, 3, 246, 14, 97, 53, 87, 185, 134, 193, 29, 158, 225, 248, 152, 17, 105, 217, 142, 148, 155, 30, 135, 233, 206, 85, 40, 223, 140, 161, 137, 13, 191, 230, 66, 104, 65, 153, 45, 15, 176, 84, 187, 22];
         var Si = [82, 9, 106, 213, 48, 54, 165, 56, 191, 64, 163, 158, 129, 243, 215, 251, 124, 227, 57, 130, 155, 47, 255, 135, 52, 142, 67, 68, 196, 222, 233, 203, 84, 123, 148, 50, 166, 194, 35, 61, 238, 76, 149, 11, 66, 250, 195, 78, 8, 46, 161, 102, 40, 217, 36, 178, 118, 91, 162, 73, 109, 139, 209, 37, 114, 248, 246, 100, 134, 104, 152, 22, 212, 164, 92, 204, 93, 101, 182, 146, 108, 112, 72, 80, 253, 237, 185, 218, 94, 21, 70, 87, 167, 141, 157, 132, 144, 216, 171, 0, 140, 188, 211, 10, 247, 228, 88, 5, 184, 179, 69, 6, 208, 44, 30, 143, 202, 63, 15, 2, 193, 175, 189, 3, 1, 19, 138, 107, 58, 145, 17, 65, 79, 103, 220, 234, 151, 242, 207, 206, 240, 180, 230, 115, 150, 172, 116, 34, 231, 173, 53, 133, 226, 249, 55, 232, 28, 117, 223, 110, 71, 241, 26, 113, 29, 41, 197, 137, 111, 183, 98, 14, 170, 24, 190, 27, 252, 86, 62, 75, 198, 210, 121, 32, 154, 219, 192, 254, 120, 205, 90, 244, 31, 221, 168, 51, 136, 7, 199, 49, 177, 18, 16, 89, 39, 128, 236, 95, 96, 81, 127, 169, 25, 181, 74, 13, 45, 229, 122, 159, 147, 201, 156, 239, 160, 224, 59, 77, 174, 42, 245, 176, 200, 235, 187, 60, 131, 83, 153, 97, 23, 43, 4, 126, 186, 119, 214, 38, 225, 105, 20, 99, 85, 33, 12, 125];
         var T1 = [3328402341, 4168907908, 4000806809, 4135287693, 4294111757, 3597364157, 3731845041, 2445657428, 1613770832, 33620227, 3462883241, 1445669757, 3892248089, 3050821474, 1303096294, 3967186586, 2412431941, 528646813, 2311702848, 4202528135, 4026202645, 2992200171, 2387036105, 4226871307, 1101901292, 3017069671, 1604494077, 1169141738, 597466303, 1403299063, 3832705686, 2613100635, 1974974402, 3791519004, 1033081774, 1277568618, 1815492186, 2118074177, 4126668546, 2211236943, 1748251740, 1369810420, 3521504564, 4193382664, 3799085459, 2883115123, 1647391059, 706024767, 134480908, 2512897874, 1176707941, 2646852446, 806885416, 932615841, 168101135, 798661301, 235341577, 605164086, 461406363, 3756188221, 3454790438, 1311188841, 2142417613, 3933566367, 302582043, 495158174, 1479289972, 874125870, 907746093, 3698224818, 3025820398, 1537253627, 2756858614, 1983593293, 3084310113, 2108928974, 1378429307, 3722699582, 1580150641, 327451799, 2790478837, 3117535592, 0, 3253595436, 1075847264, 3825007647, 2041688520, 3059440621, 3563743934, 2378943302, 1740553945, 1916352843, 2487896798, 2555137236, 2958579944, 2244988746, 3151024235, 3320835882, 1336584933, 3992714006, 2252555205, 2588757463, 1714631509, 293963156, 2319795663, 3925473552, 67240454, 4269768577, 2689618160, 2017213508, 631218106, 1269344483, 2723238387, 1571005438, 2151694528, 93294474, 1066570413, 563977660, 1882732616, 4059428100, 1673313503, 2008463041, 2950355573, 1109467491, 537923632, 3858759450, 4260623118, 3218264685, 2177748300, 403442708, 638784309, 3287084079, 3193921505, 899127202, 2286175436, 773265209, 2479146071, 1437050866, 4236148354, 2050833735, 3362022572, 3126681063, 840505643, 3866325909, 3227541664, 427917720, 2655997905, 2749160575, 1143087718, 1412049534, 999329963, 193497219, 2353415882, 3354324521, 1807268051, 672404540, 2816401017, 3160301282, 369822493, 2916866934, 3688947771, 1681011286, 1949973070, 336202270, 2454276571, 201721354, 1210328172, 3093060836, 2680341085, 3184776046, 1135389935, 3294782118, 965841320, 831886756, 3554993207, 4068047243, 3588745010, 2345191491, 1849112409, 3664604599, 26054028, 2983581028, 2622377682, 1235855840, 3630984372, 2891339514, 4092916743, 3488279077, 3395642799, 4101667470, 1202630377, 268961816, 1874508501, 4034427016, 1243948399, 1546530418, 941366308, 1470539505, 1941222599, 2546386513, 3421038627, 2715671932, 3899946140, 1042226977, 2521517021, 1639824860, 227249030, 260737669, 3765465232, 2084453954, 1907733956, 3429263018, 2420656344, 100860677, 4160157185, 470683154, 3261161891, 1781871967, 2924959737, 1773779408, 394692241, 2579611992, 974986535, 664706745, 3655459128, 3958962195, 731420851, 571543859, 3530123707, 2849626480, 126783113, 865375399, 765172662, 1008606754, 361203602, 3387549984, 2278477385, 2857719295, 1344809080, 2782912378, 59542671, 1503764984, 160008576, 437062935, 1707065306, 3622233649, 2218934982, 3496503480, 2185314755, 697932208, 1512910199, 504303377, 2075177163, 2824099068, 1841019862, 739644986];
         var T2 = [2781242211, 2230877308, 2582542199, 2381740923, 234877682, 3184946027, 2984144751, 1418839493, 1348481072, 50462977, 2848876391, 2102799147, 434634494, 1656084439, 3863849899, 2599188086, 1167051466, 2636087938, 1082771913, 2281340285, 368048890, 3954334041, 3381544775, 201060592, 3963727277, 1739838676, 4250903202, 3930435503, 3206782108, 4149453988, 2531553906, 1536934080, 3262494647, 484572669, 2923271059, 1783375398, 1517041206, 1098792767, 49674231, 1334037708, 1550332980, 4098991525, 886171109, 150598129, 2481090929, 1940642008, 1398944049, 1059722517, 201851908, 1385547719, 1699095331, 1587397571, 674240536, 2704774806, 252314885, 3039795866, 151914247, 908333586, 2602270848, 1038082786, 651029483, 1766729511, 3447698098, 2682942837, 454166793, 2652734339, 1951935532, 775166490, 758520603, 3000790638, 4004797018, 4217086112, 4137964114, 1299594043, 1639438038, 3464344499, 2068982057, 1054729187, 1901997871, 2534638724, 4121318227, 1757008337, 0, 750906861, 1614815264, 535035132, 3363418545, 3988151131, 3201591914, 1183697867, 3647454910, 1265776953, 3734260298, 3566750796, 3903871064, 1250283471, 1807470800, 717615087, 3847203498, 384695291, 3313910595, 3617213773, 1432761139, 2484176261, 3481945413, 283769337, 100925954, 2180939647, 4037038160, 1148730428, 3123027871, 3813386408, 4087501137, 4267549603, 3229630528, 2315620239, 2906624658, 3156319645, 1215313976, 82966005, 3747855548, 3245848246, 1974459098, 1665278241, 807407632, 451280895, 251524083, 1841287890, 1283575245, 337120268, 891687699, 801369324, 3787349855, 2721421207, 3431482436, 959321879, 1469301956, 4065699751, 2197585534, 1199193405, 2898814052, 3887750493, 724703513, 2514908019, 2696962144, 2551808385, 3516813135, 2141445340, 1715741218, 2119445034, 2872807568, 2198571144, 3398190662, 700968686, 3547052216, 1009259540, 2041044702, 3803995742, 487983883, 1991105499, 1004265696, 1449407026, 1316239930, 504629770, 3683797321, 168560134, 1816667172, 3837287516, 1570751170, 1857934291, 4014189740, 2797888098, 2822345105, 2754712981, 936633572, 2347923833, 852879335, 1133234376, 1500395319, 3084545389, 2348912013, 1689376213, 3533459022, 3762923945, 3034082412, 4205598294, 133428468, 634383082, 2949277029, 2398386810, 3913789102, 403703816, 3580869306, 2297460856, 1867130149, 1918643758, 607656988, 4049053350, 3346248884, 1368901318, 600565992, 2090982877, 2632479860, 557719327, 3717614411, 3697393085, 2249034635, 2232388234, 2430627952, 1115438654, 3295786421, 2865522278, 3633334344, 84280067, 33027830, 303828494, 2747425121, 1600795957, 4188952407, 3496589753, 2434238086, 1486471617, 658119965, 3106381470, 953803233, 334231800, 3005978776, 857870609, 3151128937, 1890179545, 2298973838, 2805175444, 3056442267, 574365214, 2450884487, 550103529, 1233637070, 4289353045, 2018519080, 2057691103, 2399374476, 4166623649, 2148108681, 387583245, 3664101311, 836232934, 3330556482, 3100665960, 3280093505, 2955516313, 2002398509, 287182607, 3413881008, 4238890068, 3597515707, 975967766];
@@ -156,9 +156,9 @@
         var U4 = [0, 151849742, 303699484, 454499602, 607398968, 758720310, 908999204, 1059270954, 1214797936, 1097159550, 1517440620, 1400849762, 1817998408, 1699839814, 2118541908, 2001430874, 2429595872, 2581445614, 2194319100, 2345119218, 3034881240, 3186202582, 2801699524, 2951971274, 3635996816, 3518358430, 3399679628, 3283088770, 4237083816, 4118925222, 4002861748, 3885750714, 1002142683, 850817237, 698445255, 548169417, 529487843, 377642221, 227885567, 77089521, 1943217067, 2061379749, 1640576439, 1757691577, 1474760595, 1592394909, 1174215055, 1290801793, 2875968315, 2724642869, 3111247143, 2960971305, 2405426947, 2253581325, 2638606623, 2487810577, 3808662347, 3926825029, 4044981591, 4162096729, 3342319475, 3459953789, 3576539503, 3693126241, 1986918061, 2137062819, 1685577905, 1836772287, 1381620373, 1532285339, 1078185097, 1229899655, 1040559837, 923313619, 740276417, 621982671, 439452389, 322734571, 137073913, 19308535, 3871163981, 4021308739, 4104605777, 4255800159, 3263785589, 3414450555, 3499326569, 3651041127, 2933202493, 2815956275, 3167684641, 3049390895, 2330014213, 2213296395, 2566595609, 2448830231, 1305906550, 1155237496, 1607244650, 1455525988, 1776460110, 1626319424, 2079897426, 1928707164, 96392454, 213114376, 396673818, 514443284, 562755902, 679998e3, 865136418, 983426092, 3708173718, 3557504664, 3474729866, 3323011204, 4180808110, 4030667424, 3945269170, 3794078908, 2507040230, 2623762152, 2272556026, 2390325492, 2975484382, 3092726480, 2738905026, 2857194700, 3973773121, 3856137295, 4274053469, 4157467219, 3371096953, 3252932727, 3673476453, 3556361835, 2763173681, 2915017791, 3064510765, 3215307299, 2156299017, 2307622919, 2459735317, 2610011675, 2081048481, 1963412655, 1846563261, 1729977011, 1480485785, 1362321559, 1243905413, 1126790795, 878845905, 1030690015, 645401037, 796197571, 274084841, 425408743, 38544885, 188821243, 3613494426, 3731654548, 3313212038, 3430322568, 4082475170, 4200115116, 3780097726, 3896688048, 2668221674, 2516901860, 2366882550, 2216610296, 3141400786, 2989552604, 2837966542, 2687165888, 1202797690, 1320957812, 1437280870, 1554391400, 1669664834, 1787304780, 1906247262, 2022837584, 265905162, 114585348, 499347990, 349075736, 736970802, 585122620, 972512814, 821712160, 2595684844, 2478443234, 2293045232, 2174754046, 3196267988, 3079546586, 2895723464, 2777952454, 3537852828, 3687994002, 3234156416, 3385345166, 4142626212, 4293295786, 3841024952, 3992742070, 174567692, 57326082, 410887952, 292596766, 777231668, 660510266, 1011452712, 893681702, 1108339068, 1258480242, 1343618912, 1494807662, 1715193156, 1865862730, 1948373848, 2100090966, 2701949495, 2818666809, 3004591147, 3122358053, 2235061775, 2352307457, 2535604243, 2653899549, 3915653703, 3764988233, 4219352155, 4067639125, 3444575871, 3294430577, 3746175075, 3594982253, 836553431, 953270745, 600235211, 718002117, 367585007, 484830689, 133361907, 251657213, 2041877159, 1891211689, 1806599355, 1654886325, 1568718495, 1418573201, 1335535747, 1184342925];
         function convertToInt32(bytes) {
           var result = [];
-          for (var i = 0; i < bytes.length; i += 4) {
+          for (var i2 = 0; i2 < bytes.length; i2 += 4) {
             result.push(
-              bytes[i] << 24 | bytes[i + 1] << 16 | bytes[i + 2] << 8 | bytes[i + 3]
+              bytes[i2] << 24 | bytes[i2 + 1] << 16 | bytes[i2 + 2] << 8 | bytes[i2 + 3]
             );
           }
           return result;
@@ -179,7 +179,7 @@
           }
           this._Ke = [];
           this._Kd = [];
-          for (var i = 0; i <= rounds; i++) {
+          for (var i2 = 0; i2 <= rounds; i2++) {
             this._Ke.push([0, 0, 0, 0]);
             this._Kd.push([0, 0, 0, 0]);
           }
@@ -187,44 +187,44 @@
           var KC = this.key.length / 4;
           var tk = convertToInt32(this.key);
           var index;
-          for (var i = 0; i < KC; i++) {
-            index = i >> 2;
-            this._Ke[index][i % 4] = tk[i];
-            this._Kd[rounds - index][i % 4] = tk[i];
+          for (var i2 = 0; i2 < KC; i2++) {
+            index = i2 >> 2;
+            this._Ke[index][i2 % 4] = tk[i2];
+            this._Kd[rounds - index][i2 % 4] = tk[i2];
           }
           var rconpointer = 0;
-          var t = KC, tt;
-          while (t < roundKeyCount) {
+          var t2 = KC, tt;
+          while (t2 < roundKeyCount) {
             tt = tk[KC - 1];
-            tk[0] ^= S[tt >> 16 & 255] << 24 ^ S[tt >> 8 & 255] << 16 ^ S[tt & 255] << 8 ^ S[tt >> 24 & 255] ^ rcon[rconpointer] << 24;
+            tk[0] ^= S2[tt >> 16 & 255] << 24 ^ S2[tt >> 8 & 255] << 16 ^ S2[tt & 255] << 8 ^ S2[tt >> 24 & 255] ^ rcon[rconpointer] << 24;
             rconpointer += 1;
             if (KC != 8) {
-              for (var i = 1; i < KC; i++) {
-                tk[i] ^= tk[i - 1];
+              for (var i2 = 1; i2 < KC; i2++) {
+                tk[i2] ^= tk[i2 - 1];
               }
             } else {
-              for (var i = 1; i < KC / 2; i++) {
-                tk[i] ^= tk[i - 1];
+              for (var i2 = 1; i2 < KC / 2; i2++) {
+                tk[i2] ^= tk[i2 - 1];
               }
               tt = tk[KC / 2 - 1];
-              tk[KC / 2] ^= S[tt & 255] ^ S[tt >> 8 & 255] << 8 ^ S[tt >> 16 & 255] << 16 ^ S[tt >> 24 & 255] << 24;
-              for (var i = KC / 2 + 1; i < KC; i++) {
-                tk[i] ^= tk[i - 1];
+              tk[KC / 2] ^= S2[tt & 255] ^ S2[tt >> 8 & 255] << 8 ^ S2[tt >> 16 & 255] << 16 ^ S2[tt >> 24 & 255] << 24;
+              for (var i2 = KC / 2 + 1; i2 < KC; i2++) {
+                tk[i2] ^= tk[i2 - 1];
               }
             }
-            var i = 0, r, c;
-            while (i < KC && t < roundKeyCount) {
-              r = t >> 2;
-              c = t % 4;
-              this._Ke[r][c] = tk[i];
-              this._Kd[rounds - r][c] = tk[i++];
-              t++;
+            var i2 = 0, r2, c;
+            while (i2 < KC && t2 < roundKeyCount) {
+              r2 = t2 >> 2;
+              c = t2 % 4;
+              this._Ke[r2][c] = tk[i2];
+              this._Kd[rounds - r2][c] = tk[i2++];
+              t2++;
             }
           }
-          for (var r = 1; r < rounds; r++) {
+          for (var r2 = 1; r2 < rounds; r2++) {
             for (var c = 0; c < 4; c++) {
-              tt = this._Kd[r][c];
-              this._Kd[r][c] = U1[tt >> 24 & 255] ^ U2[tt >> 16 & 255] ^ U3[tt >> 8 & 255] ^ U4[tt & 255];
+              tt = this._Kd[r2][c];
+              this._Kd[r2][c] = U1[tt >> 24 & 255] ^ U2[tt >> 16 & 255] ^ U3[tt >> 8 & 255] ^ U4[tt & 255];
             }
           }
         };
@@ -233,24 +233,24 @@
             throw new Error("invalid plaintext size (must be 16 bytes)");
           }
           var rounds = this._Ke.length - 1;
-          var a = [0, 0, 0, 0];
-          var t = convertToInt32(plaintext);
-          for (var i = 0; i < 4; i++) {
-            t[i] ^= this._Ke[0][i];
+          var a2 = [0, 0, 0, 0];
+          var t2 = convertToInt32(plaintext);
+          for (var i2 = 0; i2 < 4; i2++) {
+            t2[i2] ^= this._Ke[0][i2];
           }
-          for (var r = 1; r < rounds; r++) {
-            for (var i = 0; i < 4; i++) {
-              a[i] = T1[t[i] >> 24 & 255] ^ T2[t[(i + 1) % 4] >> 16 & 255] ^ T3[t[(i + 2) % 4] >> 8 & 255] ^ T4[t[(i + 3) % 4] & 255] ^ this._Ke[r][i];
+          for (var r2 = 1; r2 < rounds; r2++) {
+            for (var i2 = 0; i2 < 4; i2++) {
+              a2[i2] = T1[t2[i2] >> 24 & 255] ^ T2[t2[(i2 + 1) % 4] >> 16 & 255] ^ T3[t2[(i2 + 2) % 4] >> 8 & 255] ^ T4[t2[(i2 + 3) % 4] & 255] ^ this._Ke[r2][i2];
             }
-            t = a.slice();
+            t2 = a2.slice();
           }
           var result = createArray(16), tt;
-          for (var i = 0; i < 4; i++) {
-            tt = this._Ke[rounds][i];
-            result[4 * i] = (S[t[i] >> 24 & 255] ^ tt >> 24) & 255;
-            result[4 * i + 1] = (S[t[(i + 1) % 4] >> 16 & 255] ^ tt >> 16) & 255;
-            result[4 * i + 2] = (S[t[(i + 2) % 4] >> 8 & 255] ^ tt >> 8) & 255;
-            result[4 * i + 3] = (S[t[(i + 3) % 4] & 255] ^ tt) & 255;
+          for (var i2 = 0; i2 < 4; i2++) {
+            tt = this._Ke[rounds][i2];
+            result[4 * i2] = (S2[t2[i2] >> 24 & 255] ^ tt >> 24) & 255;
+            result[4 * i2 + 1] = (S2[t2[(i2 + 1) % 4] >> 16 & 255] ^ tt >> 16) & 255;
+            result[4 * i2 + 2] = (S2[t2[(i2 + 2) % 4] >> 8 & 255] ^ tt >> 8) & 255;
+            result[4 * i2 + 3] = (S2[t2[(i2 + 3) % 4] & 255] ^ tt) & 255;
           }
           return result;
         };
@@ -259,24 +259,24 @@
             throw new Error("invalid ciphertext size (must be 16 bytes)");
           }
           var rounds = this._Kd.length - 1;
-          var a = [0, 0, 0, 0];
-          var t = convertToInt32(ciphertext);
-          for (var i = 0; i < 4; i++) {
-            t[i] ^= this._Kd[0][i];
+          var a2 = [0, 0, 0, 0];
+          var t2 = convertToInt32(ciphertext);
+          for (var i2 = 0; i2 < 4; i2++) {
+            t2[i2] ^= this._Kd[0][i2];
           }
-          for (var r = 1; r < rounds; r++) {
-            for (var i = 0; i < 4; i++) {
-              a[i] = T5[t[i] >> 24 & 255] ^ T6[t[(i + 3) % 4] >> 16 & 255] ^ T7[t[(i + 2) % 4] >> 8 & 255] ^ T8[t[(i + 1) % 4] & 255] ^ this._Kd[r][i];
+          for (var r2 = 1; r2 < rounds; r2++) {
+            for (var i2 = 0; i2 < 4; i2++) {
+              a2[i2] = T5[t2[i2] >> 24 & 255] ^ T6[t2[(i2 + 3) % 4] >> 16 & 255] ^ T7[t2[(i2 + 2) % 4] >> 8 & 255] ^ T8[t2[(i2 + 1) % 4] & 255] ^ this._Kd[r2][i2];
             }
-            t = a.slice();
+            t2 = a2.slice();
           }
           var result = createArray(16), tt;
-          for (var i = 0; i < 4; i++) {
-            tt = this._Kd[rounds][i];
-            result[4 * i] = (Si[t[i] >> 24 & 255] ^ tt >> 24) & 255;
-            result[4 * i + 1] = (Si[t[(i + 3) % 4] >> 16 & 255] ^ tt >> 16) & 255;
-            result[4 * i + 2] = (Si[t[(i + 2) % 4] >> 8 & 255] ^ tt >> 8) & 255;
-            result[4 * i + 3] = (Si[t[(i + 1) % 4] & 255] ^ tt) & 255;
+          for (var i2 = 0; i2 < 4; i2++) {
+            tt = this._Kd[rounds][i2];
+            result[4 * i2] = (Si[t2[i2] >> 24 & 255] ^ tt >> 24) & 255;
+            result[4 * i2 + 1] = (Si[t2[(i2 + 3) % 4] >> 16 & 255] ^ tt >> 16) & 255;
+            result[4 * i2 + 2] = (Si[t2[(i2 + 2) % 4] >> 8 & 255] ^ tt >> 8) & 255;
+            result[4 * i2 + 3] = (Si[t2[(i2 + 1) % 4] & 255] ^ tt) & 255;
           }
           return result;
         };
@@ -295,10 +295,10 @@
           }
           var ciphertext = createArray(plaintext.length);
           var block = createArray(16);
-          for (var i = 0; i < plaintext.length; i += 16) {
-            copyArray(plaintext, block, 0, i, i + 16);
+          for (var i2 = 0; i2 < plaintext.length; i2 += 16) {
+            copyArray(plaintext, block, 0, i2, i2 + 16);
             block = this._aes.encrypt(block);
-            copyArray(block, ciphertext, i);
+            copyArray(block, ciphertext, i2);
           }
           return ciphertext;
         };
@@ -309,10 +309,10 @@
           }
           var plaintext = createArray(ciphertext.length);
           var block = createArray(16);
-          for (var i = 0; i < ciphertext.length; i += 16) {
-            copyArray(ciphertext, block, 0, i, i + 16);
+          for (var i2 = 0; i2 < ciphertext.length; i2 += 16) {
+            copyArray(ciphertext, block, 0, i2, i2 + 16);
             block = this._aes.decrypt(block);
-            copyArray(block, plaintext, i);
+            copyArray(block, plaintext, i2);
           }
           return plaintext;
         };
@@ -337,13 +337,13 @@
           }
           var ciphertext = createArray(plaintext.length);
           var block = createArray(16);
-          for (var i = 0; i < plaintext.length; i += 16) {
-            copyArray(plaintext, block, 0, i, i + 16);
+          for (var i2 = 0; i2 < plaintext.length; i2 += 16) {
+            copyArray(plaintext, block, 0, i2, i2 + 16);
             for (var j = 0; j < 16; j++) {
               block[j] ^= this._lastCipherblock[j];
             }
             this._lastCipherblock = this._aes.encrypt(block);
-            copyArray(this._lastCipherblock, ciphertext, i);
+            copyArray(this._lastCipherblock, ciphertext, i2);
           }
           return ciphertext;
         };
@@ -354,13 +354,13 @@
           }
           var plaintext = createArray(ciphertext.length);
           var block = createArray(16);
-          for (var i = 0; i < ciphertext.length; i += 16) {
-            copyArray(ciphertext, block, 0, i, i + 16);
+          for (var i2 = 0; i2 < ciphertext.length; i2 += 16) {
+            copyArray(ciphertext, block, 0, i2, i2 + 16);
             block = this._aes.decrypt(block);
             for (var j = 0; j < 16; j++) {
-              plaintext[i + j] = block[j] ^ this._lastCipherblock[j];
+              plaintext[i2 + j] = block[j] ^ this._lastCipherblock[j];
             }
-            copyArray(ciphertext, this._lastCipherblock, 0, i, i + 16);
+            copyArray(ciphertext, this._lastCipherblock, 0, i2, i2 + 16);
           }
           return plaintext;
         };
@@ -388,13 +388,13 @@
           }
           var encrypted = coerceArray(plaintext, true);
           var xorSegment;
-          for (var i = 0; i < encrypted.length; i += this.segmentSize) {
+          for (var i2 = 0; i2 < encrypted.length; i2 += this.segmentSize) {
             xorSegment = this._aes.encrypt(this._shiftRegister);
             for (var j = 0; j < this.segmentSize; j++) {
-              encrypted[i + j] ^= xorSegment[j];
+              encrypted[i2 + j] ^= xorSegment[j];
             }
             copyArray(this._shiftRegister, this._shiftRegister, 0, this.segmentSize);
-            copyArray(encrypted, this._shiftRegister, 16 - this.segmentSize, i, i + this.segmentSize);
+            copyArray(encrypted, this._shiftRegister, 16 - this.segmentSize, i2, i2 + this.segmentSize);
           }
           return encrypted;
         };
@@ -404,13 +404,13 @@
           }
           var plaintext = coerceArray(ciphertext, true);
           var xorSegment;
-          for (var i = 0; i < plaintext.length; i += this.segmentSize) {
+          for (var i2 = 0; i2 < plaintext.length; i2 += this.segmentSize) {
             xorSegment = this._aes.encrypt(this._shiftRegister);
             for (var j = 0; j < this.segmentSize; j++) {
-              plaintext[i + j] ^= xorSegment[j];
+              plaintext[i2 + j] ^= xorSegment[j];
             }
             copyArray(this._shiftRegister, this._shiftRegister, 0, this.segmentSize);
-            copyArray(ciphertext, this._shiftRegister, 16 - this.segmentSize, i, i + this.segmentSize);
+            copyArray(ciphertext, this._shiftRegister, 16 - this.segmentSize, i2, i2 + this.segmentSize);
           }
           return plaintext;
         };
@@ -431,12 +431,12 @@
         };
         ModeOfOperationOFB.prototype.encrypt = function(plaintext) {
           var encrypted = coerceArray(plaintext, true);
-          for (var i = 0; i < encrypted.length; i++) {
+          for (var i2 = 0; i2 < encrypted.length; i2++) {
             if (this._lastPrecipherIndex === 16) {
               this._lastPrecipher = this._aes.encrypt(this._lastPrecipher);
               this._lastPrecipherIndex = 0;
             }
-            encrypted[i] ^= this._lastPrecipher[this._lastPrecipherIndex++];
+            encrypted[i2] ^= this._lastPrecipher[this._lastPrecipherIndex++];
           }
           return encrypted;
         };
@@ -475,11 +475,11 @@
           this._counter = bytes;
         };
         Counter.prototype.increment = function() {
-          for (var i = 15; i >= 0; i--) {
-            if (this._counter[i] === 255) {
-              this._counter[i] = 0;
+          for (var i2 = 15; i2 >= 0; i2--) {
+            if (this._counter[i2] === 255) {
+              this._counter[i2] = 0;
             } else {
-              this._counter[i]++;
+              this._counter[i2]++;
               break;
             }
           }
@@ -500,13 +500,13 @@
         };
         ModeOfOperationCTR.prototype.encrypt = function(plaintext) {
           var encrypted = coerceArray(plaintext, true);
-          for (var i = 0; i < encrypted.length; i++) {
+          for (var i2 = 0; i2 < encrypted.length; i2++) {
             if (this._remainingCounterIndex === 16) {
               this._remainingCounter = this._aes.encrypt(this._counter._counter);
               this._remainingCounterIndex = 0;
               this._counter.increment();
             }
-            encrypted[i] ^= this._remainingCounter[this._remainingCounterIndex++];
+            encrypted[i2] ^= this._remainingCounter[this._remainingCounterIndex++];
           }
           return encrypted;
         };
@@ -516,8 +516,8 @@
           var padder = 16 - data.length % 16;
           var result = createArray(data.length + padder);
           copyArray(data, result);
-          for (var i = data.length; i < result.length; i++) {
-            result[i] = padder;
+          for (var i2 = data.length; i2 < result.length; i2++) {
+            result[i2] = padder;
           }
           return result;
         }
@@ -531,8 +531,8 @@
             throw new Error("PKCS#7 padding byte out of range");
           }
           var length = data.length - padder;
-          for (var i = 0; i < padder; i++) {
-            if (data[length + i] !== padder) {
+          for (var i2 = 0; i2 < padder; i2++) {
+            if (data[length + i2] !== padder) {
               throw new Error("PKCS#7 invalid padding byte");
             }
           }
@@ -589,44 +589,44 @@
         var dbits;
         var canary = 244837814094590;
         var j_lm = (canary & 16777215) == 15715070;
-        function BigInteger(a, b, c) {
-          if (a != null)
-            if ("number" == typeof a) this.fromNumber(a, b, c);
-            else if (b == null && "string" != typeof a) this.fromString(a, 256);
-            else this.fromString(a, b);
+        function BigInteger(a2, b2, c) {
+          if (a2 != null)
+            if ("number" == typeof a2) this.fromNumber(a2, b2, c);
+            else if (b2 == null && "string" != typeof a2) this.fromString(a2, 256);
+            else this.fromString(a2, b2);
         }
         function nbi() {
           return new BigInteger(null);
         }
-        function am1(i, x, w, j, c, n) {
-          while (--n >= 0) {
-            var v = x * this[i++] + w[j] + c;
-            c = Math.floor(v / 67108864);
-            w[j++] = v & 67108863;
+        function am1(i2, x2, w2, j, c, n2) {
+          while (--n2 >= 0) {
+            var v2 = x2 * this[i2++] + w2[j] + c;
+            c = Math.floor(v2 / 67108864);
+            w2[j++] = v2 & 67108863;
           }
           return c;
         }
-        function am2(i, x, w, j, c, n) {
-          var xl = x & 32767, xh = x >> 15;
-          while (--n >= 0) {
-            var l = this[i] & 32767;
-            var h = this[i++] >> 15;
-            var m = xh * l + h * xl;
-            l = xl * l + ((m & 32767) << 15) + w[j] + (c & 1073741823);
-            c = (l >>> 30) + (m >>> 15) + xh * h + (c >>> 30);
-            w[j++] = l & 1073741823;
+        function am2(i2, x2, w2, j, c, n2) {
+          var xl = x2 & 32767, xh = x2 >> 15;
+          while (--n2 >= 0) {
+            var l2 = this[i2] & 32767;
+            var h2 = this[i2++] >> 15;
+            var m = xh * l2 + h2 * xl;
+            l2 = xl * l2 + ((m & 32767) << 15) + w2[j] + (c & 1073741823);
+            c = (l2 >>> 30) + (m >>> 15) + xh * h2 + (c >>> 30);
+            w2[j++] = l2 & 1073741823;
           }
           return c;
         }
-        function am3(i, x, w, j, c, n) {
-          var xl = x & 16383, xh = x >> 14;
-          while (--n >= 0) {
-            var l = this[i] & 16383;
-            var h = this[i++] >> 14;
-            var m = xh * l + h * xl;
-            l = xl * l + ((m & 16383) << 14) + w[j] + c;
-            c = (l >> 28) + (m >> 14) + xh * h;
-            w[j++] = l & 268435455;
+        function am3(i2, x2, w2, j, c, n2) {
+          var xl = x2 & 16383, xh = x2 >> 14;
+          while (--n2 >= 0) {
+            var l2 = this[i2] & 16383;
+            var h2 = this[i2++] >> 14;
+            var m = xh * l2 + h2 * xl;
+            l2 = xl * l2 + ((m & 16383) << 14) + w2[j] + c;
+            c = (l2 >> 28) + (m >> 14) + xh * h2;
+            w2[j++] = l2 & 268435455;
           }
           return c;
         }
@@ -657,63 +657,63 @@
         for (vv = 10; vv < 36; ++vv) BI_RC[rr++] = vv;
         rr = "A".charCodeAt(0);
         for (vv = 10; vv < 36; ++vv) BI_RC[rr++] = vv;
-        function int2char(n) {
-          return BI_RM.charAt(n);
+        function int2char(n2) {
+          return BI_RM.charAt(n2);
         }
-        function intAt(s, i) {
-          var c = BI_RC[s.charCodeAt(i)];
+        function intAt(s2, i2) {
+          var c = BI_RC[s2.charCodeAt(i2)];
           return c == null ? -1 : c;
         }
-        function bnpCopyTo(r) {
-          for (var i = this.t - 1; i >= 0; --i) r[i] = this[i];
-          r.t = this.t;
-          r.s = this.s;
+        function bnpCopyTo(r2) {
+          for (var i2 = this.t - 1; i2 >= 0; --i2) r2[i2] = this[i2];
+          r2.t = this.t;
+          r2.s = this.s;
         }
-        function bnpFromInt(x) {
+        function bnpFromInt(x2) {
           this.t = 1;
-          this.s = x < 0 ? -1 : 0;
-          if (x > 0) this[0] = x;
-          else if (x < -1) this[0] = x + this.DV;
+          this.s = x2 < 0 ? -1 : 0;
+          if (x2 > 0) this[0] = x2;
+          else if (x2 < -1) this[0] = x2 + this.DV;
           else this.t = 0;
         }
-        function nbv(i) {
-          var r = nbi();
-          r.fromInt(i);
-          return r;
+        function nbv(i2) {
+          var r2 = nbi();
+          r2.fromInt(i2);
+          return r2;
         }
-        function bnpFromString(s, b) {
+        function bnpFromString(s2, b2) {
           var k;
-          if (b == 16) k = 4;
-          else if (b == 8) k = 3;
-          else if (b == 256) k = 8;
-          else if (b == 2) k = 1;
-          else if (b == 32) k = 5;
-          else if (b == 4) k = 2;
+          if (b2 == 16) k = 4;
+          else if (b2 == 8) k = 3;
+          else if (b2 == 256) k = 8;
+          else if (b2 == 2) k = 1;
+          else if (b2 == 32) k = 5;
+          else if (b2 == 4) k = 2;
           else {
-            this.fromRadix(s, b);
+            this.fromRadix(s2, b2);
             return;
           }
           this.t = 0;
           this.s = 0;
-          var i = s.length, mi = false, sh = 0;
-          while (--i >= 0) {
-            var x = k == 8 ? s[i] & 255 : intAt(s, i);
-            if (x < 0) {
-              if (s.charAt(i) == "-") mi = true;
+          var i2 = s2.length, mi = false, sh = 0;
+          while (--i2 >= 0) {
+            var x2 = k == 8 ? s2[i2] & 255 : intAt(s2, i2);
+            if (x2 < 0) {
+              if (s2.charAt(i2) == "-") mi = true;
               continue;
             }
             mi = false;
             if (sh == 0)
-              this[this.t++] = x;
+              this[this.t++] = x2;
             else if (sh + k > this.DB) {
-              this[this.t - 1] |= (x & (1 << this.DB - sh) - 1) << sh;
-              this[this.t++] = x >> this.DB - sh;
+              this[this.t - 1] |= (x2 & (1 << this.DB - sh) - 1) << sh;
+              this[this.t++] = x2 >> this.DB - sh;
             } else
-              this[this.t - 1] |= x << sh;
+              this[this.t - 1] |= x2 << sh;
             sh += k;
             if (sh >= this.DB) sh -= this.DB;
           }
-          if (k == 8 && (s[0] & 128) != 0) {
+          if (k == 8 && (s2[0] & 128) != 0) {
             this.s = -1;
             if (sh > 0) this[this.t - 1] |= (1 << this.DB - sh) - 1 << sh;
           }
@@ -724,261 +724,261 @@
           var c = this.s & this.DM;
           while (this.t > 0 && this[this.t - 1] == c) --this.t;
         }
-        function bnToString(b) {
-          if (this.s < 0) return "-" + this.negate().toString(b);
+        function bnToString(b2) {
+          if (this.s < 0) return "-" + this.negate().toString(b2);
           var k;
-          if (b == 16) k = 4;
-          else if (b == 8) k = 3;
-          else if (b == 2) k = 1;
-          else if (b == 32) k = 5;
-          else if (b == 4) k = 2;
-          else return this.toRadix(b);
-          var km = (1 << k) - 1, d, m = false, r = "", i = this.t;
-          var p = this.DB - i * this.DB % k;
-          if (i-- > 0) {
-            if (p < this.DB && (d = this[i] >> p) > 0) {
+          if (b2 == 16) k = 4;
+          else if (b2 == 8) k = 3;
+          else if (b2 == 2) k = 1;
+          else if (b2 == 32) k = 5;
+          else if (b2 == 4) k = 2;
+          else return this.toRadix(b2);
+          var km = (1 << k) - 1, d2, m = false, r2 = "", i2 = this.t;
+          var p2 = this.DB - i2 * this.DB % k;
+          if (i2-- > 0) {
+            if (p2 < this.DB && (d2 = this[i2] >> p2) > 0) {
               m = true;
-              r = int2char(d);
+              r2 = int2char(d2);
             }
-            while (i >= 0) {
-              if (p < k) {
-                d = (this[i] & (1 << p) - 1) << k - p;
-                d |= this[--i] >> (p += this.DB - k);
+            while (i2 >= 0) {
+              if (p2 < k) {
+                d2 = (this[i2] & (1 << p2) - 1) << k - p2;
+                d2 |= this[--i2] >> (p2 += this.DB - k);
               } else {
-                d = this[i] >> (p -= k) & km;
-                if (p <= 0) {
-                  p += this.DB;
-                  --i;
+                d2 = this[i2] >> (p2 -= k) & km;
+                if (p2 <= 0) {
+                  p2 += this.DB;
+                  --i2;
                 }
               }
-              if (d > 0) m = true;
-              if (m) r += int2char(d);
+              if (d2 > 0) m = true;
+              if (m) r2 += int2char(d2);
             }
           }
-          return m ? r : "0";
+          return m ? r2 : "0";
         }
         function bnNegate() {
-          var r = nbi();
-          BigInteger.ZERO.subTo(this, r);
-          return r;
+          var r2 = nbi();
+          BigInteger.ZERO.subTo(this, r2);
+          return r2;
         }
         function bnAbs() {
           return this.s < 0 ? this.negate() : this;
         }
-        function bnCompareTo(a) {
-          var r = this.s - a.s;
-          if (r != 0) return r;
-          var i = this.t;
-          r = i - a.t;
-          if (r != 0) return this.s < 0 ? -r : r;
-          while (--i >= 0) if ((r = this[i] - a[i]) != 0) return r;
+        function bnCompareTo(a2) {
+          var r2 = this.s - a2.s;
+          if (r2 != 0) return r2;
+          var i2 = this.t;
+          r2 = i2 - a2.t;
+          if (r2 != 0) return this.s < 0 ? -r2 : r2;
+          while (--i2 >= 0) if ((r2 = this[i2] - a2[i2]) != 0) return r2;
           return 0;
         }
-        function nbits(x) {
-          var r = 1, t2;
-          if ((t2 = x >>> 16) != 0) {
-            x = t2;
-            r += 16;
+        function nbits(x2) {
+          var r2 = 1, t3;
+          if ((t3 = x2 >>> 16) != 0) {
+            x2 = t3;
+            r2 += 16;
           }
-          if ((t2 = x >> 8) != 0) {
-            x = t2;
-            r += 8;
+          if ((t3 = x2 >> 8) != 0) {
+            x2 = t3;
+            r2 += 8;
           }
-          if ((t2 = x >> 4) != 0) {
-            x = t2;
-            r += 4;
+          if ((t3 = x2 >> 4) != 0) {
+            x2 = t3;
+            r2 += 4;
           }
-          if ((t2 = x >> 2) != 0) {
-            x = t2;
-            r += 2;
+          if ((t3 = x2 >> 2) != 0) {
+            x2 = t3;
+            r2 += 2;
           }
-          if ((t2 = x >> 1) != 0) {
-            x = t2;
-            r += 1;
+          if ((t3 = x2 >> 1) != 0) {
+            x2 = t3;
+            r2 += 1;
           }
-          return r;
+          return r2;
         }
         function bnBitLength() {
           if (this.t <= 0) return 0;
           return this.DB * (this.t - 1) + nbits(this[this.t - 1] ^ this.s & this.DM);
         }
-        function bnpDLShiftTo(n, r) {
-          var i;
-          for (i = this.t - 1; i >= 0; --i) r[i + n] = this[i];
-          for (i = n - 1; i >= 0; --i) r[i] = 0;
-          r.t = this.t + n;
-          r.s = this.s;
+        function bnpDLShiftTo(n2, r2) {
+          var i2;
+          for (i2 = this.t - 1; i2 >= 0; --i2) r2[i2 + n2] = this[i2];
+          for (i2 = n2 - 1; i2 >= 0; --i2) r2[i2] = 0;
+          r2.t = this.t + n2;
+          r2.s = this.s;
         }
-        function bnpDRShiftTo(n, r) {
-          for (var i = n; i < this.t; ++i) r[i - n] = this[i];
-          r.t = Math.max(this.t - n, 0);
-          r.s = this.s;
+        function bnpDRShiftTo(n2, r2) {
+          for (var i2 = n2; i2 < this.t; ++i2) r2[i2 - n2] = this[i2];
+          r2.t = Math.max(this.t - n2, 0);
+          r2.s = this.s;
         }
-        function bnpLShiftTo(n, r) {
-          var bs = n % this.DB;
+        function bnpLShiftTo(n2, r2) {
+          var bs = n2 % this.DB;
           var cbs = this.DB - bs;
           var bm = (1 << cbs) - 1;
-          var ds = Math.floor(n / this.DB), c = this.s << bs & this.DM, i;
-          for (i = this.t - 1; i >= 0; --i) {
-            r[i + ds + 1] = this[i] >> cbs | c;
-            c = (this[i] & bm) << bs;
+          var ds = Math.floor(n2 / this.DB), c = this.s << bs & this.DM, i2;
+          for (i2 = this.t - 1; i2 >= 0; --i2) {
+            r2[i2 + ds + 1] = this[i2] >> cbs | c;
+            c = (this[i2] & bm) << bs;
           }
-          for (i = ds - 1; i >= 0; --i) r[i] = 0;
-          r[ds] = c;
-          r.t = this.t + ds + 1;
-          r.s = this.s;
-          r.clamp();
+          for (i2 = ds - 1; i2 >= 0; --i2) r2[i2] = 0;
+          r2[ds] = c;
+          r2.t = this.t + ds + 1;
+          r2.s = this.s;
+          r2.clamp();
         }
-        function bnpRShiftTo(n, r) {
-          r.s = this.s;
-          var ds = Math.floor(n / this.DB);
+        function bnpRShiftTo(n2, r2) {
+          r2.s = this.s;
+          var ds = Math.floor(n2 / this.DB);
           if (ds >= this.t) {
-            r.t = 0;
+            r2.t = 0;
             return;
           }
-          var bs = n % this.DB;
+          var bs = n2 % this.DB;
           var cbs = this.DB - bs;
           var bm = (1 << bs) - 1;
-          r[0] = this[ds] >> bs;
-          for (var i = ds + 1; i < this.t; ++i) {
-            r[i - ds - 1] |= (this[i] & bm) << cbs;
-            r[i - ds] = this[i] >> bs;
+          r2[0] = this[ds] >> bs;
+          for (var i2 = ds + 1; i2 < this.t; ++i2) {
+            r2[i2 - ds - 1] |= (this[i2] & bm) << cbs;
+            r2[i2 - ds] = this[i2] >> bs;
           }
-          if (bs > 0) r[this.t - ds - 1] |= (this.s & bm) << cbs;
-          r.t = this.t - ds;
-          r.clamp();
+          if (bs > 0) r2[this.t - ds - 1] |= (this.s & bm) << cbs;
+          r2.t = this.t - ds;
+          r2.clamp();
         }
-        function bnpSubTo(a, r) {
-          var i = 0, c = 0, m = Math.min(a.t, this.t);
-          while (i < m) {
-            c += this[i] - a[i];
-            r[i++] = c & this.DM;
+        function bnpSubTo(a2, r2) {
+          var i2 = 0, c = 0, m = Math.min(a2.t, this.t);
+          while (i2 < m) {
+            c += this[i2] - a2[i2];
+            r2[i2++] = c & this.DM;
             c >>= this.DB;
           }
-          if (a.t < this.t) {
-            c -= a.s;
-            while (i < this.t) {
-              c += this[i];
-              r[i++] = c & this.DM;
+          if (a2.t < this.t) {
+            c -= a2.s;
+            while (i2 < this.t) {
+              c += this[i2];
+              r2[i2++] = c & this.DM;
               c >>= this.DB;
             }
             c += this.s;
           } else {
             c += this.s;
-            while (i < a.t) {
-              c -= a[i];
-              r[i++] = c & this.DM;
+            while (i2 < a2.t) {
+              c -= a2[i2];
+              r2[i2++] = c & this.DM;
               c >>= this.DB;
             }
-            c -= a.s;
+            c -= a2.s;
           }
-          r.s = c < 0 ? -1 : 0;
-          if (c < -1) r[i++] = this.DV + c;
-          else if (c > 0) r[i++] = c;
-          r.t = i;
-          r.clamp();
+          r2.s = c < 0 ? -1 : 0;
+          if (c < -1) r2[i2++] = this.DV + c;
+          else if (c > 0) r2[i2++] = c;
+          r2.t = i2;
+          r2.clamp();
         }
-        function bnpMultiplyTo(a, r) {
-          var x = this.abs(), y = a.abs();
-          var i = x.t;
-          r.t = i + y.t;
-          while (--i >= 0) r[i] = 0;
-          for (i = 0; i < y.t; ++i) r[i + x.t] = x.am(0, y[i], r, i, 0, x.t);
-          r.s = 0;
-          r.clamp();
-          if (this.s != a.s) BigInteger.ZERO.subTo(r, r);
+        function bnpMultiplyTo(a2, r2) {
+          var x2 = this.abs(), y2 = a2.abs();
+          var i2 = x2.t;
+          r2.t = i2 + y2.t;
+          while (--i2 >= 0) r2[i2] = 0;
+          for (i2 = 0; i2 < y2.t; ++i2) r2[i2 + x2.t] = x2.am(0, y2[i2], r2, i2, 0, x2.t);
+          r2.s = 0;
+          r2.clamp();
+          if (this.s != a2.s) BigInteger.ZERO.subTo(r2, r2);
         }
-        function bnpSquareTo(r) {
-          var x = this.abs();
-          var i = r.t = 2 * x.t;
-          while (--i >= 0) r[i] = 0;
-          for (i = 0; i < x.t - 1; ++i) {
-            var c = x.am(i, x[i], r, 2 * i, 0, 1);
-            if ((r[i + x.t] += x.am(i + 1, 2 * x[i], r, 2 * i + 1, c, x.t - i - 1)) >= x.DV) {
-              r[i + x.t] -= x.DV;
-              r[i + x.t + 1] = 1;
+        function bnpSquareTo(r2) {
+          var x2 = this.abs();
+          var i2 = r2.t = 2 * x2.t;
+          while (--i2 >= 0) r2[i2] = 0;
+          for (i2 = 0; i2 < x2.t - 1; ++i2) {
+            var c = x2.am(i2, x2[i2], r2, 2 * i2, 0, 1);
+            if ((r2[i2 + x2.t] += x2.am(i2 + 1, 2 * x2[i2], r2, 2 * i2 + 1, c, x2.t - i2 - 1)) >= x2.DV) {
+              r2[i2 + x2.t] -= x2.DV;
+              r2[i2 + x2.t + 1] = 1;
             }
           }
-          if (r.t > 0) r[r.t - 1] += x.am(i, x[i], r, 2 * i, 0, 1);
-          r.s = 0;
-          r.clamp();
+          if (r2.t > 0) r2[r2.t - 1] += x2.am(i2, x2[i2], r2, 2 * i2, 0, 1);
+          r2.s = 0;
+          r2.clamp();
         }
-        function bnpDivRemTo(m, q, r) {
+        function bnpDivRemTo(m, q, r2) {
           var pm = m.abs();
           if (pm.t <= 0) return;
           var pt = this.abs();
           if (pt.t < pm.t) {
             if (q != null) q.fromInt(0);
-            if (r != null) this.copyTo(r);
+            if (r2 != null) this.copyTo(r2);
             return;
           }
-          if (r == null) r = nbi();
-          var y = nbi(), ts = this.s, ms = m.s;
+          if (r2 == null) r2 = nbi();
+          var y2 = nbi(), ts = this.s, ms = m.s;
           var nsh = this.DB - nbits(pm[pm.t - 1]);
           if (nsh > 0) {
-            pm.lShiftTo(nsh, y);
-            pt.lShiftTo(nsh, r);
+            pm.lShiftTo(nsh, y2);
+            pt.lShiftTo(nsh, r2);
           } else {
-            pm.copyTo(y);
-            pt.copyTo(r);
+            pm.copyTo(y2);
+            pt.copyTo(r2);
           }
-          var ys = y.t;
-          var y0 = y[ys - 1];
+          var ys = y2.t;
+          var y0 = y2[ys - 1];
           if (y0 == 0) return;
-          var yt = y0 * (1 << this.F1) + (ys > 1 ? y[ys - 2] >> this.F2 : 0);
-          var d1 = this.FV / yt, d2 = (1 << this.F1) / yt, e = 1 << this.F2;
-          var i = r.t, j = i - ys, t2 = q == null ? nbi() : q;
-          y.dlShiftTo(j, t2);
-          if (r.compareTo(t2) >= 0) {
-            r[r.t++] = 1;
-            r.subTo(t2, r);
+          var yt = y0 * (1 << this.F1) + (ys > 1 ? y2[ys - 2] >> this.F2 : 0);
+          var d1 = this.FV / yt, d2 = (1 << this.F1) / yt, e2 = 1 << this.F2;
+          var i2 = r2.t, j = i2 - ys, t3 = q == null ? nbi() : q;
+          y2.dlShiftTo(j, t3);
+          if (r2.compareTo(t3) >= 0) {
+            r2[r2.t++] = 1;
+            r2.subTo(t3, r2);
           }
-          BigInteger.ONE.dlShiftTo(ys, t2);
-          t2.subTo(y, y);
-          while (y.t < ys) y[y.t++] = 0;
+          BigInteger.ONE.dlShiftTo(ys, t3);
+          t3.subTo(y2, y2);
+          while (y2.t < ys) y2[y2.t++] = 0;
           while (--j >= 0) {
-            var qd = r[--i] == y0 ? this.DM : Math.floor(r[i] * d1 + (r[i - 1] + e) * d2);
-            if ((r[i] += y.am(0, qd, r, j, 0, ys)) < qd) {
-              y.dlShiftTo(j, t2);
-              r.subTo(t2, r);
-              while (r[i] < --qd) r.subTo(t2, r);
+            var qd = r2[--i2] == y0 ? this.DM : Math.floor(r2[i2] * d1 + (r2[i2 - 1] + e2) * d2);
+            if ((r2[i2] += y2.am(0, qd, r2, j, 0, ys)) < qd) {
+              y2.dlShiftTo(j, t3);
+              r2.subTo(t3, r2);
+              while (r2[i2] < --qd) r2.subTo(t3, r2);
             }
           }
           if (q != null) {
-            r.drShiftTo(ys, q);
+            r2.drShiftTo(ys, q);
             if (ts != ms) BigInteger.ZERO.subTo(q, q);
           }
-          r.t = ys;
-          r.clamp();
-          if (nsh > 0) r.rShiftTo(nsh, r);
-          if (ts < 0) BigInteger.ZERO.subTo(r, r);
+          r2.t = ys;
+          r2.clamp();
+          if (nsh > 0) r2.rShiftTo(nsh, r2);
+          if (ts < 0) BigInteger.ZERO.subTo(r2, r2);
         }
-        function bnMod(a) {
-          var r = nbi();
-          this.abs().divRemTo(a, null, r);
-          if (this.s < 0 && r.compareTo(BigInteger.ZERO) > 0) a.subTo(r, r);
-          return r;
+        function bnMod(a2) {
+          var r2 = nbi();
+          this.abs().divRemTo(a2, null, r2);
+          if (this.s < 0 && r2.compareTo(BigInteger.ZERO) > 0) a2.subTo(r2, r2);
+          return r2;
         }
         function Classic(m) {
           this.m = m;
         }
-        function cConvert(x) {
-          if (x.s < 0 || x.compareTo(this.m) >= 0) return x.mod(this.m);
-          else return x;
+        function cConvert(x2) {
+          if (x2.s < 0 || x2.compareTo(this.m) >= 0) return x2.mod(this.m);
+          else return x2;
         }
-        function cRevert(x) {
-          return x;
+        function cRevert(x2) {
+          return x2;
         }
-        function cReduce(x) {
-          x.divRemTo(this.m, null, x);
+        function cReduce(x2) {
+          x2.divRemTo(this.m, null, x2);
         }
-        function cMulTo(x, y, r) {
-          x.multiplyTo(y, r);
-          this.reduce(r);
+        function cMulTo(x2, y2, r2) {
+          x2.multiplyTo(y2, r2);
+          this.reduce(r2);
         }
-        function cSqrTo(x, r) {
-          x.squareTo(r);
-          this.reduce(r);
+        function cSqrTo(x2, r2) {
+          x2.squareTo(r2);
+          this.reduce(r2);
         }
         Classic.prototype.convert = cConvert;
         Classic.prototype.revert = cRevert;
@@ -987,14 +987,14 @@
         Classic.prototype.sqrTo = cSqrTo;
         function bnpInvDigit() {
           if (this.t < 1) return 0;
-          var x = this[0];
-          if ((x & 1) == 0) return 0;
-          var y = x & 3;
-          y = y * (2 - (x & 15) * y) & 15;
-          y = y * (2 - (x & 255) * y) & 255;
-          y = y * (2 - ((x & 65535) * y & 65535)) & 65535;
-          y = y * (2 - x * y % this.DV) % this.DV;
-          return y > 0 ? this.DV - y : -y;
+          var x2 = this[0];
+          if ((x2 & 1) == 0) return 0;
+          var y2 = x2 & 3;
+          y2 = y2 * (2 - (x2 & 15) * y2) & 15;
+          y2 = y2 * (2 - (x2 & 255) * y2) & 255;
+          y2 = y2 * (2 - ((x2 & 65535) * y2 & 65535)) & 65535;
+          y2 = y2 * (2 - x2 * y2 % this.DV) % this.DV;
+          return y2 > 0 ? this.DV - y2 : -y2;
         }
         function Montgomery(m) {
           this.m = m;
@@ -1004,43 +1004,43 @@
           this.um = (1 << m.DB - 15) - 1;
           this.mt2 = 2 * m.t;
         }
-        function montConvert(x) {
-          var r = nbi();
-          x.abs().dlShiftTo(this.m.t, r);
-          r.divRemTo(this.m, null, r);
-          if (x.s < 0 && r.compareTo(BigInteger.ZERO) > 0) this.m.subTo(r, r);
-          return r;
+        function montConvert(x2) {
+          var r2 = nbi();
+          x2.abs().dlShiftTo(this.m.t, r2);
+          r2.divRemTo(this.m, null, r2);
+          if (x2.s < 0 && r2.compareTo(BigInteger.ZERO) > 0) this.m.subTo(r2, r2);
+          return r2;
         }
-        function montRevert(x) {
-          var r = nbi();
-          x.copyTo(r);
-          this.reduce(r);
-          return r;
+        function montRevert(x2) {
+          var r2 = nbi();
+          x2.copyTo(r2);
+          this.reduce(r2);
+          return r2;
         }
-        function montReduce(x) {
-          while (x.t <= this.mt2)
-            x[x.t++] = 0;
-          for (var i = 0; i < this.m.t; ++i) {
-            var j = x[i] & 32767;
-            var u0 = j * this.mpl + ((j * this.mph + (x[i] >> 15) * this.mpl & this.um) << 15) & x.DM;
-            j = i + this.m.t;
-            x[j] += this.m.am(0, u0, x, i, 0, this.m.t);
-            while (x[j] >= x.DV) {
-              x[j] -= x.DV;
-              x[++j]++;
+        function montReduce(x2) {
+          while (x2.t <= this.mt2)
+            x2[x2.t++] = 0;
+          for (var i2 = 0; i2 < this.m.t; ++i2) {
+            var j = x2[i2] & 32767;
+            var u0 = j * this.mpl + ((j * this.mph + (x2[i2] >> 15) * this.mpl & this.um) << 15) & x2.DM;
+            j = i2 + this.m.t;
+            x2[j] += this.m.am(0, u0, x2, i2, 0, this.m.t);
+            while (x2[j] >= x2.DV) {
+              x2[j] -= x2.DV;
+              x2[++j]++;
             }
           }
-          x.clamp();
-          x.drShiftTo(this.m.t, x);
-          if (x.compareTo(this.m) >= 0) x.subTo(this.m, x);
+          x2.clamp();
+          x2.drShiftTo(this.m.t, x2);
+          if (x2.compareTo(this.m) >= 0) x2.subTo(this.m, x2);
         }
-        function montSqrTo(x, r) {
-          x.squareTo(r);
-          this.reduce(r);
+        function montSqrTo(x2, r2) {
+          x2.squareTo(r2);
+          this.reduce(r2);
         }
-        function montMulTo(x, y, r) {
-          x.multiplyTo(y, r);
-          this.reduce(r);
+        function montMulTo(x2, y2, r2) {
+          x2.multiplyTo(y2, r2);
+          this.reduce(r2);
         }
         Montgomery.prototype.convert = montConvert;
         Montgomery.prototype.revert = montRevert;
@@ -1050,26 +1050,26 @@
         function bnpIsEven() {
           return (this.t > 0 ? this[0] & 1 : this.s) == 0;
         }
-        function bnpExp(e, z2) {
-          if (e > 4294967295 || e < 1) return BigInteger.ONE;
-          var r = nbi(), r2 = nbi(), g = z2.convert(this), i = nbits(e) - 1;
-          g.copyTo(r);
-          while (--i >= 0) {
-            z2.sqrTo(r, r2);
-            if ((e & 1 << i) > 0) z2.mulTo(r2, g, r);
+        function bnpExp(e2, z3) {
+          if (e2 > 4294967295 || e2 < 1) return BigInteger.ONE;
+          var r2 = nbi(), r22 = nbi(), g2 = z3.convert(this), i2 = nbits(e2) - 1;
+          g2.copyTo(r2);
+          while (--i2 >= 0) {
+            z3.sqrTo(r2, r22);
+            if ((e2 & 1 << i2) > 0) z3.mulTo(r22, g2, r2);
             else {
-              var t2 = r;
-              r = r2;
-              r2 = t2;
+              var t3 = r2;
+              r2 = r22;
+              r22 = t3;
             }
           }
-          return z2.revert(r);
+          return z3.revert(r2);
         }
-        function bnModPowInt(e, m) {
-          var z2;
-          if (e < 256 || m.isEven()) z2 = new Classic(m);
-          else z2 = new Montgomery(m);
-          return this.exp(e, z2);
+        function bnModPowInt(e2, m) {
+          var z3;
+          if (e2 < 256 || m.isEven()) z3 = new Classic(m);
+          else z3 = new Montgomery(m);
+          return this.exp(e2, z3);
         }
         BigInteger.prototype.copyTo = bnpCopyTo;
         BigInteger.prototype.fromInt = bnpFromInt;
@@ -1096,9 +1096,9 @@
         BigInteger.ZERO = nbv(0);
         BigInteger.ONE = nbv(1);
         function bnClone() {
-          var r = nbi();
-          this.copyTo(r);
-          return r;
+          var r2 = nbi();
+          this.copyTo(r2);
+          return r2;
         }
         function bnIntValue() {
           if (this.s < 0) {
@@ -1114,351 +1114,351 @@
         function bnShortValue() {
           return this.t == 0 ? this.s : this[0] << 16 >> 16;
         }
-        function bnpChunkSize(r) {
-          return Math.floor(Math.LN2 * this.DB / Math.log(r));
+        function bnpChunkSize(r2) {
+          return Math.floor(Math.LN2 * this.DB / Math.log(r2));
         }
         function bnSigNum() {
           if (this.s < 0) return -1;
           else if (this.t <= 0 || this.t == 1 && this[0] <= 0) return 0;
           else return 1;
         }
-        function bnpToRadix(b) {
-          if (b == null) b = 10;
-          if (this.signum() == 0 || b < 2 || b > 36) return "0";
-          var cs = this.chunkSize(b);
-          var a = Math.pow(b, cs);
-          var d = nbv(a), y = nbi(), z2 = nbi(), r = "";
-          this.divRemTo(d, y, z2);
-          while (y.signum() > 0) {
-            r = (a + z2.intValue()).toString(b).substr(1) + r;
-            y.divRemTo(d, y, z2);
+        function bnpToRadix(b2) {
+          if (b2 == null) b2 = 10;
+          if (this.signum() == 0 || b2 < 2 || b2 > 36) return "0";
+          var cs = this.chunkSize(b2);
+          var a2 = Math.pow(b2, cs);
+          var d2 = nbv(a2), y2 = nbi(), z3 = nbi(), r2 = "";
+          this.divRemTo(d2, y2, z3);
+          while (y2.signum() > 0) {
+            r2 = (a2 + z3.intValue()).toString(b2).substr(1) + r2;
+            y2.divRemTo(d2, y2, z3);
           }
-          return z2.intValue().toString(b) + r;
+          return z3.intValue().toString(b2) + r2;
         }
-        function bnpFromRadix(s, b) {
+        function bnpFromRadix(s2, b2) {
           this.fromInt(0);
-          if (b == null) b = 10;
-          var cs = this.chunkSize(b);
-          var d = Math.pow(b, cs), mi = false, j = 0, w = 0;
-          for (var i = 0; i < s.length; ++i) {
-            var x = intAt(s, i);
-            if (x < 0) {
-              if (s.charAt(i) == "-" && this.signum() == 0) mi = true;
+          if (b2 == null) b2 = 10;
+          var cs = this.chunkSize(b2);
+          var d2 = Math.pow(b2, cs), mi = false, j = 0, w2 = 0;
+          for (var i2 = 0; i2 < s2.length; ++i2) {
+            var x2 = intAt(s2, i2);
+            if (x2 < 0) {
+              if (s2.charAt(i2) == "-" && this.signum() == 0) mi = true;
               continue;
             }
-            w = b * w + x;
+            w2 = b2 * w2 + x2;
             if (++j >= cs) {
-              this.dMultiply(d);
-              this.dAddOffset(w, 0);
+              this.dMultiply(d2);
+              this.dAddOffset(w2, 0);
               j = 0;
-              w = 0;
+              w2 = 0;
             }
           }
           if (j > 0) {
-            this.dMultiply(Math.pow(b, j));
-            this.dAddOffset(w, 0);
+            this.dMultiply(Math.pow(b2, j));
+            this.dAddOffset(w2, 0);
           }
           if (mi) BigInteger.ZERO.subTo(this, this);
         }
-        function bnpFromNumber(a, b, c) {
-          if ("number" == typeof b) {
-            if (a < 2) this.fromInt(1);
+        function bnpFromNumber(a2, b2, c) {
+          if ("number" == typeof b2) {
+            if (a2 < 2) this.fromInt(1);
             else {
-              this.fromNumber(a, c);
-              if (!this.testBit(a - 1))
-                this.bitwiseTo(BigInteger.ONE.shiftLeft(a - 1), op_or, this);
+              this.fromNumber(a2, c);
+              if (!this.testBit(a2 - 1))
+                this.bitwiseTo(BigInteger.ONE.shiftLeft(a2 - 1), op_or, this);
               if (this.isEven()) this.dAddOffset(1, 0);
-              while (!this.isProbablePrime(b)) {
+              while (!this.isProbablePrime(b2)) {
                 this.dAddOffset(2, 0);
-                if (this.bitLength() > a) this.subTo(BigInteger.ONE.shiftLeft(a - 1), this);
+                if (this.bitLength() > a2) this.subTo(BigInteger.ONE.shiftLeft(a2 - 1), this);
               }
             }
           } else {
-            var x = new Array(), t2 = a & 7;
-            x.length = (a >> 3) + 1;
-            b.nextBytes(x);
-            if (t2 > 0) x[0] &= (1 << t2) - 1;
-            else x[0] = 0;
-            this.fromString(x, 256);
+            var x2 = new Array(), t3 = a2 & 7;
+            x2.length = (a2 >> 3) + 1;
+            b2.nextBytes(x2);
+            if (t3 > 0) x2[0] &= (1 << t3) - 1;
+            else x2[0] = 0;
+            this.fromString(x2, 256);
           }
         }
         function bnToByteArray() {
-          var i = this.t, r = new Array();
-          r[0] = this.s;
-          var p = this.DB - i * this.DB % 8, d, k = 0;
-          if (i-- > 0) {
-            if (p < this.DB && (d = this[i] >> p) != (this.s & this.DM) >> p)
-              r[k++] = d | this.s << this.DB - p;
-            while (i >= 0) {
-              if (p < 8) {
-                d = (this[i] & (1 << p) - 1) << 8 - p;
-                d |= this[--i] >> (p += this.DB - 8);
+          var i2 = this.t, r2 = new Array();
+          r2[0] = this.s;
+          var p2 = this.DB - i2 * this.DB % 8, d2, k = 0;
+          if (i2-- > 0) {
+            if (p2 < this.DB && (d2 = this[i2] >> p2) != (this.s & this.DM) >> p2)
+              r2[k++] = d2 | this.s << this.DB - p2;
+            while (i2 >= 0) {
+              if (p2 < 8) {
+                d2 = (this[i2] & (1 << p2) - 1) << 8 - p2;
+                d2 |= this[--i2] >> (p2 += this.DB - 8);
               } else {
-                d = this[i] >> (p -= 8) & 255;
-                if (p <= 0) {
-                  p += this.DB;
-                  --i;
+                d2 = this[i2] >> (p2 -= 8) & 255;
+                if (p2 <= 0) {
+                  p2 += this.DB;
+                  --i2;
                 }
               }
-              if ((d & 128) != 0) d |= -256;
-              if (k == 0 && (this.s & 128) != (d & 128)) ++k;
-              if (k > 0 || d != this.s) r[k++] = d;
+              if ((d2 & 128) != 0) d2 |= -256;
+              if (k == 0 && (this.s & 128) != (d2 & 128)) ++k;
+              if (k > 0 || d2 != this.s) r2[k++] = d2;
             }
           }
-          return r;
+          return r2;
         }
-        function bnEquals(a) {
-          return this.compareTo(a) == 0;
+        function bnEquals(a2) {
+          return this.compareTo(a2) == 0;
         }
-        function bnMin(a) {
-          return this.compareTo(a) < 0 ? this : a;
+        function bnMin(a2) {
+          return this.compareTo(a2) < 0 ? this : a2;
         }
-        function bnMax(a) {
-          return this.compareTo(a) > 0 ? this : a;
+        function bnMax(a2) {
+          return this.compareTo(a2) > 0 ? this : a2;
         }
-        function bnpBitwiseTo(a, op, r) {
-          var i, f, m = Math.min(a.t, this.t);
-          for (i = 0; i < m; ++i) r[i] = op(this[i], a[i]);
-          if (a.t < this.t) {
-            f = a.s & this.DM;
-            for (i = m; i < this.t; ++i) r[i] = op(this[i], f);
-            r.t = this.t;
+        function bnpBitwiseTo(a2, op, r2) {
+          var i2, f2, m = Math.min(a2.t, this.t);
+          for (i2 = 0; i2 < m; ++i2) r2[i2] = op(this[i2], a2[i2]);
+          if (a2.t < this.t) {
+            f2 = a2.s & this.DM;
+            for (i2 = m; i2 < this.t; ++i2) r2[i2] = op(this[i2], f2);
+            r2.t = this.t;
           } else {
-            f = this.s & this.DM;
-            for (i = m; i < a.t; ++i) r[i] = op(f, a[i]);
-            r.t = a.t;
+            f2 = this.s & this.DM;
+            for (i2 = m; i2 < a2.t; ++i2) r2[i2] = op(f2, a2[i2]);
+            r2.t = a2.t;
           }
-          r.s = op(this.s, a.s);
-          r.clamp();
+          r2.s = op(this.s, a2.s);
+          r2.clamp();
         }
-        function op_and(x, y) {
-          return x & y;
+        function op_and(x2, y2) {
+          return x2 & y2;
         }
-        function bnAnd(a) {
-          var r = nbi();
-          this.bitwiseTo(a, op_and, r);
-          return r;
+        function bnAnd(a2) {
+          var r2 = nbi();
+          this.bitwiseTo(a2, op_and, r2);
+          return r2;
         }
-        function op_or(x, y) {
-          return x | y;
+        function op_or(x2, y2) {
+          return x2 | y2;
         }
-        function bnOr(a) {
-          var r = nbi();
-          this.bitwiseTo(a, op_or, r);
-          return r;
+        function bnOr(a2) {
+          var r2 = nbi();
+          this.bitwiseTo(a2, op_or, r2);
+          return r2;
         }
-        function op_xor(x, y) {
-          return x ^ y;
+        function op_xor(x2, y2) {
+          return x2 ^ y2;
         }
-        function bnXor(a) {
-          var r = nbi();
-          this.bitwiseTo(a, op_xor, r);
-          return r;
+        function bnXor(a2) {
+          var r2 = nbi();
+          this.bitwiseTo(a2, op_xor, r2);
+          return r2;
         }
-        function op_andnot(x, y) {
-          return x & ~y;
+        function op_andnot(x2, y2) {
+          return x2 & ~y2;
         }
-        function bnAndNot(a) {
-          var r = nbi();
-          this.bitwiseTo(a, op_andnot, r);
-          return r;
+        function bnAndNot(a2) {
+          var r2 = nbi();
+          this.bitwiseTo(a2, op_andnot, r2);
+          return r2;
         }
         function bnNot() {
-          var r = nbi();
-          for (var i = 0; i < this.t; ++i) r[i] = this.DM & ~this[i];
-          r.t = this.t;
-          r.s = ~this.s;
-          return r;
+          var r2 = nbi();
+          for (var i2 = 0; i2 < this.t; ++i2) r2[i2] = this.DM & ~this[i2];
+          r2.t = this.t;
+          r2.s = ~this.s;
+          return r2;
         }
-        function bnShiftLeft(n) {
-          var r = nbi();
-          if (n < 0) this.rShiftTo(-n, r);
-          else this.lShiftTo(n, r);
-          return r;
+        function bnShiftLeft(n2) {
+          var r2 = nbi();
+          if (n2 < 0) this.rShiftTo(-n2, r2);
+          else this.lShiftTo(n2, r2);
+          return r2;
         }
-        function bnShiftRight(n) {
-          var r = nbi();
-          if (n < 0) this.lShiftTo(-n, r);
-          else this.rShiftTo(n, r);
-          return r;
+        function bnShiftRight(n2) {
+          var r2 = nbi();
+          if (n2 < 0) this.lShiftTo(-n2, r2);
+          else this.rShiftTo(n2, r2);
+          return r2;
         }
-        function lbit(x) {
-          if (x == 0) return -1;
-          var r = 0;
-          if ((x & 65535) == 0) {
-            x >>= 16;
-            r += 16;
+        function lbit(x2) {
+          if (x2 == 0) return -1;
+          var r2 = 0;
+          if ((x2 & 65535) == 0) {
+            x2 >>= 16;
+            r2 += 16;
           }
-          if ((x & 255) == 0) {
-            x >>= 8;
-            r += 8;
+          if ((x2 & 255) == 0) {
+            x2 >>= 8;
+            r2 += 8;
           }
-          if ((x & 15) == 0) {
-            x >>= 4;
-            r += 4;
+          if ((x2 & 15) == 0) {
+            x2 >>= 4;
+            r2 += 4;
           }
-          if ((x & 3) == 0) {
-            x >>= 2;
-            r += 2;
+          if ((x2 & 3) == 0) {
+            x2 >>= 2;
+            r2 += 2;
           }
-          if ((x & 1) == 0) ++r;
-          return r;
+          if ((x2 & 1) == 0) ++r2;
+          return r2;
         }
         function bnGetLowestSetBit() {
-          for (var i = 0; i < this.t; ++i)
-            if (this[i] != 0) return i * this.DB + lbit(this[i]);
+          for (var i2 = 0; i2 < this.t; ++i2)
+            if (this[i2] != 0) return i2 * this.DB + lbit(this[i2]);
           if (this.s < 0) return this.t * this.DB;
           return -1;
         }
-        function cbit(x) {
-          var r = 0;
-          while (x != 0) {
-            x &= x - 1;
-            ++r;
+        function cbit(x2) {
+          var r2 = 0;
+          while (x2 != 0) {
+            x2 &= x2 - 1;
+            ++r2;
           }
-          return r;
+          return r2;
         }
         function bnBitCount() {
-          var r = 0, x = this.s & this.DM;
-          for (var i = 0; i < this.t; ++i) r += cbit(this[i] ^ x);
-          return r;
+          var r2 = 0, x2 = this.s & this.DM;
+          for (var i2 = 0; i2 < this.t; ++i2) r2 += cbit(this[i2] ^ x2);
+          return r2;
         }
-        function bnTestBit(n) {
-          var j = Math.floor(n / this.DB);
+        function bnTestBit(n2) {
+          var j = Math.floor(n2 / this.DB);
           if (j >= this.t) return this.s != 0;
-          return (this[j] & 1 << n % this.DB) != 0;
+          return (this[j] & 1 << n2 % this.DB) != 0;
         }
-        function bnpChangeBit(n, op) {
-          var r = BigInteger.ONE.shiftLeft(n);
-          this.bitwiseTo(r, op, r);
-          return r;
+        function bnpChangeBit(n2, op) {
+          var r2 = BigInteger.ONE.shiftLeft(n2);
+          this.bitwiseTo(r2, op, r2);
+          return r2;
         }
-        function bnSetBit(n) {
-          return this.changeBit(n, op_or);
+        function bnSetBit(n2) {
+          return this.changeBit(n2, op_or);
         }
-        function bnClearBit(n) {
-          return this.changeBit(n, op_andnot);
+        function bnClearBit(n2) {
+          return this.changeBit(n2, op_andnot);
         }
-        function bnFlipBit(n) {
-          return this.changeBit(n, op_xor);
+        function bnFlipBit(n2) {
+          return this.changeBit(n2, op_xor);
         }
-        function bnpAddTo(a, r) {
-          var i = 0, c = 0, m = Math.min(a.t, this.t);
-          while (i < m) {
-            c += this[i] + a[i];
-            r[i++] = c & this.DM;
+        function bnpAddTo(a2, r2) {
+          var i2 = 0, c = 0, m = Math.min(a2.t, this.t);
+          while (i2 < m) {
+            c += this[i2] + a2[i2];
+            r2[i2++] = c & this.DM;
             c >>= this.DB;
           }
-          if (a.t < this.t) {
-            c += a.s;
-            while (i < this.t) {
-              c += this[i];
-              r[i++] = c & this.DM;
+          if (a2.t < this.t) {
+            c += a2.s;
+            while (i2 < this.t) {
+              c += this[i2];
+              r2[i2++] = c & this.DM;
               c >>= this.DB;
             }
             c += this.s;
           } else {
             c += this.s;
-            while (i < a.t) {
-              c += a[i];
-              r[i++] = c & this.DM;
+            while (i2 < a2.t) {
+              c += a2[i2];
+              r2[i2++] = c & this.DM;
               c >>= this.DB;
             }
-            c += a.s;
+            c += a2.s;
           }
-          r.s = c < 0 ? -1 : 0;
-          if (c > 0) r[i++] = c;
-          else if (c < -1) r[i++] = this.DV + c;
-          r.t = i;
-          r.clamp();
+          r2.s = c < 0 ? -1 : 0;
+          if (c > 0) r2[i2++] = c;
+          else if (c < -1) r2[i2++] = this.DV + c;
+          r2.t = i2;
+          r2.clamp();
         }
-        function bnAdd(a) {
-          var r = nbi();
-          this.addTo(a, r);
-          return r;
+        function bnAdd(a2) {
+          var r2 = nbi();
+          this.addTo(a2, r2);
+          return r2;
         }
-        function bnSubtract(a) {
-          var r = nbi();
-          this.subTo(a, r);
-          return r;
+        function bnSubtract(a2) {
+          var r2 = nbi();
+          this.subTo(a2, r2);
+          return r2;
         }
-        function bnMultiply(a) {
-          var r = nbi();
-          this.multiplyTo(a, r);
-          return r;
+        function bnMultiply(a2) {
+          var r2 = nbi();
+          this.multiplyTo(a2, r2);
+          return r2;
         }
         function bnSquare() {
-          var r = nbi();
-          this.squareTo(r);
-          return r;
+          var r2 = nbi();
+          this.squareTo(r2);
+          return r2;
         }
-        function bnDivide(a) {
-          var r = nbi();
-          this.divRemTo(a, r, null);
-          return r;
+        function bnDivide(a2) {
+          var r2 = nbi();
+          this.divRemTo(a2, r2, null);
+          return r2;
         }
-        function bnRemainder(a) {
-          var r = nbi();
-          this.divRemTo(a, null, r);
-          return r;
+        function bnRemainder(a2) {
+          var r2 = nbi();
+          this.divRemTo(a2, null, r2);
+          return r2;
         }
-        function bnDivideAndRemainder(a) {
-          var q = nbi(), r = nbi();
-          this.divRemTo(a, q, r);
-          return new Array(q, r);
+        function bnDivideAndRemainder(a2) {
+          var q = nbi(), r2 = nbi();
+          this.divRemTo(a2, q, r2);
+          return new Array(q, r2);
         }
-        function bnpDMultiply(n) {
-          this[this.t] = this.am(0, n - 1, this, 0, 0, this.t);
+        function bnpDMultiply(n2) {
+          this[this.t] = this.am(0, n2 - 1, this, 0, 0, this.t);
           ++this.t;
           this.clamp();
         }
-        function bnpDAddOffset(n, w) {
-          if (n == 0) return;
-          while (this.t <= w) this[this.t++] = 0;
-          this[w] += n;
-          while (this[w] >= this.DV) {
-            this[w] -= this.DV;
-            if (++w >= this.t) this[this.t++] = 0;
-            ++this[w];
+        function bnpDAddOffset(n2, w2) {
+          if (n2 == 0) return;
+          while (this.t <= w2) this[this.t++] = 0;
+          this[w2] += n2;
+          while (this[w2] >= this.DV) {
+            this[w2] -= this.DV;
+            if (++w2 >= this.t) this[this.t++] = 0;
+            ++this[w2];
           }
         }
         function NullExp() {
         }
-        function nNop(x) {
-          return x;
+        function nNop(x2) {
+          return x2;
         }
-        function nMulTo(x, y, r) {
-          x.multiplyTo(y, r);
+        function nMulTo(x2, y2, r2) {
+          x2.multiplyTo(y2, r2);
         }
-        function nSqrTo(x, r) {
-          x.squareTo(r);
+        function nSqrTo(x2, r2) {
+          x2.squareTo(r2);
         }
         NullExp.prototype.convert = nNop;
         NullExp.prototype.revert = nNop;
         NullExp.prototype.mulTo = nMulTo;
         NullExp.prototype.sqrTo = nSqrTo;
-        function bnPow(e) {
-          return this.exp(e, new NullExp());
+        function bnPow(e2) {
+          return this.exp(e2, new NullExp());
         }
-        function bnpMultiplyLowerTo(a, n, r) {
-          var i = Math.min(this.t + a.t, n);
-          r.s = 0;
-          r.t = i;
-          while (i > 0) r[--i] = 0;
+        function bnpMultiplyLowerTo(a2, n2, r2) {
+          var i2 = Math.min(this.t + a2.t, n2);
+          r2.s = 0;
+          r2.t = i2;
+          while (i2 > 0) r2[--i2] = 0;
           var j;
-          for (j = r.t - this.t; i < j; ++i) r[i + this.t] = this.am(0, a[i], r, i, 0, this.t);
-          for (j = Math.min(a.t, n); i < j; ++i) this.am(0, a[i], r, i, 0, n - i);
-          r.clamp();
+          for (j = r2.t - this.t; i2 < j; ++i2) r2[i2 + this.t] = this.am(0, a2[i2], r2, i2, 0, this.t);
+          for (j = Math.min(a2.t, n2); i2 < j; ++i2) this.am(0, a2[i2], r2, i2, 0, n2 - i2);
+          r2.clamp();
         }
-        function bnpMultiplyUpperTo(a, n, r) {
-          --n;
-          var i = r.t = this.t + a.t - n;
-          r.s = 0;
-          while (--i >= 0) r[i] = 0;
-          for (i = Math.max(n - this.t, 0); i < a.t; ++i)
-            r[this.t + i - n] = this.am(n - i, a[i], r, 0, 0, this.t + i - n);
-          r.clamp();
-          r.drShiftTo(1, r);
+        function bnpMultiplyUpperTo(a2, n2, r2) {
+          --n2;
+          var i2 = r2.t = this.t + a2.t - n2;
+          r2.s = 0;
+          while (--i2 >= 0) r2[i2] = 0;
+          for (i2 = Math.max(n2 - this.t, 0); i2 < a2.t; ++i2)
+            r2[this.t + i2 - n2] = this.am(n2 - i2, a2[i2], r2, 0, 0, this.t + i2 - n2);
+          r2.clamp();
+          r2.drShiftTo(1, r2);
         }
         function Barrett(m) {
           this.r2 = nbi();
@@ -1467,235 +1467,235 @@
           this.mu = this.r2.divide(m);
           this.m = m;
         }
-        function barrettConvert(x) {
-          if (x.s < 0 || x.t > 2 * this.m.t) return x.mod(this.m);
-          else if (x.compareTo(this.m) < 0) return x;
+        function barrettConvert(x2) {
+          if (x2.s < 0 || x2.t > 2 * this.m.t) return x2.mod(this.m);
+          else if (x2.compareTo(this.m) < 0) return x2;
           else {
-            var r = nbi();
-            x.copyTo(r);
-            this.reduce(r);
-            return r;
+            var r2 = nbi();
+            x2.copyTo(r2);
+            this.reduce(r2);
+            return r2;
           }
         }
-        function barrettRevert(x) {
-          return x;
+        function barrettRevert(x2) {
+          return x2;
         }
-        function barrettReduce(x) {
-          x.drShiftTo(this.m.t - 1, this.r2);
-          if (x.t > this.m.t + 1) {
-            x.t = this.m.t + 1;
-            x.clamp();
+        function barrettReduce(x2) {
+          x2.drShiftTo(this.m.t - 1, this.r2);
+          if (x2.t > this.m.t + 1) {
+            x2.t = this.m.t + 1;
+            x2.clamp();
           }
           this.mu.multiplyUpperTo(this.r2, this.m.t + 1, this.q3);
           this.m.multiplyLowerTo(this.q3, this.m.t + 1, this.r2);
-          while (x.compareTo(this.r2) < 0) x.dAddOffset(1, this.m.t + 1);
-          x.subTo(this.r2, x);
-          while (x.compareTo(this.m) >= 0) x.subTo(this.m, x);
+          while (x2.compareTo(this.r2) < 0) x2.dAddOffset(1, this.m.t + 1);
+          x2.subTo(this.r2, x2);
+          while (x2.compareTo(this.m) >= 0) x2.subTo(this.m, x2);
         }
-        function barrettSqrTo(x, r) {
-          x.squareTo(r);
-          this.reduce(r);
+        function barrettSqrTo(x2, r2) {
+          x2.squareTo(r2);
+          this.reduce(r2);
         }
-        function barrettMulTo(x, y, r) {
-          x.multiplyTo(y, r);
-          this.reduce(r);
+        function barrettMulTo(x2, y2, r2) {
+          x2.multiplyTo(y2, r2);
+          this.reduce(r2);
         }
         Barrett.prototype.convert = barrettConvert;
         Barrett.prototype.revert = barrettRevert;
         Barrett.prototype.reduce = barrettReduce;
         Barrett.prototype.mulTo = barrettMulTo;
         Barrett.prototype.sqrTo = barrettSqrTo;
-        function bnModPow(e, m) {
-          var i = e.bitLength(), k, r = nbv(1), z2;
-          if (i <= 0) return r;
-          else if (i < 18) k = 1;
-          else if (i < 48) k = 3;
-          else if (i < 144) k = 4;
-          else if (i < 768) k = 5;
+        function bnModPow(e2, m) {
+          var i2 = e2.bitLength(), k, r2 = nbv(1), z3;
+          if (i2 <= 0) return r2;
+          else if (i2 < 18) k = 1;
+          else if (i2 < 48) k = 3;
+          else if (i2 < 144) k = 4;
+          else if (i2 < 768) k = 5;
           else k = 6;
-          if (i < 8)
-            z2 = new Classic(m);
+          if (i2 < 8)
+            z3 = new Classic(m);
           else if (m.isEven())
-            z2 = new Barrett(m);
+            z3 = new Barrett(m);
           else
-            z2 = new Montgomery(m);
-          var g = new Array(), n = 3, k1 = k - 1, km = (1 << k) - 1;
-          g[1] = z2.convert(this);
+            z3 = new Montgomery(m);
+          var g2 = new Array(), n2 = 3, k1 = k - 1, km = (1 << k) - 1;
+          g2[1] = z3.convert(this);
           if (k > 1) {
-            var g2 = nbi();
-            z2.sqrTo(g[1], g2);
-            while (n <= km) {
-              g[n] = nbi();
-              z2.mulTo(g2, g[n - 2], g[n]);
-              n += 2;
+            var g22 = nbi();
+            z3.sqrTo(g2[1], g22);
+            while (n2 <= km) {
+              g2[n2] = nbi();
+              z3.mulTo(g22, g2[n2 - 2], g2[n2]);
+              n2 += 2;
             }
           }
-          var j = e.t - 1, w, is1 = true, r2 = nbi(), t2;
-          i = nbits(e[j]) - 1;
+          var j = e2.t - 1, w2, is1 = true, r22 = nbi(), t3;
+          i2 = nbits(e2[j]) - 1;
           while (j >= 0) {
-            if (i >= k1) w = e[j] >> i - k1 & km;
+            if (i2 >= k1) w2 = e2[j] >> i2 - k1 & km;
             else {
-              w = (e[j] & (1 << i + 1) - 1) << k1 - i;
-              if (j > 0) w |= e[j - 1] >> this.DB + i - k1;
+              w2 = (e2[j] & (1 << i2 + 1) - 1) << k1 - i2;
+              if (j > 0) w2 |= e2[j - 1] >> this.DB + i2 - k1;
             }
-            n = k;
-            while ((w & 1) == 0) {
-              w >>= 1;
-              --n;
+            n2 = k;
+            while ((w2 & 1) == 0) {
+              w2 >>= 1;
+              --n2;
             }
-            if ((i -= n) < 0) {
-              i += this.DB;
+            if ((i2 -= n2) < 0) {
+              i2 += this.DB;
               --j;
             }
             if (is1) {
-              g[w].copyTo(r);
+              g2[w2].copyTo(r2);
               is1 = false;
             } else {
-              while (n > 1) {
-                z2.sqrTo(r, r2);
-                z2.sqrTo(r2, r);
-                n -= 2;
+              while (n2 > 1) {
+                z3.sqrTo(r2, r22);
+                z3.sqrTo(r22, r2);
+                n2 -= 2;
               }
-              if (n > 0) z2.sqrTo(r, r2);
+              if (n2 > 0) z3.sqrTo(r2, r22);
               else {
-                t2 = r;
-                r = r2;
-                r2 = t2;
+                t3 = r2;
+                r2 = r22;
+                r22 = t3;
               }
-              z2.mulTo(r2, g[w], r);
+              z3.mulTo(r22, g2[w2], r2);
             }
-            while (j >= 0 && (e[j] & 1 << i) == 0) {
-              z2.sqrTo(r, r2);
-              t2 = r;
-              r = r2;
-              r2 = t2;
-              if (--i < 0) {
-                i = this.DB - 1;
+            while (j >= 0 && (e2[j] & 1 << i2) == 0) {
+              z3.sqrTo(r2, r22);
+              t3 = r2;
+              r2 = r22;
+              r22 = t3;
+              if (--i2 < 0) {
+                i2 = this.DB - 1;
                 --j;
               }
             }
           }
-          return z2.revert(r);
+          return z3.revert(r2);
         }
-        function bnGCD(a) {
-          var x = this.s < 0 ? this.negate() : this.clone();
-          var y = a.s < 0 ? a.negate() : a.clone();
-          if (x.compareTo(y) < 0) {
-            var t2 = x;
-            x = y;
-            y = t2;
+        function bnGCD(a2) {
+          var x2 = this.s < 0 ? this.negate() : this.clone();
+          var y2 = a2.s < 0 ? a2.negate() : a2.clone();
+          if (x2.compareTo(y2) < 0) {
+            var t3 = x2;
+            x2 = y2;
+            y2 = t3;
           }
-          var i = x.getLowestSetBit(), g = y.getLowestSetBit();
-          if (g < 0) return x;
-          if (i < g) g = i;
-          if (g > 0) {
-            x.rShiftTo(g, x);
-            y.rShiftTo(g, y);
+          var i2 = x2.getLowestSetBit(), g2 = y2.getLowestSetBit();
+          if (g2 < 0) return x2;
+          if (i2 < g2) g2 = i2;
+          if (g2 > 0) {
+            x2.rShiftTo(g2, x2);
+            y2.rShiftTo(g2, y2);
           }
-          while (x.signum() > 0) {
-            if ((i = x.getLowestSetBit()) > 0) x.rShiftTo(i, x);
-            if ((i = y.getLowestSetBit()) > 0) y.rShiftTo(i, y);
-            if (x.compareTo(y) >= 0) {
-              x.subTo(y, x);
-              x.rShiftTo(1, x);
+          while (x2.signum() > 0) {
+            if ((i2 = x2.getLowestSetBit()) > 0) x2.rShiftTo(i2, x2);
+            if ((i2 = y2.getLowestSetBit()) > 0) y2.rShiftTo(i2, y2);
+            if (x2.compareTo(y2) >= 0) {
+              x2.subTo(y2, x2);
+              x2.rShiftTo(1, x2);
             } else {
-              y.subTo(x, y);
-              y.rShiftTo(1, y);
+              y2.subTo(x2, y2);
+              y2.rShiftTo(1, y2);
             }
           }
-          if (g > 0) y.lShiftTo(g, y);
-          return y;
+          if (g2 > 0) y2.lShiftTo(g2, y2);
+          return y2;
         }
-        function bnpModInt(n) {
-          if (n <= 0) return 0;
-          var d = this.DV % n, r = this.s < 0 ? n - 1 : 0;
+        function bnpModInt(n2) {
+          if (n2 <= 0) return 0;
+          var d2 = this.DV % n2, r2 = this.s < 0 ? n2 - 1 : 0;
           if (this.t > 0)
-            if (d == 0) r = this[0] % n;
-            else for (var i = this.t - 1; i >= 0; --i) r = (d * r + this[i]) % n;
-          return r;
+            if (d2 == 0) r2 = this[0] % n2;
+            else for (var i2 = this.t - 1; i2 >= 0; --i2) r2 = (d2 * r2 + this[i2]) % n2;
+          return r2;
         }
         function bnModInverse(m) {
           var ac = m.isEven();
           if (this.isEven() && ac || m.signum() == 0) return BigInteger.ZERO;
-          var u = m.clone(), v = this.clone();
-          var a = nbv(1), b = nbv(0), c = nbv(0), d = nbv(1);
-          while (u.signum() != 0) {
-            while (u.isEven()) {
-              u.rShiftTo(1, u);
+          var u2 = m.clone(), v2 = this.clone();
+          var a2 = nbv(1), b2 = nbv(0), c = nbv(0), d2 = nbv(1);
+          while (u2.signum() != 0) {
+            while (u2.isEven()) {
+              u2.rShiftTo(1, u2);
               if (ac) {
-                if (!a.isEven() || !b.isEven()) {
-                  a.addTo(this, a);
-                  b.subTo(m, b);
+                if (!a2.isEven() || !b2.isEven()) {
+                  a2.addTo(this, a2);
+                  b2.subTo(m, b2);
                 }
-                a.rShiftTo(1, a);
-              } else if (!b.isEven()) b.subTo(m, b);
-              b.rShiftTo(1, b);
+                a2.rShiftTo(1, a2);
+              } else if (!b2.isEven()) b2.subTo(m, b2);
+              b2.rShiftTo(1, b2);
             }
-            while (v.isEven()) {
-              v.rShiftTo(1, v);
+            while (v2.isEven()) {
+              v2.rShiftTo(1, v2);
               if (ac) {
-                if (!c.isEven() || !d.isEven()) {
+                if (!c.isEven() || !d2.isEven()) {
                   c.addTo(this, c);
-                  d.subTo(m, d);
+                  d2.subTo(m, d2);
                 }
                 c.rShiftTo(1, c);
-              } else if (!d.isEven()) d.subTo(m, d);
-              d.rShiftTo(1, d);
+              } else if (!d2.isEven()) d2.subTo(m, d2);
+              d2.rShiftTo(1, d2);
             }
-            if (u.compareTo(v) >= 0) {
-              u.subTo(v, u);
-              if (ac) a.subTo(c, a);
-              b.subTo(d, b);
+            if (u2.compareTo(v2) >= 0) {
+              u2.subTo(v2, u2);
+              if (ac) a2.subTo(c, a2);
+              b2.subTo(d2, b2);
             } else {
-              v.subTo(u, v);
-              if (ac) c.subTo(a, c);
-              d.subTo(b, d);
+              v2.subTo(u2, v2);
+              if (ac) c.subTo(a2, c);
+              d2.subTo(b2, d2);
             }
           }
-          if (v.compareTo(BigInteger.ONE) != 0) return BigInteger.ZERO;
-          if (d.compareTo(m) >= 0) return d.subtract(m);
-          if (d.signum() < 0) d.addTo(m, d);
-          else return d;
-          if (d.signum() < 0) return d.add(m);
-          else return d;
+          if (v2.compareTo(BigInteger.ONE) != 0) return BigInteger.ZERO;
+          if (d2.compareTo(m) >= 0) return d2.subtract(m);
+          if (d2.signum() < 0) d2.addTo(m, d2);
+          else return d2;
+          if (d2.signum() < 0) return d2.add(m);
+          else return d2;
         }
         var lowprimes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997];
         var lplim = (1 << 26) / lowprimes[lowprimes.length - 1];
-        function bnIsProbablePrime(t2) {
-          var i, x = this.abs();
-          if (x.t == 1 && x[0] <= lowprimes[lowprimes.length - 1]) {
-            for (i = 0; i < lowprimes.length; ++i)
-              if (x[0] == lowprimes[i]) return true;
+        function bnIsProbablePrime(t3) {
+          var i2, x2 = this.abs();
+          if (x2.t == 1 && x2[0] <= lowprimes[lowprimes.length - 1]) {
+            for (i2 = 0; i2 < lowprimes.length; ++i2)
+              if (x2[0] == lowprimes[i2]) return true;
             return false;
           }
-          if (x.isEven()) return false;
-          i = 1;
-          while (i < lowprimes.length) {
-            var m = lowprimes[i], j = i + 1;
+          if (x2.isEven()) return false;
+          i2 = 1;
+          while (i2 < lowprimes.length) {
+            var m = lowprimes[i2], j = i2 + 1;
             while (j < lowprimes.length && m < lplim) m *= lowprimes[j++];
-            m = x.modInt(m);
-            while (i < j) if (m % lowprimes[i++] == 0) return false;
+            m = x2.modInt(m);
+            while (i2 < j) if (m % lowprimes[i2++] == 0) return false;
           }
-          return x.millerRabin(t2);
+          return x2.millerRabin(t3);
         }
-        function bnpMillerRabin(t2) {
+        function bnpMillerRabin(t3) {
           var n1 = this.subtract(BigInteger.ONE);
           var k = n1.getLowestSetBit();
           if (k <= 0) return false;
-          var r = n1.shiftRight(k);
-          t2 = t2 + 1 >> 1;
-          if (t2 > lowprimes.length) t2 = lowprimes.length;
-          var a = nbi();
-          for (var i = 0; i < t2; ++i) {
-            a.fromInt(lowprimes[Math.floor(Math.random() * lowprimes.length)]);
-            var y = a.modPow(r, this);
-            if (y.compareTo(BigInteger.ONE) != 0 && y.compareTo(n1) != 0) {
+          var r2 = n1.shiftRight(k);
+          t3 = t3 + 1 >> 1;
+          if (t3 > lowprimes.length) t3 = lowprimes.length;
+          var a2 = nbi();
+          for (var i2 = 0; i2 < t3; ++i2) {
+            a2.fromInt(lowprimes[Math.floor(Math.random() * lowprimes.length)]);
+            var y2 = a2.modPow(r2, this);
+            if (y2.compareTo(BigInteger.ONE) != 0 && y2.compareTo(n1) != 0) {
               var j = 1;
-              while (j++ < k && y.compareTo(n1) != 0) {
-                y = y.modPowInt(2, this);
-                if (y.compareTo(BigInteger.ONE) == 0) return false;
+              while (j++ < k && y2.compareTo(n1) != 0) {
+                y2 = y2.modPowInt(2, this);
+                if (y2.compareTo(BigInteger.ONE) == 0) return false;
               }
-              if (y.compareTo(n1) != 0) return false;
+              if (y2.compareTo(n1) != 0) return false;
             }
           }
           return true;
@@ -1751,11 +1751,11 @@
         var rng_state;
         var rng_pool;
         var rng_pptr;
-        function rng_seed_int(x) {
-          rng_pool[rng_pptr++] ^= x & 255;
-          rng_pool[rng_pptr++] ^= x >> 8 & 255;
-          rng_pool[rng_pptr++] ^= x >> 16 & 255;
-          rng_pool[rng_pptr++] ^= x >> 24 & 255;
+        function rng_seed_int(x2) {
+          rng_pool[rng_pptr++] ^= x2 & 255;
+          rng_pool[rng_pptr++] ^= x2 >> 8 & 255;
+          rng_pool[rng_pptr++] ^= x2 >> 16 & 255;
+          rng_pool[rng_pptr++] ^= x2 >> 24 & 255;
           if (rng_pptr >= rng_psize) rng_pptr -= rng_psize;
         }
         function rng_seed_time() {
@@ -1764,23 +1764,23 @@
         if (rng_pool == null) {
           rng_pool = new Array();
           rng_pptr = 0;
-          var t;
+          var t2;
           if (typeof window !== "undefined" && window.crypto) {
             if (window.crypto.getRandomValues) {
               var ua = new Uint8Array(32);
               window.crypto.getRandomValues(ua);
-              for (t = 0; t < 32; ++t)
-                rng_pool[rng_pptr++] = ua[t];
+              for (t2 = 0; t2 < 32; ++t2)
+                rng_pool[rng_pptr++] = ua[t2];
             } else if (navigator.appName == "Netscape" && navigator.appVersion < "5") {
-              var z = window.crypto.random(32);
-              for (t = 0; t < z.length; ++t)
-                rng_pool[rng_pptr++] = z.charCodeAt(t) & 255;
+              var z2 = window.crypto.random(32);
+              for (t2 = 0; t2 < z2.length; ++t2)
+                rng_pool[rng_pptr++] = z2.charCodeAt(t2) & 255;
             }
           }
           while (rng_pptr < rng_psize) {
-            t = Math.floor(65536 * Math.random());
-            rng_pool[rng_pptr++] = t >>> 8;
-            rng_pool[rng_pptr++] = t & 255;
+            t2 = Math.floor(65536 * Math.random());
+            rng_pool[rng_pptr++] = t2 >>> 8;
+            rng_pool[rng_pptr++] = t2 & 255;
           }
           rng_pptr = 0;
           rng_seed_time();
@@ -1797,8 +1797,8 @@
           return rng_state.next();
         }
         function rng_get_bytes(ba) {
-          var i;
-          for (i = 0; i < ba.length; ++i) ba[i] = rng_get_byte();
+          var i2;
+          for (i2 = 0; i2 < ba.length; ++i2) ba[i2] = rng_get_byte();
         }
         function SecureRandom() {
         }
@@ -1809,27 +1809,27 @@
           this.S = new Array();
         }
         function ARC4init(key) {
-          var i, j, t2;
-          for (i = 0; i < 256; ++i)
-            this.S[i] = i;
+          var i2, j, t3;
+          for (i2 = 0; i2 < 256; ++i2)
+            this.S[i2] = i2;
           j = 0;
-          for (i = 0; i < 256; ++i) {
-            j = j + this.S[i] + key[i % key.length] & 255;
-            t2 = this.S[i];
-            this.S[i] = this.S[j];
-            this.S[j] = t2;
+          for (i2 = 0; i2 < 256; ++i2) {
+            j = j + this.S[i2] + key[i2 % key.length] & 255;
+            t3 = this.S[i2];
+            this.S[i2] = this.S[j];
+            this.S[j] = t3;
           }
           this.i = 0;
           this.j = 0;
         }
         function ARC4next() {
-          var t2;
+          var t3;
           this.i = this.i + 1 & 255;
           this.j = this.j + this.S[this.i] & 255;
-          t2 = this.S[this.i];
+          t3 = this.S[this.i];
           this.S[this.i] = this.S[this.j];
-          this.S[this.j] = t2;
-          return this.S[t2 + this.S[this.i] & 255];
+          this.S[this.j] = t3;
+          return this.S[t3 + this.S[this.i] & 255];
         }
         Arcfour.prototype.init = ARC4init;
         Arcfour.prototype.next = ARC4next;
@@ -1858,22 +1858,22 @@
     "node_modules/sm-crypto/src/sm2/asn1.js"(exports, module) {
       var { BigInteger } = require_jsbn();
       function bigintToValue(bigint) {
-        let h = bigint.toString(16);
-        if (h[0] !== "-") {
-          if (h.length % 2 === 1) h = "0" + h;
-          else if (!h.match(/^[0-7]/)) h = "00" + h;
+        let h2 = bigint.toString(16);
+        if (h2[0] !== "-") {
+          if (h2.length % 2 === 1) h2 = "0" + h2;
+          else if (!h2.match(/^[0-7]/)) h2 = "00" + h2;
         } else {
-          h = h.substr(1);
-          let len = h.length;
+          h2 = h2.substr(1);
+          let len = h2.length;
           if (len % 2 === 1) len += 1;
-          else if (!h.match(/^[0-7]/)) len += 2;
+          else if (!h2.match(/^[0-7]/)) len += 2;
           let mask = "";
-          for (let i = 0; i < len; i++) mask += "f";
+          for (let i2 = 0; i2 < len; i2++) mask += "f";
           mask = new BigInteger(mask, 16);
-          h = mask.xor(bigint).add(BigInteger.ONE);
-          h = h.toString(16).replace(/^-/, "");
+          h2 = mask.xor(bigint).add(BigInteger.ONE);
+          h2 = h2.toString(16).replace(/^-/, "");
         }
-        return h;
+        return h2;
       }
       var ASN1Object = class {
         constructor() {
@@ -1894,10 +1894,10 @@
           return this.tlv;
         }
         getLength() {
-          const n = this.v.length / 2;
-          let nHex = n.toString(16);
+          const n2 = this.v.length / 2;
+          let nHex = n2.toString(16);
           if (nHex.length % 2 === 1) nHex = "0" + nHex;
-          if (n < 128) {
+          if (n2 < 128) {
             return nHex;
           } else {
             const head = 128 + nHex.length / 2;
@@ -1974,9 +1974,9 @@
         /**
          * ASN.1 der 编码，针对 sm2 签名
          */
-        encodeDer(r, s) {
-          const derR = new DERInteger(r);
-          const derS = new DERInteger(s);
+        encodeDer(r2, s2) {
+          const derR = new DERInteger(r2);
+          const derS = new DERInteger(s2);
           const derSeq = new DERSequence([derR, derS]);
           return derSeq.getEncodedHex();
         },
@@ -2003,9 +2003,9 @@
           if (sParsed.tag !== "02") throw new Error("invalid DER: expected INTEGER (0x02) for S");
           assertMinimalInteger(sParsed.valueHex);
           if (sParsed.nextStart !== input.length) throw new Error("invalid DER: trailing bytes inside SEQUENCE");
-          const r = new BigInteger(rParsed.valueHex, 16);
-          const s = new BigInteger(sParsed.valueHex, 16);
-          return { r, s };
+          const r2 = new BigInteger(rParsed.valueHex, 16);
+          const s2 = new BigInteger(sParsed.valueHex, 16);
+          return { r: r2, s: s2 };
         }
       };
     }
@@ -2018,8 +2018,8 @@
       var TWO = new BigInteger("2");
       var THREE = new BigInteger("3");
       var ECFieldElementFp = class _ECFieldElementFp {
-        constructor(q, x) {
-          this.x = x;
+        constructor(q, x2) {
+          this.x = x2;
           this.q = q;
         }
         /**
@@ -2044,26 +2044,26 @@
         /**
          * 相加
          */
-        add(b) {
-          return new _ECFieldElementFp(this.q, this.x.add(b.toBigInteger()).mod(this.q));
+        add(b2) {
+          return new _ECFieldElementFp(this.q, this.x.add(b2.toBigInteger()).mod(this.q));
         }
         /**
          * 相减
          */
-        subtract(b) {
-          return new _ECFieldElementFp(this.q, this.x.subtract(b.toBigInteger()).mod(this.q));
+        subtract(b2) {
+          return new _ECFieldElementFp(this.q, this.x.subtract(b2.toBigInteger()).mod(this.q));
         }
         /**
          * 相乘
          */
-        multiply(b) {
-          return new _ECFieldElementFp(this.q, this.x.multiply(b.toBigInteger()).mod(this.q));
+        multiply(b2) {
+          return new _ECFieldElementFp(this.q, this.x.multiply(b2.toBigInteger()).mod(this.q));
         }
         /**
          * 相除
          */
-        divide(b) {
-          return new _ECFieldElementFp(this.q, this.x.multiply(b.toBigInteger().modInverse(this.q)).mod(this.q));
+        divide(b2) {
+          return new _ECFieldElementFp(this.q, this.x.multiply(b2.toBigInteger().modInverse(this.q)).mod(this.q));
         }
         /**
          * 平方
@@ -2073,11 +2073,11 @@
         }
       };
       var ECPointFp = class _ECPointFp {
-        constructor(curve, x, y, z) {
+        constructor(curve, x2, y2, z2) {
           this.curve = curve;
-          this.x = x;
-          this.y = y;
-          this.z = z == null ? BigInteger.ONE : z;
+          this.x = x2;
+          this.y = y2;
+          this.z = z2 == null ? BigInteger.ONE : z2;
           this.zinv = null;
         }
         getX() {
@@ -2095,10 +2095,10 @@
           if (other === this) return true;
           if (this.isInfinity()) return other.isInfinity();
           if (other.isInfinity()) return this.isInfinity();
-          const u = other.y.toBigInteger().multiply(this.z).subtract(this.y.toBigInteger().multiply(other.z)).mod(this.curve.q);
-          if (!u.equals(BigInteger.ZERO)) return false;
-          const v = other.x.toBigInteger().multiply(this.z).subtract(this.x.toBigInteger().multiply(other.z)).mod(this.curve.q);
-          return v.equals(BigInteger.ZERO);
+          const u2 = other.y.toBigInteger().multiply(this.z).subtract(this.y.toBigInteger().multiply(other.z)).mod(this.curve.q);
+          if (!u2.equals(BigInteger.ZERO)) return false;
+          const v2 = other.x.toBigInteger().multiply(this.z).subtract(this.x.toBigInteger().multiply(other.z)).mod(this.curve.q);
+          return v2.equals(BigInteger.ZERO);
         }
         /**
          * 是否是无穷远点
@@ -2133,15 +2133,15 @@
          * y3 = λ6 * (λ9 * λ1 − λ11) − λ4 * λ10
          * z3 = λ10 * λ8
          */
-        add(b) {
-          if (this.isInfinity()) return b;
-          if (b.isInfinity()) return this;
+        add(b2) {
+          if (this.isInfinity()) return b2;
+          if (b2.isInfinity()) return this;
           const x1 = this.x.toBigInteger();
           const y1 = this.y.toBigInteger();
           const z1 = this.z;
-          const x2 = b.x.toBigInteger();
-          const y2 = b.y.toBigInteger();
-          const z2 = b.z;
+          const x2 = b2.x.toBigInteger();
+          const y2 = b2.y.toBigInteger();
+          const z2 = b2.z;
           const q = this.curve.q;
           const w1 = x1.multiply(z2).mod(q);
           const w2 = x2.multiply(z1).mod(q);
@@ -2187,8 +2187,8 @@
           const y1 = this.y.toBigInteger();
           const z1 = this.z;
           const q = this.curve.q;
-          const a = this.curve.a.toBigInteger();
-          const w1 = x1.square().multiply(THREE).add(a.multiply(z1.square())).mod(q);
+          const a2 = this.curve.a.toBigInteger();
+          const w1 = x1.square().multiply(THREE).add(a2.multiply(z1.square())).mod(q);
           const w2 = y1.shiftLeft(1).multiply(z1).mod(q);
           const w3 = y1.square().mod(q);
           const w4 = w3.multiply(x1).multiply(z1).mod(q);
@@ -2208,10 +2208,10 @@
           const k3 = k.multiply(THREE);
           const neg = this.negate();
           let Q = this;
-          for (let i = k3.bitLength() - 2; i > 0; i--) {
+          for (let i2 = k3.bitLength() - 2; i2 > 0; i2--) {
             Q = Q.twice();
-            const k3Bit = k3.testBit(i);
-            const kBit = k.testBit(i);
+            const k3Bit = k3.testBit(i2);
+            const kBit = k.testBit(i2);
             if (k3Bit !== kBit) {
               Q = Q.add(k3Bit ? this : neg);
             }
@@ -2220,10 +2220,10 @@
         }
       };
       var ECCurveFp = class {
-        constructor(q, a, b) {
+        constructor(q, a2, b2) {
           this.q = q;
-          this.a = this.fromBigInteger(a);
-          this.b = this.fromBigInteger(b);
+          this.a = this.fromBigInteger(a2);
+          this.b = this.fromBigInteger(b2);
           this.infinity = new ECPointFp(this, null, null);
         }
         /**
@@ -2236,40 +2236,40 @@
         /**
          * 生成椭圆曲线域元素
          */
-        fromBigInteger(x) {
-          return new ECFieldElementFp(this.q, x);
+        fromBigInteger(x2) {
+          return new ECFieldElementFp(this.q, x2);
         }
         /**
          * 解析 16 进制串为椭圆曲线点
          */
-        decodePointHex(s) {
-          if (typeof s !== "string" || s.length < 2 || s.length % 2 !== 0) return null;
-          switch (parseInt(s.substr(0, 2), 16)) {
+        decodePointHex(s2) {
+          if (typeof s2 !== "string" || s2.length < 2 || s2.length % 2 !== 0) return null;
+          switch (parseInt(s2.substr(0, 2), 16)) {
             // 第一个字节
             case 0:
-              if (s.length !== 2) return null;
+              if (s2.length !== 2) return null;
               return this.infinity;
             case 2:
             case 3:
-              if (s.length !== 2 + 64) return null;
-              const x = this.fromBigInteger(new BigInteger(s.substr(2), 16));
-              let y = this.fromBigInteger(x.multiply(x.square()).add(
-                x.multiply(this.a)
+              if (s2.length !== 2 + 64) return null;
+              const x2 = this.fromBigInteger(new BigInteger(s2.substr(2), 16));
+              let y2 = this.fromBigInteger(x2.multiply(x2.square()).add(
+                x2.multiply(this.a)
               ).add(this.b).toBigInteger().modPow(
                 this.q.divide(new BigInteger("4")).add(BigInteger.ONE),
                 this.q
               ));
-              if (!y.toBigInteger().mod(TWO).equals(new BigInteger(s.substr(0, 2), 16).subtract(TWO))) {
-                y = y.negate();
+              if (!y2.toBigInteger().mod(TWO).equals(new BigInteger(s2.substr(0, 2), 16).subtract(TWO))) {
+                y2 = y2.negate();
               }
-              return new ECPointFp(this, x, y);
+              return new ECPointFp(this, x2, y2);
             case 4:
             case 6:
             case 7:
-              if (s.length !== 2 + 128) return null;
-              const len = (s.length - 2) / 2;
-              const xHex = s.substr(2, len);
-              const yHex = s.substr(len + 2, len);
+              if (s2.length !== 2 + 128) return null;
+              const len = (s2.length - 2) / 2;
+              const xHex = s2.substr(2, len);
+              const yHex = s2.substr(len + 2, len);
               return new ECPointFp(this, this.fromBigInteger(new BigInteger(xHex, 16)), this.fromBigInteger(new BigInteger(yHex, 16)));
             default:
               return null;
@@ -2298,16 +2298,16 @@
         }
         // Initialize arcfour context from key, an array of ints, each from [0..255]
         init(key) {
-          let i;
+          let i2;
           let j;
-          let t;
-          for (i = 0; i < 256; ++i) this.S[i] = i;
+          let t2;
+          for (i2 = 0; i2 < 256; ++i2) this.S[i2] = i2;
           j = 0;
-          for (i = 0; i < 256; ++i) {
-            j = j + this.S[i] + key[i % key.length] & 255;
-            t = this.S[i];
-            this.S[i] = this.S[j];
-            this.S[j] = t;
+          for (i2 = 0; i2 < 256; ++i2) {
+            j = j + this.S[i2] + key[i2 % key.length] & 255;
+            t2 = this.S[i2];
+            this.S[i2] = this.S[j];
+            this.S[j] = t2;
           }
           this.i = 0;
           this.j = 0;
@@ -2315,17 +2315,17 @@
         next() {
           this.i = this.i + 1 & 255;
           this.j = this.j + this.S[this.i] & 255;
-          const t = this.S[this.i];
+          const t2 = this.S[this.i];
           this.S[this.i] = this.S[this.j];
-          this.S[this.j] = t;
-          return this.S[t + this.S[this.i] & 255];
+          this.S[this.j] = t2;
+          return this.S[t2 + this.S[this.i] & 255];
         }
       };
-      function rngSeedInt(x) {
-        rngPool[rngPptr++] ^= x & 255;
-        rngPool[rngPptr++] ^= x >> 8 & 255;
-        rngPool[rngPptr++] ^= x >> 16 & 255;
-        rngPool[rngPptr++] ^= x >> 24 & 255;
+      function rngSeedInt(x2) {
+        rngPool[rngPptr++] ^= x2 & 255;
+        rngPool[rngPptr++] ^= x2 >> 8 & 255;
+        rngPool[rngPptr++] ^= x2 >> 16 & 255;
+        rngPool[rngPptr++] ^= x2 >> 24 & 255;
         if (rngPptr >= rngPsize) rngPptr -= rngPsize;
       }
       function rngSeedTime() {
@@ -2334,18 +2334,18 @@
       if (rngPool == null) {
         rngPool = [];
         rngPptr = 0;
-        let t;
+        let t2;
         const ua = new Uint8Array(32);
         if (typeof window !== "undefined" && window.crypto && window.crypto.getRandomValues) {
           window.crypto.getRandomValues(ua);
-          for (t = 0; t < 32; ++t) rngPool[rngPptr++] = ua[t];
+          for (t2 = 0; t2 < 32; ++t2) rngPool[rngPptr++] = ua[t2];
         } else {
           const nodeRequire = typeof module !== "undefined" && typeof module.require === "function" ? module.require.bind(module) : null;
           const nodeCrypto = nodeRequire ? nodeRequire("crypto") : null;
           if (nodeCrypto) nodeCrypto.getRandomValues(ua);
           else if (globalThis.crypto) globalThis.crypto.getRandomValues(ua);
           else throw new Error("\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301 crypto.getRandomValues\uFF01");
-          for (t = 0; t < 32; ++t) rngPool[rngPptr++] = ua[t];
+          for (t2 = 0; t2 < 32; ++t2) rngPool[rngPptr++] = ua[t2];
         }
         rngPptr = 0;
         rngSeedTime();
@@ -2363,7 +2363,7 @@
       var SecureRandom = class {
         // eslint-disable-next-line class-methods-use-this
         nextBytes(ba) {
-          for (let i = 0; i < ba.length; ++i) ba[i] = rngGetByte();
+          for (let i2 = 0; i2 < ba.length; ++i2) ba[i2] = rngGetByte();
         }
       };
       module.exports = {
@@ -2379,50 +2379,50 @@
       var { ECCurveFp } = require_ec();
       var { SecureRandom } = require_rng();
       var rng = new SecureRandom();
-      var { curve, G, n } = generateEcparam();
+      var { curve, G, n: n2 } = generateEcparam();
       function getGlobalCurve() {
         return curve;
       }
       function generateEcparam() {
-        const p = new BigInteger("FFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000FFFFFFFFFFFFFFFF", 16);
-        const a = new BigInteger("FFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000FFFFFFFFFFFFFFFC", 16);
-        const b = new BigInteger("28E9FA9E9D9F5E344D5A9E4BCF6509A7F39789F515AB8F92DDBCBD414D940E93", 16);
-        const curve2 = new ECCurveFp(p, a, b);
+        const p2 = new BigInteger("FFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000FFFFFFFFFFFFFFFF", 16);
+        const a2 = new BigInteger("FFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000FFFFFFFFFFFFFFFC", 16);
+        const b2 = new BigInteger("28E9FA9E9D9F5E344D5A9E4BCF6509A7F39789F515AB8F92DDBCBD414D940E93", 16);
+        const curve2 = new ECCurveFp(p2, a2, b2);
         const gxHex = "32C4AE2C1F1981195F9904466A39C9948FE30BBFF2660BE1715A4589334C74C7";
         const gyHex = "BC3736A2F4F6779C59BDCEE36B692153D0A9877CC62A474002DF32E52139F0A0";
         const G2 = curve2.decodePointHex("04" + gxHex + gyHex);
-        const n2 = new BigInteger("FFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFF7203DF6B21C6052B53BBF40939D54123", 16);
-        return { curve: curve2, G: G2, n: n2 };
+        const n3 = new BigInteger("FFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFF7203DF6B21C6052B53BBF40939D54123", 16);
+        return { curve: curve2, G: G2, n: n3 };
       }
-      function generateKeyPairHex(a, b, c) {
-        const random = a ? new BigInteger(a, b, c) : new BigInteger(n.bitLength(), rng);
-        const d = random.mod(n.subtract(BigInteger.ONE)).add(BigInteger.ONE);
-        const privateKey = leftPad(d.toString(16), 64);
-        const P = G.multiply(d);
+      function generateKeyPairHex(a2, b2, c) {
+        const random = a2 ? new BigInteger(a2, b2, c) : new BigInteger(n2.bitLength(), rng);
+        const d2 = random.mod(n2.subtract(BigInteger.ONE)).add(BigInteger.ONE);
+        const privateKey = leftPad(d2.toString(16), 64);
+        const P = G.multiply(d2);
         const Px = leftPad(P.getX().toBigInteger().toString(16), 64);
         const Py = leftPad(P.getY().toBigInteger().toString(16), 64);
         const publicKey = "04" + Px + Py;
         return { privateKey, publicKey };
       }
-      function compressPublicKeyHex(s) {
-        if (s.length !== 130) throw new Error("Invalid public key to compress");
-        const len = (s.length - 2) / 2;
-        const xHex = s.substr(2, len);
-        const y = new BigInteger(s.substr(len + 2, len), 16);
+      function compressPublicKeyHex(s2) {
+        if (s2.length !== 130) throw new Error("Invalid public key to compress");
+        const len = (s2.length - 2) / 2;
+        const xHex = s2.substr(2, len);
+        const y2 = new BigInteger(s2.substr(len + 2, len), 16);
         let prefix = "03";
-        if (y.mod(new BigInteger("2")).equals(BigInteger.ZERO)) prefix = "02";
+        if (y2.mod(new BigInteger("2")).equals(BigInteger.ZERO)) prefix = "02";
         return prefix + xHex;
       }
       function utf8ToHex(input) {
         input = unescape(encodeURIComponent(input));
         const length = input.length;
         const words = [];
-        for (let i = 0; i < length; i++) {
-          words[i >>> 2] |= (input.charCodeAt(i) & 255) << 24 - i % 4 * 8;
+        for (let i2 = 0; i2 < length; i2++) {
+          words[i2 >>> 2] |= (input.charCodeAt(i2) & 255) << 24 - i2 % 4 * 8;
         }
         const hexChars = [];
-        for (let i = 0; i < length; i++) {
-          const bite = words[i >>> 2] >>> 24 - i % 4 * 8 & 255;
+        for (let i2 = 0; i2 < length; i2++) {
+          const bite = words[i2 >>> 2] >>> 24 - i2 % 4 * 8 & 255;
           hexChars.push((bite >>> 4).toString(16));
           hexChars.push((bite & 15).toString(16));
         }
@@ -2434,8 +2434,8 @@
       }
       function arrayToHex(arr) {
         const hexChars = [];
-        for (let i = 0; i < arr.length; i++) {
-          const byte = arr[i] & 255;
+        for (let i2 = 0; i2 < arr.length; i2++) {
+          const byte = arr[i2] & 255;
           hexChars.push((byte >>> 4).toString(16));
           hexChars.push((byte & 15).toString(16));
         }
@@ -2444,18 +2444,18 @@
       function arrayToUtf8(arr) {
         const words = [];
         let j = 0;
-        for (let i = 0; i < arr.length * 2; i += 2) {
-          words[i >>> 3] |= parseInt(arr[j], 10) << 24 - i % 8 * 4;
+        for (let i2 = 0; i2 < arr.length * 2; i2 += 2) {
+          words[i2 >>> 3] |= parseInt(arr[j], 10) << 24 - i2 % 8 * 4;
           j++;
         }
         try {
           const latin1Chars = [];
-          for (let i = 0; i < arr.length; i++) {
-            const bite = words[i >>> 2] >>> 24 - i % 4 * 8 & 255;
+          for (let i2 = 0; i2 < arr.length; i2++) {
+            const bite = words[i2 >>> 2] >>> 24 - i2 % 4 * 8 & 255;
             latin1Chars.push(String.fromCharCode(bite));
           }
           return decodeURIComponent(escape(latin1Chars.join("")));
-        } catch (e) {
+        } catch (e2) {
           throw new Error("Malformed UTF-8 data");
         }
       }
@@ -2466,8 +2466,8 @@
           hexStr = leftPad(hexStr, hexStrLength + 1);
         }
         hexStrLength = hexStr.length;
-        for (let i = 0; i < hexStrLength; i += 2) {
-          words.push(parseInt(hexStr.substr(i, 2), 16));
+        for (let i2 = 0; i2 < hexStrLength; i2 += 2) {
+          words.push(parseInt(hexStr.substr(i2, 2), 16));
         }
         return words;
       }
@@ -2476,13 +2476,13 @@
         let point;
         try {
           point = curve.decodePointHex(publicKey);
-        } catch (e) {
+        } catch (e2) {
           return false;
         }
         if (!point || point.isInfinity()) return false;
-        const x = point.getX();
-        const y = point.getY();
-        return y.square().equals(x.multiply(x.square()).add(x.multiply(curve.a)).add(curve.b));
+        const x2 = point.getX();
+        const y2 = point.getY();
+        return y2.square().equals(x2.multiply(x2.square()).add(x2.multiply(curve.a)).add(curve.b));
       }
       function comparePublicKeyHex(publicKey1, publicKey2) {
         if (!verifyPublicKey(publicKey1) || !verifyPublicKey(publicKey2)) return false;
@@ -2511,13 +2511,13 @@
     "node_modules/sm-crypto/src/sm2/sm3.js"(exports, module) {
       var W = new Uint32Array(68);
       var M = new Uint32Array(64);
-      function rotl(x, n) {
-        const s = n & 31;
-        return x << s | x >>> 32 - s;
+      function rotl(x2, n2) {
+        const s2 = n2 & 31;
+        return x2 << s2 | x2 >>> 32 - s2;
       }
-      function xor(x, y) {
+      function xor(x2, y2) {
         const result = [];
-        for (let i = x.length - 1; i >= 0; i--) result[i] = (x[i] ^ y[i]) & 255;
+        for (let i2 = x2.length - 1; i2 >= 0; i2--) result[i2] = (x2[i2] ^ y2[i2]) & 255;
         return result;
       }
       function P0(X) {
@@ -2532,27 +2532,27 @@
         k = k >= 448 ? 512 - k % 448 - 1 : 448 - k - 1;
         const kArr = new Array((k - 7) / 8);
         const lenArr = new Array(8);
-        for (let i = 0, len2 = kArr.length; i < len2; i++) kArr[i] = 0;
-        for (let i = 0, len2 = lenArr.length; i < len2; i++) lenArr[i] = 0;
+        for (let i2 = 0, len2 = kArr.length; i2 < len2; i2++) kArr[i2] = 0;
+        for (let i2 = 0, len2 = lenArr.length; i2 < len2; i2++) lenArr[i2] = 0;
         len = len.toString(2);
-        for (let i = 7; i >= 0; i--) {
+        for (let i2 = 7; i2 >= 0; i2--) {
           if (len.length > 8) {
             const start2 = len.length - 8;
-            lenArr[i] = parseInt(len.substr(start2), 2);
+            lenArr[i2] = parseInt(len.substr(start2), 2);
             len = len.substr(0, start2);
           } else if (len.length > 0) {
-            lenArr[i] = parseInt(len, 2);
+            lenArr[i2] = parseInt(len, 2);
             len = "";
           }
         }
         const m = new Uint8Array([...array, 128, ...kArr, ...lenArr]);
         const dataView = new DataView(m.buffer, 0);
-        const n = m.length / 64;
+        const n2 = m.length / 64;
         const V = new Uint32Array([1937774191, 1226093241, 388252375, 3666478592, 2842636476, 372324522, 3817729613, 2969243214]);
-        for (let i = 0; i < n; i++) {
+        for (let i2 = 0; i2 < n2; i2++) {
           W.fill(0);
           M.fill(0);
-          const start2 = 16 * i;
+          const start2 = 16 * i2;
           for (let j = 0; j < 16; j++) {
             W[j] = dataView.getUint32((start2 + j) * 4, false);
           }
@@ -2564,12 +2564,12 @@
           }
           const T1 = 2043430169;
           const T2 = 2055708042;
-          let A = V[0];
-          let B = V[1];
+          let A2 = V[0];
+          let B2 = V[1];
           let C = V[2];
-          let D = V[3];
-          let E = V[4];
-          let F = V[5];
+          let D2 = V[3];
+          let E2 = V[4];
+          let F2 = V[5];
           let G = V[6];
           let H = V[7];
           let SS1;
@@ -2579,31 +2579,31 @@
           let T;
           for (let j = 0; j < 64; j++) {
             T = j >= 0 && j <= 15 ? T1 : T2;
-            SS1 = rotl(rotl(A, 12) + E + rotl(T, j), 7);
-            SS2 = SS1 ^ rotl(A, 12);
-            TT1 = (j >= 0 && j <= 15 ? A ^ B ^ C : A & B | A & C | B & C) + D + SS2 + M[j];
-            TT2 = (j >= 0 && j <= 15 ? E ^ F ^ G : E & F | ~E & G) + H + SS1 + W[j];
-            D = C;
-            C = rotl(B, 9);
-            B = A;
-            A = TT1;
+            SS1 = rotl(rotl(A2, 12) + E2 + rotl(T, j), 7);
+            SS2 = SS1 ^ rotl(A2, 12);
+            TT1 = (j >= 0 && j <= 15 ? A2 ^ B2 ^ C : A2 & B2 | A2 & C | B2 & C) + D2 + SS2 + M[j];
+            TT2 = (j >= 0 && j <= 15 ? E2 ^ F2 ^ G : E2 & F2 | ~E2 & G) + H + SS1 + W[j];
+            D2 = C;
+            C = rotl(B2, 9);
+            B2 = A2;
+            A2 = TT1;
             H = G;
-            G = rotl(F, 19);
-            F = E;
-            E = P0(TT2);
+            G = rotl(F2, 19);
+            F2 = E2;
+            E2 = P0(TT2);
           }
-          V[0] ^= A;
-          V[1] ^= B;
+          V[0] ^= A2;
+          V[1] ^= B2;
           V[2] ^= C;
-          V[3] ^= D;
-          V[4] ^= E;
-          V[5] ^= F;
+          V[3] ^= D2;
+          V[4] ^= E2;
+          V[5] ^= F2;
           V[6] ^= G;
           V[7] ^= H;
         }
         const result = [];
-        for (let i = 0, len2 = V.length; i < len2; i++) {
-          const word = V[i];
+        for (let i2 = 0, len2 = V.length; i2 < len2; i2++) {
+          const word = V[i2];
           result.push((word & 4278190080) >>> 24, (word & 16711680) >>> 16, (word & 65280) >>> 8, word & 255);
         }
         return result;
@@ -2611,9 +2611,9 @@
       var blockLen = 64;
       var iPad = new Uint8Array(blockLen);
       var oPad = new Uint8Array(blockLen);
-      for (let i = 0; i < blockLen; i++) {
-        iPad[i] = 54;
-        oPad[i] = 92;
+      for (let i2 = 0; i2 < blockLen; i2++) {
+        iPad[i2] = 54;
+        oPad[i2] = 92;
       }
       function hmac(input, key) {
         if (key.length > blockLen) key = sm32(key);
@@ -2637,7 +2637,7 @@
       var { encodeDer, decodeDer } = require_asn1();
       var _ = require_utils();
       var sm32 = require_sm3().sm3;
-      var { G, curve, n } = _.generateEcparam();
+      var { G, curve, n: n2 } = _.generateEcparam();
       var C1C2C3 = 0;
       function doEncrypt(msg, publicKey, cipherMode = 1) {
         if (!_.verifyPublicKey(publicKey)) throw new Error("Invalid public key");
@@ -2647,23 +2647,23 @@
         const k = new BigInteger(keypair.privateKey, 16);
         let c1 = keypair.publicKey;
         if (c1.length > 128) c1 = c1.substr(c1.length - 128);
-        const p = publicKey.multiply(k);
-        const x2 = _.hexToArray(_.leftPad(p.getX().toBigInteger().toRadix(16), 64));
-        const y2 = _.hexToArray(_.leftPad(p.getY().toBigInteger().toRadix(16), 64));
+        const p2 = publicKey.multiply(k);
+        const x2 = _.hexToArray(_.leftPad(p2.getX().toBigInteger().toRadix(16), 64));
+        const y2 = _.hexToArray(_.leftPad(p2.getY().toBigInteger().toRadix(16), 64));
         const c3 = _.arrayToHex(sm32([].concat(x2, msg, y2)));
         let ct = 1;
         let offset = 0;
-        let t = [];
-        const z = [].concat(x2, y2);
+        let t2 = [];
+        const z2 = [].concat(x2, y2);
         const nextT = () => {
-          t = sm32([...z, ct >> 24 & 255, ct >> 16 & 255, ct >> 8 & 255, ct & 255]);
+          t2 = sm32([...z2, ct >> 24 & 255, ct >> 16 & 255, ct >> 8 & 255, ct & 255]);
           ct++;
           offset = 0;
         };
         nextT();
-        for (let i = 0, len = msg.length; i < len; i++) {
-          if (offset === t.length) nextT();
-          msg[i] ^= t[offset++] & 255;
+        for (let i2 = 0, len = msg.length; i2 < len; i2++) {
+          if (offset === t2.length) nextT();
+          msg[i2] ^= t2[offset++] & 255;
         }
         const c2 = _.arrayToHex(msg);
         return cipherMode === C1C2C3 ? c1 + c2 + c3 : c1 + c3 + c2;
@@ -2683,22 +2683,22 @@
         if (!c1 || !_.verifyPublicKey("04" + encryptData.substr(0, 128))) {
           return output === "array" ? [] : "";
         }
-        const p = c1.multiply(privateKey);
-        const x2 = _.hexToArray(_.leftPad(p.getX().toBigInteger().toRadix(16), 64));
-        const y2 = _.hexToArray(_.leftPad(p.getY().toBigInteger().toRadix(16), 64));
+        const p2 = c1.multiply(privateKey);
+        const x2 = _.hexToArray(_.leftPad(p2.getX().toBigInteger().toRadix(16), 64));
+        const y2 = _.hexToArray(_.leftPad(p2.getY().toBigInteger().toRadix(16), 64));
         let ct = 1;
         let offset = 0;
-        let t = [];
-        const z = [].concat(x2, y2);
+        let t2 = [];
+        const z2 = [].concat(x2, y2);
         const nextT = () => {
-          t = sm32([...z, ct >> 24 & 255, ct >> 16 & 255, ct >> 8 & 255, ct & 255]);
+          t2 = sm32([...z2, ct >> 24 & 255, ct >> 16 & 255, ct >> 8 & 255, ct & 255]);
           ct++;
           offset = 0;
         };
         nextT();
-        for (let i = 0, len = msg.length; i < len; i++) {
-          if (offset === t.length) nextT();
-          msg[i] ^= t[offset++] & 255;
+        for (let i2 = 0, len = msg.length; i2 < len; i2++) {
+          if (offset === t2.length) nextT();
+          msg[i2] ^= t2[offset++] & 255;
         }
         const checkC3 = _.arrayToHex(sm32([].concat(x2, msg, y2)));
         if (checkC3 === c3.toLowerCase()) {
@@ -2720,10 +2720,10 @@
           hashHex = getHash(hashHex, publicKey, userId);
         }
         const dA = new BigInteger(privateKey, 16);
-        const e = new BigInteger(hashHex, 16);
+        const e2 = new BigInteger(hashHex, 16);
         let k = null;
-        let r = null;
-        let s = null;
+        let r2 = null;
+        let s2 = null;
         do {
           do {
             let point;
@@ -2733,12 +2733,12 @@
               point = getPoint();
             }
             k = point.k;
-            r = e.add(point.x1).mod(n);
-          } while (r.equals(BigInteger.ZERO) || r.add(k).equals(n));
-          s = dA.add(BigInteger.ONE).modInverse(n).multiply(k.subtract(r.multiply(dA))).mod(n);
-        } while (s.equals(BigInteger.ZERO));
-        if (der) return encodeDer(r, s);
-        return _.leftPad(r.toString(16), 64) + _.leftPad(s.toString(16), 64);
+            r2 = e2.add(point.x1).mod(n2);
+          } while (r2.equals(BigInteger.ZERO) || r2.add(k).equals(n2));
+          s2 = dA.add(BigInteger.ONE).modInverse(n2).multiply(k.subtract(r2.multiply(dA))).mod(n2);
+        } while (s2.equals(BigInteger.ZERO));
+        if (der) return encodeDer(r2, s2);
+        return _.leftPad(r2.toString(16), 64) + _.leftPad(s2.toString(16), 64);
       }
       function doVerifySignature(msg, signHex, publicKey, { der, hash = true, userId } = {}) {
         if (!_.verifyPublicKey(publicKey)) return false;
@@ -2746,36 +2746,36 @@
         if (hash) {
           hashHex = getHash(hashHex, publicKey, userId);
         }
-        let r;
-        let s;
+        let r2;
+        let s2;
         if (der) {
           try {
             const decodeDerObj = decodeDer(signHex);
-            r = decodeDerObj.r;
-            s = decodeDerObj.s;
+            r2 = decodeDerObj.r;
+            s2 = decodeDerObj.s;
           } catch (err) {
             return false;
           }
         } else {
-          r = new BigInteger(signHex.substring(0, 64), 16);
-          s = new BigInteger(signHex.substring(64), 16);
+          r2 = new BigInteger(signHex.substring(0, 64), 16);
+          s2 = new BigInteger(signHex.substring(64), 16);
         }
-        const nSubOne = n.subtract(BigInteger.ONE);
-        if (r.compareTo(BigInteger.ONE) < 0 || r.compareTo(nSubOne) > 0) return false;
-        if (s.compareTo(BigInteger.ONE) < 0 || s.compareTo(nSubOne) > 0) return false;
+        const nSubOne = n2.subtract(BigInteger.ONE);
+        if (r2.compareTo(BigInteger.ONE) < 0 || r2.compareTo(nSubOne) > 0) return false;
+        if (s2.compareTo(BigInteger.ONE) < 0 || s2.compareTo(nSubOne) > 0) return false;
         const PA = curve.decodePointHex(publicKey);
         if (!PA) return false;
-        const e = new BigInteger(hashHex, 16);
-        const t = r.add(s).mod(n);
-        if (t.equals(BigInteger.ZERO)) return false;
-        const x1y1 = G.multiply(s).add(PA.multiply(t));
-        const R = e.add(x1y1.getX().toBigInteger()).mod(n);
-        return r.equals(R);
+        const e2 = new BigInteger(hashHex, 16);
+        const t2 = r2.add(s2).mod(n2);
+        if (t2.equals(BigInteger.ZERO)) return false;
+        const x1y1 = G.multiply(s2).add(PA.multiply(t2));
+        const R2 = e2.add(x1y1.getX().toBigInteger()).mod(n2);
+        return r2.equals(R2);
       }
       function getHash(hashHex, publicKey, userId = "1234567812345678") {
         userId = _.utf8ToHex(userId);
-        const a = _.leftPad(G.curve.a.toBigInteger().toRadix(16), 64);
-        const b = _.leftPad(G.curve.b.toBigInteger().toRadix(16), 64);
+        const a2 = _.leftPad(G.curve.a.toBigInteger().toRadix(16), 64);
+        const b2 = _.leftPad(G.curve.b.toBigInteger().toRadix(16), 64);
         const gx = _.leftPad(G.getX().toBigInteger().toRadix(16), 64);
         const gy = _.leftPad(G.getY().toBigInteger().toRadix(16), 64);
         let px;
@@ -2788,18 +2788,18 @@
           px = _.leftPad(point.getX().toBigInteger().toRadix(16), 64);
           py = _.leftPad(point.getY().toBigInteger().toRadix(16), 64);
         }
-        const data = _.hexToArray(userId + a + b + gx + gy + px + py);
+        const data = _.hexToArray(userId + a2 + b2 + gx + gy + px + py);
         const entl = userId.length * 4;
         data.unshift(entl & 255);
         data.unshift(entl >> 8 & 255);
-        const z = sm32(data);
-        return _.arrayToHex(sm32(z.concat(_.hexToArray(hashHex))));
+        const z2 = sm32(data);
+        return _.arrayToHex(sm32(z2.concat(_.hexToArray(hashHex))));
       }
       function getPublicKeyFromPrivateKey(privateKey) {
         const PA = G.multiply(new BigInteger(privateKey, 16));
-        const x = _.leftPad(PA.getX().toBigInteger().toString(16), 64);
-        const y = _.leftPad(PA.getY().toBigInteger().toString(16), 64);
-        return "04" + x + y;
+        const x2 = _.leftPad(PA.getX().toBigInteger().toString(16), 64);
+        const y2 = _.leftPad(PA.getY().toBigInteger().toString(16), 64);
+        return "04" + x2 + y2;
       }
       function getPoint() {
         const keypair = _.generateKeyPairHex();
@@ -2844,15 +2844,15 @@
           hexStr = leftPad(hexStr, hexStrLength + 1);
         }
         hexStrLength = hexStr.length;
-        for (let i = 0; i < hexStrLength; i += 2) {
-          words.push(parseInt(hexStr.substr(i, 2), 16));
+        for (let i2 = 0; i2 < hexStrLength; i2 += 2) {
+          words.push(parseInt(hexStr.substr(i2, 2), 16));
         }
         return words;
       }
       function utf8ToArray(str2) {
         const arr = [];
-        for (let i = 0, len = str2.length; i < len; i++) {
-          const point = str2.codePointAt(i);
+        for (let i2 = 0, len = str2.length; i2 < len; i2++) {
+          const point = str2.codePointAt(i2);
           if (point <= 127) {
             arr.push(point);
           } else if (point <= 2047) {
@@ -2863,7 +2863,7 @@
             arr.push(128 | point >>> 6 & 63);
             arr.push(128 | point & 63);
           } else if (point >= 65536 && point <= 1114111) {
-            i++;
+            i2++;
             arr.push(240 | point >>> 18 & 28);
             arr.push(128 | point >>> 12 & 63);
             arr.push(128 | point >>> 6 & 63);
@@ -3190,8 +3190,8 @@
       ];
       function hexToArray(str2) {
         const arr = [];
-        for (let i = 0, len = str2.length; i < len; i += 2) {
-          arr.push(parseInt(str2.substr(i, 2), 16));
+        for (let i2 = 0, len = str2.length; i2 < len; i2 += 2) {
+          arr.push(parseInt(str2.substr(i2, 2), 16));
         }
         return arr;
       }
@@ -3203,8 +3203,8 @@
       }
       function utf8ToArray(str2) {
         const arr = [];
-        for (let i = 0, len = str2.length; i < len; i++) {
-          const point = str2.codePointAt(i);
+        for (let i2 = 0, len = str2.length; i2 < len; i2++) {
+          const point = str2.codePointAt(i2);
           if (point <= 127) {
             arr.push(point);
           } else if (point <= 2047) {
@@ -3215,7 +3215,7 @@
             arr.push(128 | point >>> 6 & 63);
             arr.push(128 | point & 63);
           } else if (point >= 65536 && point <= 1114111) {
-            i++;
+            i2++;
             arr.push(240 | point >>> 18 & 28);
             arr.push(128 | point >>> 12 & 63);
             arr.push(128 | point >>> 6 & 63);
@@ -3229,91 +3229,91 @@
       }
       function arrayToUtf8(arr) {
         const str2 = [];
-        for (let i = 0, len = arr.length; i < len; i++) {
-          if (arr[i] >= 240 && arr[i] <= 247) {
-            str2.push(String.fromCodePoint(((arr[i] & 7) << 18) + ((arr[i + 1] & 63) << 12) + ((arr[i + 2] & 63) << 6) + (arr[i + 3] & 63)));
-            i += 3;
-          } else if (arr[i] >= 224 && arr[i] <= 239) {
-            str2.push(String.fromCodePoint(((arr[i] & 15) << 12) + ((arr[i + 1] & 63) << 6) + (arr[i + 2] & 63)));
-            i += 2;
-          } else if (arr[i] >= 192 && arr[i] <= 223) {
-            str2.push(String.fromCodePoint(((arr[i] & 31) << 6) + (arr[i + 1] & 63)));
-            i++;
+        for (let i2 = 0, len = arr.length; i2 < len; i2++) {
+          if (arr[i2] >= 240 && arr[i2] <= 247) {
+            str2.push(String.fromCodePoint(((arr[i2] & 7) << 18) + ((arr[i2 + 1] & 63) << 12) + ((arr[i2 + 2] & 63) << 6) + (arr[i2 + 3] & 63)));
+            i2 += 3;
+          } else if (arr[i2] >= 224 && arr[i2] <= 239) {
+            str2.push(String.fromCodePoint(((arr[i2] & 15) << 12) + ((arr[i2 + 1] & 63) << 6) + (arr[i2 + 2] & 63)));
+            i2 += 2;
+          } else if (arr[i2] >= 192 && arr[i2] <= 223) {
+            str2.push(String.fromCodePoint(((arr[i2] & 31) << 6) + (arr[i2 + 1] & 63)));
+            i2++;
           } else {
-            str2.push(String.fromCodePoint(arr[i]));
+            str2.push(String.fromCodePoint(arr[i2]));
           }
         }
         return str2.join("");
       }
-      function rotl(x, n) {
-        const s = n & 31;
-        return x << s | x >>> 32 - s;
+      function rotl(x2, n2) {
+        const s2 = n2 & 31;
+        return x2 << s2 | x2 >>> 32 - s2;
       }
-      function byteSub(a) {
-        return (Sbox[a >>> 24 & 255] & 255) << 24 | (Sbox[a >>> 16 & 255] & 255) << 16 | (Sbox[a >>> 8 & 255] & 255) << 8 | Sbox[a & 255] & 255;
+      function byteSub(a2) {
+        return (Sbox[a2 >>> 24 & 255] & 255) << 24 | (Sbox[a2 >>> 16 & 255] & 255) << 16 | (Sbox[a2 >>> 8 & 255] & 255) << 8 | Sbox[a2 & 255] & 255;
       }
-      function l1(b) {
-        return b ^ rotl(b, 2) ^ rotl(b, 10) ^ rotl(b, 18) ^ rotl(b, 24);
+      function l1(b2) {
+        return b2 ^ rotl(b2, 2) ^ rotl(b2, 10) ^ rotl(b2, 18) ^ rotl(b2, 24);
       }
-      function l2(b) {
-        return b ^ rotl(b, 13) ^ rotl(b, 23);
+      function l2(b2) {
+        return b2 ^ rotl(b2, 13) ^ rotl(b2, 23);
       }
       function sms4Crypt(input, output, roundKey) {
-        const x = new Array(4);
+        const x2 = new Array(4);
         const tmp = new Array(4);
-        for (let i = 0; i < 4; i++) {
-          tmp[0] = input[4 * i] & 255;
-          tmp[1] = input[4 * i + 1] & 255;
-          tmp[2] = input[4 * i + 2] & 255;
-          tmp[3] = input[4 * i + 3] & 255;
-          x[i] = tmp[0] << 24 | tmp[1] << 16 | tmp[2] << 8 | tmp[3];
+        for (let i2 = 0; i2 < 4; i2++) {
+          tmp[0] = input[4 * i2] & 255;
+          tmp[1] = input[4 * i2 + 1] & 255;
+          tmp[2] = input[4 * i2 + 2] & 255;
+          tmp[3] = input[4 * i2 + 3] & 255;
+          x2[i2] = tmp[0] << 24 | tmp[1] << 16 | tmp[2] << 8 | tmp[3];
         }
-        for (let r = 0, mid; r < 32; r += 4) {
-          mid = x[1] ^ x[2] ^ x[3] ^ roundKey[r + 0];
-          x[0] ^= l1(byteSub(mid));
-          mid = x[2] ^ x[3] ^ x[0] ^ roundKey[r + 1];
-          x[1] ^= l1(byteSub(mid));
-          mid = x[3] ^ x[0] ^ x[1] ^ roundKey[r + 2];
-          x[2] ^= l1(byteSub(mid));
-          mid = x[0] ^ x[1] ^ x[2] ^ roundKey[r + 3];
-          x[3] ^= l1(byteSub(mid));
+        for (let r2 = 0, mid; r2 < 32; r2 += 4) {
+          mid = x2[1] ^ x2[2] ^ x2[3] ^ roundKey[r2 + 0];
+          x2[0] ^= l1(byteSub(mid));
+          mid = x2[2] ^ x2[3] ^ x2[0] ^ roundKey[r2 + 1];
+          x2[1] ^= l1(byteSub(mid));
+          mid = x2[3] ^ x2[0] ^ x2[1] ^ roundKey[r2 + 2];
+          x2[2] ^= l1(byteSub(mid));
+          mid = x2[0] ^ x2[1] ^ x2[2] ^ roundKey[r2 + 3];
+          x2[3] ^= l1(byteSub(mid));
         }
         for (let j = 0; j < 16; j += 4) {
-          output[j] = x[3 - j / 4] >>> 24 & 255;
-          output[j + 1] = x[3 - j / 4] >>> 16 & 255;
-          output[j + 2] = x[3 - j / 4] >>> 8 & 255;
-          output[j + 3] = x[3 - j / 4] & 255;
+          output[j] = x2[3 - j / 4] >>> 24 & 255;
+          output[j + 1] = x2[3 - j / 4] >>> 16 & 255;
+          output[j + 2] = x2[3 - j / 4] >>> 8 & 255;
+          output[j + 3] = x2[3 - j / 4] & 255;
         }
       }
       function sms4KeyExt(key, roundKey, cryptFlag) {
-        const x = new Array(4);
+        const x2 = new Array(4);
         const tmp = new Array(4);
-        for (let i = 0; i < 4; i++) {
-          tmp[0] = key[0 + 4 * i] & 255;
-          tmp[1] = key[1 + 4 * i] & 255;
-          tmp[2] = key[2 + 4 * i] & 255;
-          tmp[3] = key[3 + 4 * i] & 255;
-          x[i] = tmp[0] << 24 | tmp[1] << 16 | tmp[2] << 8 | tmp[3];
+        for (let i2 = 0; i2 < 4; i2++) {
+          tmp[0] = key[0 + 4 * i2] & 255;
+          tmp[1] = key[1 + 4 * i2] & 255;
+          tmp[2] = key[2 + 4 * i2] & 255;
+          tmp[3] = key[3 + 4 * i2] & 255;
+          x2[i2] = tmp[0] << 24 | tmp[1] << 16 | tmp[2] << 8 | tmp[3];
         }
-        x[0] ^= 2746333894;
-        x[1] ^= 1453994832;
-        x[2] ^= 1736282519;
-        x[3] ^= 2993693404;
-        for (let r = 0, mid; r < 32; r += 4) {
-          mid = x[1] ^ x[2] ^ x[3] ^ CK[r + 0];
-          roundKey[r + 0] = x[0] ^= l2(byteSub(mid));
-          mid = x[2] ^ x[3] ^ x[0] ^ CK[r + 1];
-          roundKey[r + 1] = x[1] ^= l2(byteSub(mid));
-          mid = x[3] ^ x[0] ^ x[1] ^ CK[r + 2];
-          roundKey[r + 2] = x[2] ^= l2(byteSub(mid));
-          mid = x[0] ^ x[1] ^ x[2] ^ CK[r + 3];
-          roundKey[r + 3] = x[3] ^= l2(byteSub(mid));
+        x2[0] ^= 2746333894;
+        x2[1] ^= 1453994832;
+        x2[2] ^= 1736282519;
+        x2[3] ^= 2993693404;
+        for (let r2 = 0, mid; r2 < 32; r2 += 4) {
+          mid = x2[1] ^ x2[2] ^ x2[3] ^ CK[r2 + 0];
+          roundKey[r2 + 0] = x2[0] ^= l2(byteSub(mid));
+          mid = x2[2] ^ x2[3] ^ x2[0] ^ CK[r2 + 1];
+          roundKey[r2 + 1] = x2[1] ^= l2(byteSub(mid));
+          mid = x2[3] ^ x2[0] ^ x2[1] ^ CK[r2 + 2];
+          roundKey[r2 + 2] = x2[2] ^= l2(byteSub(mid));
+          mid = x2[0] ^ x2[1] ^ x2[2] ^ CK[r2 + 3];
+          roundKey[r2 + 3] = x2[3] ^= l2(byteSub(mid));
         }
         if (cryptFlag === DECRYPT) {
-          for (let r = 0, mid; r < 16; r++) {
-            mid = roundKey[r];
-            roundKey[r] = roundKey[31 - r];
-            roundKey[31 - r] = mid;
+          for (let r2 = 0, mid; r2 < 16; r2++) {
+            mid = roundKey[r2];
+            roundKey[r2] = roundKey[31 - r2];
+            roundKey[31 - r2] = mid;
           }
         }
       }
@@ -3344,7 +3344,7 @@
         }
         if ((padding === "pkcs#5" || padding === "pkcs#7") && cryptFlag !== DECRYPT) {
           const paddingCount = BLOCK - inArray.length % BLOCK;
-          for (let i = 0; i < paddingCount; i++) inArray.push(paddingCount);
+          for (let i2 = 0; i2 < paddingCount; i2++) inArray.push(paddingCount);
         }
         const roundKey = new Array(ROUND);
         sms4KeyExt(key, roundKey, cryptFlag);
@@ -3356,20 +3356,20 @@
           const input = inArray.slice(point, point + 16);
           const output2 = new Array(16);
           if (mode === "cbc") {
-            for (let i = 0; i < BLOCK; i++) {
+            for (let i2 = 0; i2 < BLOCK; i2++) {
               if (cryptFlag !== DECRYPT) {
-                input[i] ^= lastVector[i];
+                input[i2] ^= lastVector[i2];
               }
             }
           }
           sms4Crypt(input, output2, roundKey);
-          for (let i = 0; i < BLOCK; i++) {
+          for (let i2 = 0; i2 < BLOCK; i2++) {
             if (mode === "cbc") {
               if (cryptFlag === DECRYPT) {
-                output2[i] ^= lastVector[i];
+                output2[i2] ^= lastVector[i2];
               }
             }
-            outArray[point + i] = output2[i];
+            outArray[point + i2] = output2[i2];
           }
           if (mode === "cbc") {
             if (cryptFlag !== DECRYPT) {
@@ -3384,8 +3384,8 @@
         if ((padding === "pkcs#5" || padding === "pkcs#7") && cryptFlag === DECRYPT) {
           const len = outArray.length;
           const paddingCount = outArray[len - 1];
-          for (let i = 1; i <= paddingCount; i++) {
-            if (outArray[len - i] !== paddingCount) throw new Error("padding is invalid");
+          for (let i2 = 1; i2 <= paddingCount; i2++) {
+            if (outArray[len - i2] !== paddingCount) throw new Error("padding is invalid");
           }
           outArray.splice(len - paddingCount, paddingCount);
         }
@@ -3471,10 +3471,10 @@
   // vendor/onethu/packages/core/src/learn/urls.ts
   var LEARN_PREFIX = "https://webvpn.tsinghua.edu.cn/https/77726476706e69737468656265737421fcf2408e297e7c4377068ea48d546d30ca8cc97bcc";
   function learnAbsoluteUrl(href, fallbackPrefix = LEARN_PREFIX) {
-    const h = String(href ?? "").trim();
-    if (!h) return h;
-    if (/^https?:\/\//i.test(h)) return h;
-    const rest = h.replace(/^\/+/, "");
+    const h2 = String(href ?? "").trim();
+    if (!h2) return h2;
+    if (/^https?:\/\//i.test(h2)) return h2;
+    const rest = h2.replace(/^\/+/, "");
     if (/^https?\//i.test(rest)) return `https://webvpn.tsinghua.edu.cn/${rest}`;
     return `${fallbackPrefix}/${rest}`;
   }
@@ -3581,7 +3581,7 @@
       }
       const ids = idsFor(page.rows, key, resource, previous.length, total);
       if (ids.length > size || total !== null && ids.length > total) throw new LearnEnumerationError("invalid-total", resource, previous.length, total);
-      if (previous.some((id, i) => ids[i] !== id)) throw new LearnEnumerationError("snapshot-changed", resource, previous.length, total);
+      if (previous.some((id, i2) => ids[i2] !== id)) throw new LearnEnumerationError("snapshot-changed", resource, previous.length, total);
       if (total !== null && ids.length === total) return page.rows;
       if (previous.length && ids.length === previous.length) throw new LearnEnumerationError("repeated-page", resource, ids.length, total);
       if (ids.length === 0 && total !== null) throw new LearnEnumerationError("incomplete-page", resource, 0, total);
@@ -3656,15 +3656,15 @@
     sigma: "\u03C3",
     omega: "\u03C9"
   };
-  function decodeHtmlEntities(s) {
-    return s.replace(/&(#[xX]?[0-9a-fA-F]+|[a-zA-Z]+);/g, (all, body) => {
+  function decodeHtmlEntities(s2) {
+    return s2.replace(/&(#[xX]?[0-9a-fA-F]+|[a-zA-Z]+);/g, (all, body) => {
       if (body.startsWith("#x") || body.startsWith("#X")) {
-        const n = Number.parseInt(body.slice(2), 16);
-        return Number.isFinite(n) ? String.fromCodePoint(n) : all;
+        const n2 = Number.parseInt(body.slice(2), 16);
+        return Number.isFinite(n2) ? String.fromCodePoint(n2) : all;
       }
       if (body.startsWith("#")) {
-        const n = Number.parseInt(body.slice(1), 10);
-        return Number.isFinite(n) ? String.fromCodePoint(n) : all;
+        const n2 = Number.parseInt(body.slice(1), 10);
+        return Number.isFinite(n2) ? String.fromCodePoint(n2) : all;
       }
       return ENTITIES[body.toLowerCase()] ?? all;
     });
@@ -3676,21 +3676,21 @@
     if (typeof raw === "number" && Number.isFinite(raw)) {
       return new Date(raw < 1e12 ? raw * 1e3 : raw);
     }
-    const s = String(raw).trim();
-    if (!s) return null;
-    if (/^\d{10,14}$/.test(s)) {
-      const n = Number(s);
-      return new Date(n < 1e12 ? n * 1e3 : n);
+    const s2 = String(raw).trim();
+    if (!s2) return null;
+    if (/^\d{10,14}$/.test(s2)) {
+      const n2 = Number(s2);
+      return new Date(n2 < 1e12 ? n2 * 1e3 : n2);
     }
-    const dotnet = /\/Date\((-?\d+)/.exec(s);
+    const dotnet = /\/Date\((-?\d+)/.exec(s2);
     if (dotnet?.[1]) return new Date(Number(dotnet[1]));
-    const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/.exec(s);
+    const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/.exec(s2);
     if (m?.[1] && m[2] && m[3]) {
-      const [, y, mo, d, h = "0", mi = "0", se = "0"] = m;
-      return new Date(+y, +mo - 1, +d, +h, +mi, +se);
+      const [, y2, mo, d2, h2 = "0", mi = "0", se = "0"] = m;
+      return new Date(+y2, +mo - 1, +d2, +h2, +mi, +se);
     }
-    const t = Date.parse(s);
-    return Number.isNaN(t) ? null : new Date(t);
+    const t2 = Date.parse(s2);
+    return Number.isNaN(t2) ? null : new Date(t2);
   }
 
   // vendor/onethu/packages/core/src/learn/attachmentName.ts
@@ -3718,8 +3718,8 @@
   var EXT = "(?:pdf|docx?|xlsx?|pptx?|zip|rar|7z|tar|gz|tgz|txt|md|csv|json|xml|html?|png|jpe?g|gif|webp|svg|bmp|mp4|mov|avi|mkv|mp3|wav|m4a|ipynb|py|cpp|cc|c|h|hpp|java|js|ts|tsx|jsx|tex|r|go|rs|rb|php|sql|sh|bat|ps1|ppt|key|pages|numbers|rtf|epub|dwg|fig|sketch|drawio)";
   var HAS_EXT_RE = new RegExp(`\\.${EXT}$`, "i");
   var EMBEDDED_RE = new RegExp(`([^\\s/\\\\<>:"|?*()\uFF08\uFF09\\[\\]{}]+?\\.${EXT})(?=$|[\\s()\uFF08\uFF09\\[\\]\u3010\u3011,\uFF0C\u3002;\uFF1B])`, "i");
-  function decodeEntities(s) {
-    return s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0*39;/g, "'").replace(/&#x0*27;/gi, "'").replace(/&amp;/g, "&");
+  function decodeEntities(s2) {
+    return s2.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0*39;/g, "'").replace(/&#x0*27;/gi, "'").replace(/&amp;/g, "&");
   }
   function clean(raw) {
     if (!raw) return "";
@@ -3767,7 +3767,7 @@
   }
   function learnAttachmentName(input) {
     const attrs = {};
-    for (const [k, v] of Object.entries(input.attributes ?? {})) attrs[k.toLowerCase()] = v;
+    for (const [k, v2] of Object.entries(input.attributes ?? {})) attrs[k.toLowerCase()] = v2;
     const candidates = [];
     for (const key of ["download", "title", "data-name", "data-filename", "data-title", "aria-label"]) {
       if (attrs[key]) candidates.push(attrs[key]);
@@ -3785,14 +3785,14 @@
   }
 
   // vendor/onethu/packages/core/src/learn/client.ts
-  function decodeText(s) {
-    const raw = String(s ?? "");
+  function decodeText(s2) {
+    const raw = String(s2 ?? "");
     if (!raw) return "";
     const once = decodeHtmlEntities(raw);
     return /&(#[xX]?[0-9a-fA-F]+|[a-zA-Z]+);/.test(once) ? decodeHtmlEntities(once) : once;
   }
-  function decodeHtml(s) {
-    const raw = String(s ?? "");
+  function decodeHtml(s2) {
+    const raw = String(s2 ?? "");
     if (!raw) return "";
     return raw.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ");
   }
@@ -3831,23 +3831,23 @@
       return "";
     }
   }
-  function asArray(v) {
-    if (Array.isArray(v)) return v;
-    if (v && typeof v === "object") {
-      const o = v;
-      if (Array.isArray(o.aaData)) return o.aaData;
-      if (Array.isArray(o.resultsList)) return o.resultsList;
+  function asArray(v2) {
+    if (Array.isArray(v2)) return v2;
+    if (v2 && typeof v2 === "object") {
+      const o2 = v2;
+      if (Array.isArray(o2.aaData)) return o2.aaData;
+      if (Array.isArray(o2.resultsList)) return o2.resultsList;
     }
     return [];
   }
-  var str = (v) => String(v ?? "");
+  var str = (v2) => String(v2 ?? "");
   function normalizeTime(raw, fallback) {
     const src = raw === null || raw === void 0 || typeof raw === "string" && raw.trim() === "" ? fallback : raw;
-    const d = src === void 0 || src === null ? null : parseLearnTime(src);
-    if (!d) return "";
-    const pad = (n) => String(n).padStart(2, "0");
-    const dateOnly = typeof src === "string" && /^\d{4}-\d{1,2}-\d{1,2}$/.test(src.trim()) ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : null;
-    return dateOnly ?? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const d2 = src === void 0 || src === null ? null : parseLearnTime(src);
+    if (!d2) return "";
+    const pad = (n2) => String(n2).padStart(2, "0");
+    const dateOnly = typeof src === "string" && /^\d{4}-\d{1,2}-\d{1,2}$/.test(src.trim()) ? `${d2.getFullYear()}-${pad(d2.getMonth() + 1)}-${pad(d2.getDate())}` : null;
+    return dateOnly ?? `${d2.getFullYear()}-${pad(d2.getMonth() + 1)}-${pad(d2.getDate())} ${pad(d2.getHours())}:${pad(d2.getMinutes())}`;
   }
   function looksLikeLoginHtml(html) {
     return /j_spring_security_check|id="sm2publicKey"|name="i_pass"|\/do\/off\/ui\/auth\/login\//i.test(html);
@@ -3855,18 +3855,18 @@
   function looksLikeLearnLoginShell(html) {
     return /re_log/.test(html) || /(?:>网络学堂<|<title>[^<]*(?:Web Learning|Online Learning|Tsinghua Learning))/i.test(html) && /重新登录|\/f\/login\b|(?:log|sign)\s*in again/i.test(html);
   }
-  function splitMemberNames(s) {
-    return decodeText(s).split(/[,，、;；\s]+/).map((x) => x.trim()).filter(Boolean);
+  function splitMemberNames(s2) {
+    return decodeText(s2).split(/[,，、;；\s]+/).map((x2) => x2.trim()).filter(Boolean);
   }
   function toMembers(names, creator) {
-    return names.map((n) => ({ name: n, role: creator && n === creator ? "\u521B\u5EFA\u4EBA" : void 0 }));
+    return names.map((n2) => ({ name: n2, role: creator && n2 === creator ? "\u521B\u5EFA\u4EBA" : void 0 }));
   }
   function parseGroupTables(html) {
     const out = [];
     for (const tb of html.matchAll(/<tbody[^>]*>([\s\S]*?)<\/tbody>/gi)) {
       for (const tr of tb[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
         const cells = [...tr[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(
-          (t) => decodeText(t[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()
+          (t2) => decodeText(t2[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()
         );
         const [name = "", membersRaw = "", creator = "", time = ""] = cells;
         if (!name && !membersRaw) continue;
@@ -3898,30 +3898,30 @@
     const region = html.slice(start2, stop > 0 ? stop : Math.min(html.length, start2 + 3e4));
     const lines = decodeText(
       region.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, "\n")
-    ).split(/\n+/).map((s) => s.replace(/\s+/g, " ").trim()).filter((s) => s.length >= 2 && !/[{}<>]/.test(s) && !GROUP_LINE_NOISE.test(s));
+    ).split(/\n+/).map((s2) => s2.replace(/\s+/g, " ").trim()).filter((s2) => s2.length >= 2 && !/[{}<>]/.test(s2) && !GROUP_LINE_NOISE.test(s2));
     if (lines.length === 0) return [];
     return [
       {
         id: "raw",
         name: "\u5206\u7EC4\u4FE1\u606F\uFF08\u9875\u9762\u7ED3\u6784\u672A\u8BC6\u522B\uFF0C\u539F\u59CB\u884C\uFF09",
-        members: lines.map((n) => ({ name: n }))
+        members: lines.map((n2) => ({ name: n2 }))
       }
     ];
   }
   function parseGroupJsonRow(raw, idx) {
-    const d = raw;
-    const rawMembers = d.qzmp ?? d.members;
+    const d2 = raw;
+    const rawMembers = d2.qzmp ?? d2.members;
     const memberStr = Array.isArray(rawMembers) ? rawMembers.map(str).join(",") : str(rawMembers);
     const names = splitMemberNames(memberStr);
-    const name = decodeText(d.qzmc ?? d.fzmc ?? d.name).trim();
+    const name = decodeText(d2.qzmc ?? d2.fzmc ?? d2.name).trim();
     if (!name && names.length === 0) return void 0;
-    const creator = decodeText(d.czr ?? d.czz).trim();
+    const creator = decodeText(d2.czr ?? d2.czz).trim();
     return {
-      id: str(d.qzid ?? d.fzid ?? d.id) || name || `group-${idx}`,
+      id: str(d2.qzid ?? d2.fzid ?? d2.id) || name || `group-${idx}`,
       name: name || "\u672A\u547D\u540D\u5206\u7EC4",
       members: toMembers(names, creator),
       creator: creator || void 0,
-      createTime: normalizeTime(d.czsj) || void 0
+      createTime: normalizeTime(d2.czsj) || void 0
     };
   }
   function parseSemesterIdList(text2) {
@@ -3940,7 +3940,7 @@
       }
     }
     if (Array.isArray(parsed)) {
-      const ids = parsed.filter((s) => s !== null && s !== void 0).map((s) => String(s).trim()).filter((s) => /^\d{4}-\d{4}-\d$/.test(s));
+      const ids = parsed.filter((s2) => s2 !== null && s2 !== void 0).map((s2) => String(s2).trim()).filter((s2) => /^\d{4}-\d{4}-\d$/.test(s2));
       if (ids.length > 0) return [...new Set(ids)];
     }
     const opts = /* @__PURE__ */ new Set();
@@ -3953,36 +3953,36 @@
   }
   function parseMaybeJsonString(raw) {
     let cur = raw;
-    for (let i = 0; i < 4 && typeof cur === "string"; i++) {
-      let t = cur.trim();
-      if (t.length >= 2 && t.startsWith('"') && t.endsWith('"')) {
+    for (let i2 = 0; i2 < 4 && typeof cur === "string"; i2++) {
+      let t2 = cur.trim();
+      if (t2.length >= 2 && t2.startsWith('"') && t2.endsWith('"')) {
         try {
-          cur = JSON.parse(t);
+          cur = JSON.parse(t2);
           continue;
         } catch {
         }
       }
-      if (!t.startsWith("[") && !t.startsWith("{")) break;
-      cur = JSON.parse(t);
+      if (!t2.startsWith("[") && !t2.startsWith("{")) break;
+      cur = JSON.parse(t2);
     }
     return cur;
   }
   function parseBbsThreadRow(raw) {
-    const o = raw ?? {};
-    const num = (v) => {
-      const n = parseInt(String(v ?? "0"), 10);
-      return Number.isFinite(n) ? n : 0;
+    const o2 = raw ?? {};
+    const num = (v2) => {
+      const n2 = parseInt(String(v2 ?? "0"), 10);
+      return Number.isFinite(n2) ? n2 : 0;
     };
-    const yes = (v) => String(v ?? "").trim() === "\u662F";
+    const yes = (v2) => String(v2 ?? "").trim() === "\u662F";
     return {
-      id: String(o.tltid ?? o.id ?? ""),
-      title: decodeText(String(o.bt ?? "")).trim(),
-      author: String(o.fbrxm ?? o.fbr ?? "").trim(),
-      time: String(o.fbsj ?? "").slice(0, 16),
-      replies: num(o.hfcs ?? o.hfcsnum ?? o.hfcsl),
-      essence: yes(o.sfjh),
-      pinned: yes(o.sfzd),
-      bqid: o.bqid ? String(o.bqid) : void 0
+      id: String(o2.tltid ?? o2.id ?? ""),
+      title: decodeText(String(o2.bt ?? "")).trim(),
+      author: String(o2.fbrxm ?? o2.fbr ?? "").trim(),
+      time: String(o2.fbsj ?? "").slice(0, 16),
+      replies: num(o2.hfcs ?? o2.hfcsnum ?? o2.hfcsl),
+      essence: yes(o2.sfjh),
+      pinned: yes(o2.sfzd),
+      bqid: o2.bqid ? String(o2.bqid) : void 0
     };
   }
   function parseBbsMainBlock(html) {
@@ -4010,9 +4010,9 @@
     const region = html.slice(start2);
     const marks = [...region.matchAll(/<div id="item_(\d+)" class="list lists clearfix">/g)];
     const out = [];
-    for (let i = 0; i < marks.length; i++) {
-      const hhid = marks[i][1];
-      const blk = region.slice(marks[i].index, i + 1 < marks.length ? marks[i + 1].index : region.length);
+    for (let i2 = 0; i2 < marks.length; i2++) {
+      const hhid = marks[i2][1];
+      const blk = region.slice(marks[i2].index, i2 + 1 < marks.length ? marks[i2 + 1].index : region.length);
       const author = decodeText(/class="name"[^>]*>([^<]{1,60})</.exec(blk)?.[1] ?? "").trim();
       const lc = /<span name="lc">(\d+)<\/span>楼：([\d-]+ [\d:]+)/.exec(blk);
       const time = lc?.[2] ?? "";
@@ -4021,13 +4021,13 @@
       let nr = "";
       if (ps >= 0) {
         nr = blk.slice(ps + '<p name="p_nr">'.length, pe > ps ? pe : void 0);
-        for (let i2 = 0; i2 < 2 && /<\/(p|div)>\s*$/.test(nr); i2++) {
+        for (let i3 = 0; i3 < 2 && /<\/(p|div)>\s*$/.test(nr); i3++) {
           nr = nr.replace(/<\/(p|div)>\s*$/i, "");
         }
       }
       const atts = [];
-      for (const a of blk.matchAll(/downloadFileByTlForStu\?wlkcid=[^"&]+&wjid=(\d+)[^"]*"[^>]*>([^<]{1,120})</g)) {
-        atts.push({ wjid: a[1], wjmc: decodeText(a[2]).trim() });
+      for (const a2 of blk.matchAll(/downloadFileByTlForStu\?wlkcid=[^"&]+&wjid=(\d+)[^"]*"[^>]*>([^<]{1,120})</g)) {
+        atts.push({ wjid: a2[1], wjmc: decodeText(a2[2]).trim() });
       }
       const children = [];
       const subRe = /<span style="color: #139ff7">([^<]+)：?<\/span>\s*<span name="p_nr">([\s\S]*?)<\/span>/g;
@@ -4042,7 +4042,7 @@
         });
       }
       out.push({
-        hhid: marks[i][1],
+        hhid: marks[i2][1],
         author,
         time,
         html: decodeHtml(nr).trim(),
@@ -4080,8 +4080,8 @@
       [/["']csrfToken["']\s*:\s*["']([^"']+)["']/i, "script"]
     ];
     for (const [re, via] of pats) {
-      const t = re.exec(html)?.[1];
-      if (t) return { token: decodeHtml(t), via };
+      const t2 = re.exec(html)?.[1];
+      if (t2) return { token: decodeHtml(t2), via };
     }
     return null;
   }
@@ -4156,7 +4156,7 @@
      *  路径二账密全链（demo demoEnterLearn 同源；finger3 受信免 2FA）。
      *  失败返回 false 不抛错。 */
     async silentRelogin() {
-      const wrap = (u) => this.#http.webVPNEncoder ? this.#http.webVPNEncoder(u) : u;
+      const wrap = (u2) => this.#http.webVPNEncoder ? this.#http.webVPNEncoder(u2) : u2;
       if (this.reloginHook) {
         try {
           const hooked = await this.reloginHook();
@@ -4166,7 +4166,7 @@
             this.#csrf = csrf0;
             return true;
           }
-        } catch (e) {
+        } catch (e2) {
           this.#http.debug?.("LEARN-SILENT \u8DEF\u5F84\u96F6\u5F02\u5E38");
         }
         return false;
@@ -4179,7 +4179,7 @@
           this.#csrf = csrf1;
           return true;
         }
-      } catch (e) {
+      } catch (e2) {
         this.#http.debug?.("LEARN-SILENT \u8DEF\u5F84\u4E00\u5F02\u5E38");
       }
       const cred = this.credentialProvider?.();
@@ -4199,7 +4199,7 @@
             fingerGenPrint: cred.finger3 ?? "",
             i_captcha: ""
           })
-        }).then((r) => r.text());
+        }).then((r2) => r2.text());
         this.#http.debug?.(
           `LEARN-SILENT \u8DEF\u5F84\u4E8C confirmed=${checkHtml.includes("\u767B\u5F55\u6210\u529F")} len=${checkHtml.length}`
         );
@@ -4239,17 +4239,17 @@
         this.lastCsrfDebug = hit ? `ok via=${hit.via} len=${html.length}` : `miss kind=${classifyLearnPage(html)} len=${html.length}`;
         if (!hit && !isLearnAuthPage(kind)) throw new LearnResponseError(kind);
         return hit?.token ?? null;
-      } catch (e) {
-        if (e instanceof Error && e.message === "HTTP 401") {
+      } catch (e2) {
+        if (e2 instanceof Error && e2.message === "HTTP 401") {
           this.lastDebug = "COURSE-PAGE status=401";
           this.lastCsrfDebug = "miss status=401";
           return null;
         }
-        if (!(e instanceof LearnResponseError)) {
+        if (!(e2 instanceof LearnResponseError)) {
           this.lastDebug = "FETCH-ERROR";
           this.lastCsrfDebug = "FETCH-ERROR";
         }
-        throw e;
+        throw e2;
       }
     }
     /** 会话重建去重：同一时刻多个数据钩子一起撞上会话死，只重建一次
@@ -4301,13 +4301,13 @@
       const generation = this.#sessionGeneration;
       try {
         return await fn();
-      } catch (e) {
-        if (!(e instanceof SessionExpiredError)) throw e;
+      } catch (e2) {
+        if (!(e2 instanceof SessionExpiredError)) throw e2;
         this.#http.debug?.("LEARN-RELOGIN \u4F1A\u8BDD\u5931\u6548\uFF0C\u9759\u9ED8\u91CD\u767B\u540E\u91CD\u8BD5\u4E00\u6B21");
         const recovered = this.#reloginInflight ? await this.#reloginInflight : generation !== this.#sessionGeneration ? Boolean(this.#csrf) : await this.#recoverSession();
         if (!recovered) {
           this.#http.debug?.("LEARN-RELOGIN \u9759\u9ED8\u91CD\u767B\u5931\u8D25\uFF0C\u4EA4\u8FD8\u4E0A\u5C42");
-          throw e;
+          throw e2;
         }
         return await fn();
       }
@@ -4329,12 +4329,12 @@
     async #readText(url, init) {
       try {
         return await this.#http.text(url, init, { validateStatus: true });
-      } catch (e) {
-        if (e instanceof Error && e.message === "HTTP 401") {
+      } catch (e2) {
+        if (e2 instanceof Error && e2.message === "HTTP 401") {
           this.lastResponseDebug = "LEARN-READ status=401";
           throw new SessionExpiredError();
         }
-        throw e;
+        throw e2;
       }
     }
     async #readJson(url, init = {}) {
@@ -4363,9 +4363,9 @@
     }
     /** learn-lib addCSRFTokenToUrl：learn 接口一律要求 _csrf 查询参数，缺失时返回 HTML 错误页 */
     #withCsrf(url) {
-      const u = new URL(url);
-      u.searchParams.set("_csrf", this.#requireCsrf());
-      return u.toString();
+      const u2 = new URL(url);
+      u2.searchParams.set("_csrf", this.#requireCsrf());
+      return u2.toString();
     }
     /** 讨论区 /b/bbs ajax 端点：站点 jQuery 发的请求带 X-Requested-With + Referer，
      *  服务器过滤器对无此头的请求可能回 HTML 壳（2.har 请求头实录） */
@@ -4379,7 +4379,7 @@
           "Accept": "application/json, text/javascript, */*; q=0.01",
           "Referer": LEARN_PREFIX + "/f/wlxt/bbs/bbs_tltb/student/beforePageTlList?wlkcid=" + (new URL(url).searchParams.get("wlkcid") ?? body.get("wlkcid") ?? "")
         }
-      }).then((r) => r.text());
+      }).then((r2) => r2.text());
     }
     async getCurrentSemester() {
       return this.#withRelogin(async () => {
@@ -4402,23 +4402,23 @@
         const json = await this.#readJson(this.#withCsrf(LEARN_CURRENT_SEMESTER()));
         if (json.message && json.message !== "success") throw new LearnResponseError("calendar-json");
         if (!json.result || !json.result.kssj || !json.result.id) throw new LearnResponseError("calendar-json");
-        const fmt = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
-        const parse = (o) => {
-          const startDate = parseLearnTime(o.kssj);
+        const fmt = (x2) => `${x2.getFullYear()}-${String(x2.getMonth() + 1).padStart(2, "0")}-${String(x2.getDate()).padStart(2, "0")}`;
+        const parse = (o2) => {
+          const startDate = parseLearnTime(o2.kssj);
           if (!startDate) throw new LearnResponseError("calendar-date");
           const start2 = startDate;
           const wd = start2.getDay();
           const delta = wd === 0 ? 1 : wd === 6 ? 2 : 1 - wd;
           const firstDay = fmt(new Date(start2.getTime() + delta * 864e5));
-          const end = parseLearnTime(o.jssj ?? o.kssj) ?? start2;
+          const end = parseLearnTime(o2.jssj ?? o2.kssj) ?? start2;
           const weekCount = Math.max(
             1,
             Math.floor((end.getTime() - start2.getTime() + delta * 864e5) / (7 * 864e5)) + 1
           );
           return {
             firstDay,
-            semesterId: String(o.id ?? ""),
-            semesterName: String(o.xnxqmc ?? ""),
+            semesterId: String(o2.id ?? ""),
+            semesterName: String(o2.xnxqmc ?? ""),
             weekCount
           };
         };
@@ -4486,9 +4486,9 @@
         courseIds.map(
           (courseId) => Promise.all(
             ["new", "submitted", "graded"].map(
-              (kind) => this.#fetchHomeworkKind(courseId, kind).catch((e) => {
+              (kind) => this.#fetchHomeworkKind(courseId, kind).catch((e2) => {
                 this.#http.debug?.(`LEARN-HW \u5355\u9879\u5931\u8D25 kind=${kind}`);
-                throw e;
+                throw e2;
               })
             )
           )
@@ -4513,31 +4513,31 @@
           `LEARN-API \u4F5C\u4E1A kind=${kind} rows=${asArray(json.object ?? json.resultList).length}`
         );
         return requireLearnRows(json).map((raw) => {
-          const d = raw;
-          const baseId = str(d.zyid);
-          const studentId = str(d.xszyid) || baseId;
+          const d2 = raw;
+          const baseId = str(d2.zyid);
+          const studentId = str(d2.xszyid) || baseId;
           return {
             id: studentId,
             baseId,
-            courseId: str(d.wlkcid) || courseId,
-            title: decodeText(d.bt),
-            content: decodeBase64Utf8(str(d.nr)),
-            publishTime: normalizeTime(d.fbsj, d.fbsjStr),
-            deadline: normalizeTime(d.jzsj, d.jzsjStr),
-            lateDeadline: d.bjjzsj ? normalizeTime(d.bjjzsj, d.bjjzsjStr) : void 0,
-            lateSubmission: str(d.sfbj) === "\u662F",
-            completionType: d.zywcfs === void 0 || d.zywcfs === null ? void 0 : Number(d.zywcfs),
+            courseId: str(d2.wlkcid) || courseId,
+            title: decodeText(d2.bt),
+            content: decodeBase64Utf8(str(d2.nr)),
+            publishTime: normalizeTime(d2.fbsj, d2.fbsjStr),
+            deadline: normalizeTime(d2.jzsj, d2.jzsjStr),
+            lateDeadline: d2.bjjzsj ? normalizeTime(d2.bjjzsj, d2.bjjzsjStr) : void 0,
+            lateSubmission: str(d2.sfbj) === "\u662F",
+            completionType: d2.zywcfs === void 0 || d2.zywcfs === null ? void 0 : Number(d2.zywcfs),
             // 学生端列表接口没有「提交方式」字段（此前臆造的 submissionType 已删）；
             // 是否可提交以作业详情页真实表单控件为准 → getHomeworkPageDetail().hasSubmitForm
             submitted: kind !== "new",
             graded: kind === "graded",
             // scsj/cj/pysj 未批/未交时为 null（learn-lib 同款 null→undefined）
-            submitTime: d.scsj === void 0 || d.scsj === null || str(d.scsj) === "" ? void 0 : normalizeTime(d.scsj, d.scsjStr),
-            grade: d.cj === void 0 || d.cj === null || str(d.cj) === "" ? void 0 : d.cj,
-            graderName: str(d.jsm).trim() || void 0,
-            gradeContent: decodeText(d.pynr).trim() || void 0,
-            gradeTime: d.pysj === void 0 || d.pysj === null || str(d.pysj) === "" ? void 0 : normalizeTime(d.pysj, d.pysjStr),
-            url: LEARN_HOMEWORK_PAGE(str(d.wlkcid) || courseId, studentId)
+            submitTime: d2.scsj === void 0 || d2.scsj === null || str(d2.scsj) === "" ? void 0 : normalizeTime(d2.scsj, d2.scsjStr),
+            grade: d2.cj === void 0 || d2.cj === null || str(d2.cj) === "" ? void 0 : d2.cj,
+            graderName: str(d2.jsm).trim() || void 0,
+            gradeContent: decodeText(d2.pynr).trim() || void 0,
+            gradeTime: d2.pysj === void 0 || d2.pysj === null || str(d2.pysj) === "" ? void 0 : normalizeTime(d2.pysj, d2.pysjStr),
+            url: LEARN_HOMEWORK_PAGE(str(d2.wlkcid) || courseId, studentId)
           };
         });
       });
@@ -4584,11 +4584,11 @@
             return { ok: false, msg: "\u8FD4\u56DE\u975E JSON\uFF08\u53EF\u80FD\u672A\u767B\u5F55\u6216\u63A5\u53E3\u53D8\u66F4\uFF09" };
           }
         });
-      } catch (e) {
-        if (e instanceof SessionExpiredError) {
+      } catch (e2) {
+        if (e2 instanceof SessionExpiredError) {
           return { ok: false, msg: "\u4F1A\u8BDD\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u540E\u518D\u63D0\u4EA4" };
         }
-        throw e;
+        throw e2;
       }
     }
     async getHomeworkDetail(baseId) {
@@ -4613,9 +4613,9 @@
      *  解析出的每个附件因此必有可下载 URL；文件名取锚点文本（可空，UI 以「附件 {id}」兜底）。 */
     #parseAttachmentAnchors(block) {
       const attachments = [];
-      for (const a of block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      for (const a2 of block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
         const attrs = {};
-        for (const m of (a[1] ?? "").matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(["'])(.*?)\2/g)) {
+        for (const m of (a2[1] ?? "").matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(["'])(.*?)\2/g)) {
           attrs[(m[1] ?? "").toLowerCase()] = decodeText(m[3] ?? "");
         }
         const href = (attrs["href"] ?? "").trim();
@@ -4626,7 +4626,7 @@
         const id = params2.get("fileId") ?? params2.get("wjid") ?? "";
         const dl = params2.get("downloadUrl");
         if (!id && !dl) continue;
-        const name = learnAttachmentName({ text: a[2] ?? "", attributes: attrs, href, ...dl ? { downloadUrl: dl } : {} });
+        const name = learnAttachmentName({ text: a2[2] ?? "", attributes: attrs, href, ...dl ? { downloadUrl: dl } : {} });
         const downloadUrl = learnAbsoluteUrl(dl ?? href);
         const size = decodeText(/<span[^>]*class="[^"]*color[^"]*"[^>]*>([^<]*)<\/span>/i.exec(block)?.[1] ?? "").trim();
         if (!attachments.some((item) => item.downloadUrl === downloadUrl)) attachments.push({ id, name, downloadUrl, size: size || void 0 });
@@ -4703,17 +4703,17 @@
           this.#readPage(this.#withCsrf(LEARN_HOMEWORK_SUBMIT_PAGE(courseId, studentHomeworkId))),
           this.#readPage(this.#withCsrf(LEARN_HOMEWORK_PAGE(courseId, studentHomeworkId)))
         ]);
-        const failedIndex = result.findIndex((r) => r.status === "rejected");
+        const failedIndex = result.findIndex((r2) => r2.status === "rejected");
         const failed = result[failedIndex];
         if (failed?.status === "rejected") {
           if (failed.reason instanceof Error) Object.assign(failed.reason, { stage: failedIndex === 0 ? "homework-submit-page" : "homework-grade-page" });
           throw failed.reason;
         }
-        const pages = result.map((r) => r.status === "fulfilled" ? r.value : "");
-        if (!pages.some((p) => p.trim())) throw new LearnResponseError("empty-detail");
+        const pages = result.map((r2) => r2.status === "fulfilled" ? r2.value : "");
+        if (!pages.some((p2) => p2.trim())) throw new LearnResponseError("empty-detail");
         return pages;
       });
-      const hasForm = (h) => /\btjzy\b/i.test(h) || /<input\b[^>]*name=["']fileupload["']/i.test(h) || /<textarea\b[^>]*name=["']zynr["']/i.test(h);
+      const hasForm = (h2) => /\btjzy\b/i.test(h2) || /<input\b[^>]*name=["']fileupload["']/i.test(h2) || /<textarea\b[^>]*name=["']zynr["']/i.test(h2);
       const out = { hasSubmitForm: hasForm(tijiao) || hasForm(viewcj), attachments: [] };
       out.description = homeworkDescriptionFromPage(tijiao) ?? homeworkDescriptionFromPage(viewcj);
       const keys = ["attachment", "answerAttachment", "submittedAttachment", "gradeAttachment"];
@@ -4725,13 +4725,13 @@
           fujian: /fujian/i.test(m[0])
         }));
         let kindIdx = 0;
-        for (let i = 0; i < starts.length && kindIdx < keys.length; i++) {
-          if (!starts[i].fujian) continue;
+        for (let i2 = 0; i2 < starts.length && kindIdx < keys.length; i2++) {
+          if (!starts[i2].fujian) continue;
           const k = keys[kindIdx];
           const role = roles[kindIdx];
           kindIdx++;
           if (!k || !role) continue;
-          const attachments = this.#parseAttachmentAnchors(this.#fujianBlockContent(html, starts[i].idx));
+          const attachments = this.#parseAttachmentAnchors(this.#fujianBlockContent(html, starts[i2].idx));
           if (attachments[0] && (!onlyEmpty || !out[k])) out[k] = attachments[0];
           for (const attachment2 of attachments) {
             if (!out.attachments.some((item) => item.role === role && item.downloadUrl === attachment2.downloadUrl)) {
@@ -4784,7 +4784,7 @@
      *  按课程分组对调用方无用（各页要的都是「最新」），故在源头定序，课内/跨课程一次解决。 */
     async getAllNotifications(courseIds, expired = false) {
       const groups = await Promise.all([...new Set(courseIds)].map((courseId) => this.getNotificationList(courseId, expired)));
-      return groups.flat().sort((a, b) => b.publishTime.localeCompare(a.publishTime));
+      return groups.flat().sort((a2, b2) => b2.publishTime.localeCompare(a2.publishTime));
     }
     /** Complete one-course list. Kept separate so CLI callers need not fetch every course. */
     async getNotificationList(courseId, expired = false) {
@@ -4805,27 +4805,27 @@
         this.#http.debug?.(`LEARN-API \u901A\u77E5 rows=${page.length} offset=${offset}`);
         return { rows: page, total: readLearnTotal(json, resource) };
       }, (raw) => {
-        const d = raw;
-        return str(d?.ggid ?? d?.id);
+        const d2 = raw;
+        return str(d2?.ggid ?? d2?.id);
       });
       return rows.map((raw) => {
-        const d = raw;
-        const cid = str(d.wlkcid) || courseId;
-        const nid = str(d.ggid ?? d.id);
+        const d2 = raw;
+        const cid = str(d2.wlkcid) || courseId;
+        const nid = str(d2.ggid ?? d2.id);
         return {
           id: nid,
           courseId: cid,
-          title: decodeText(d.bt ?? d.ggbt),
-          content: decodeBase64Utf8(str(d.ggnr)),
-          publisher: decodeText(d.fbrxm),
-          publishTime: normalizeTime(d.fbsj, d.fbsjStr),
-          expireTime: d.jzsj ? normalizeTime(d.jzsj, d.jzsjStr) : void 0,
-          important: str(d.sfqd) === "1" || Number(d.sfqd) === 1,
-          hasRead: str(d.sfyd) === "\u662F",
-          attachmentName: decodeText(d.fjmc).trim() || void 0,
+          title: decodeText(d2.bt ?? d2.ggbt),
+          content: decodeBase64Utf8(str(d2.ggnr)),
+          publisher: decodeText(d2.fbrxm),
+          publishTime: normalizeTime(d2.fbsj, d2.fbsjStr),
+          expireTime: d2.jzsj ? normalizeTime(d2.jzsj, d2.jzsjStr) : void 0,
+          important: str(d2.sfqd) === "1" || Number(d2.sfqd) === 1,
+          hasRead: str(d2.sfyd) === "\u662F",
+          attachmentName: decodeText(d2.fjmc).trim() || void 0,
           url: LEARN_NOTIFICATION_DETAIL(cid, nid)
         };
-      }).sort((a, b) => b.publishTime.localeCompare(a.publishTime));
+      }).sort((a2, b2) => b2.publishTime.localeCompare(a2.publishTime));
     }
     /** Complete file enumeration. The endpoint grows a prefix rather than accepting offsets. */
     async getFileList(courseId) {
@@ -4837,19 +4837,19 @@
         return { rows: requireLearnRows(json), total: readLearnTotal(json, "files") };
       }, (raw) => str(raw?.wjid));
       return rows.map((raw) => {
-        const d = raw;
-        const fid = str(d.wjid);
-        const rawType = str(d.wjlx).trim().replace(/^\./, "");
+        const d2 = raw;
+        const fid = str(d2.wjid);
+        const rawType = str(d2.wjlx).trim().replace(/^\./, "");
         return {
           id: fid,
           courseId,
-          title: decodeText(d.bt ?? d.kjbt),
-          uploadTime: normalizeTime(d.scsj, d.fxsj ?? d.scj),
+          title: decodeText(d2.bt ?? d2.kjbt),
+          uploadTime: normalizeTime(d2.scsj, d2.fxsj ?? d2.scj),
           downloadUrl: LEARN_FILE_DOWNLOAD(fid),
           fileType: rawType || void 0,
-          size: str(d.fileSize).trim() || void 0,
-          description: decodeText(d.ms).trim() || void 0,
-          important: str(d.sfqd) === "1"
+          size: str(d2.fileSize).trim() || void 0,
+          description: decodeText(d2.ms).trim() || void 0,
+          important: str(d2.sfqd) === "1"
         };
       });
     }
@@ -4866,12 +4866,12 @@
         const rawList = Array.isArray(arr) ? arr : Array.isArray(arr?.object) ? arr.object : Array.isArray(arr?.resultList) ? arr.resultList : [];
         this.lastBbsListDebug = rawList.length === 0 ? `BOARD empty len=${res.length}` : "";
         return rawList.map((raw) => {
-          const o = raw ?? {};
+          const o2 = raw ?? {};
           return {
-            bqid: String(o.bqid ?? o.id ?? ""),
-            name: decodeText(String(o.bqmc ?? o.bqtitle ?? o.title ?? o.mc ?? "\u677F\u5757").trim()) || "\u677F\u5757"
+            bqid: String(o2.bqid ?? o2.id ?? ""),
+            name: decodeText(String(o2.bqmc ?? o2.bqtitle ?? o2.title ?? o2.mc ?? "\u677F\u5757").trim()) || "\u677F\u5757"
           };
-        }).filter((b) => b.bqid);
+        }).filter((b2) => b2.bqid);
       });
     }
     /** 话题分页（ybtl/jhtl/cytlPageList）。真实协议（2.har 实抓）：body 只有一个参数
@@ -4921,12 +4921,12 @@
     async getBbsThread(wlkcid, threadId, bqid) {
       return this.#withRelogin(async () => {
         this.#requireCsrf();
-        const view = (u) => this.#http.request(u, {
+        const view = (u2) => this.#http.request(u2, {
           headers: {
             "Referer": LEARN_BBS_LIST_REFERER(wlkcid),
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
           }
-        }).then((r) => r.text());
+        }).then((r2) => r2.text());
         let html = await view(LEARN_BBS_THREAD_VIEW(wlkcid, threadId, bqid));
         if (looksLikeLearnLoginShell(html)) {
           await this.#http.text(this.#withCsrf(LEARN_COURSE_LIST_PAGE())).catch(() => void 0);
@@ -4945,12 +4945,12 @@
           time: main.time,
           html: main.html,
           replyCount: (() => {
-            const n = parseInt(span(/loadpage2\([^,]+,\s*(\d+)\s*,/), 10);
+            const n2 = parseInt(span(/loadpage2\([^,]+,\s*(\d+)\s*,/), 10);
             const fallback = main ? parseBbsReplyBlocks(html).length : 0;
             this.#http.debug?.(
-              `BBS-REPLY total=${Number.isFinite(n) ? n : 0} parsed=${fallback} items=${(html.match(/item_[0-9a-f]{8,}/g) ?? []).length} pager=${/下一页|上一页|pagination|pager|pagebox|countindex/.test(html)} loadpage=${/function loadpage\(/.test(html)}`
+              `BBS-REPLY total=${Number.isFinite(n2) ? n2 : 0} parsed=${fallback} items=${(html.match(/item_[0-9a-f]{8,}/g) ?? []).length} pager=${/下一页|上一页|pagination|pager|pagebox|countindex/.test(html)} loadpage=${/function loadpage\(/.test(html)}`
             );
-            return Number.isFinite(n) && n > 0 ? n : fallback;
+            return Number.isFinite(n2) && n2 > 0 ? n2 : fallback;
           })(),
           tabbh: span(/tabbh=(\d+)/),
           tabid: span(/[?&]tabid=([0-9a-f]{16,40})/),
@@ -4971,7 +4971,7 @@
             Referer: LEARN_BBS_LIST_REFERER(wlkcid),
             Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
           }
-        }).then((r) => r.text());
+        }).then((r2) => r2.text());
         if (looksLikeLearnLoginShell(html)) {
           this.lastBbsThreadDebug = `POSTS-PAGE(page=${pageNum}) \u767B\u5F55\u58F3 len=${html.length}`;
           throw new SessionExpiredError("\u7F51\u7EDC\u5B66\u5802\u4F1A\u8BDD\u5DF2\u5931\u6548\uFF08\u8BA8\u8BBA\u533A\u56DE\u590D\u9875\u9762\u8FD4\u56DE\u4E86\u767B\u5F55\u9875\uFF09");
@@ -5070,14 +5070,14 @@
             }
           );
           const rows = asArray(json.object);
-          const groups = rows.map(parseGroupJsonRow).filter((g) => g !== void 0);
+          const groups = rows.map(parseGroupJsonRow).filter((g2) => g2 !== void 0);
           if (groups.length > 0) {
             this.lastGroupsDebug = "GROUPS ok source=json rows=" + groups.length;
             return groups;
           }
           debug.push("json rows=" + rows.length);
-        } catch (e) {
-          if (e instanceof SessionExpiredError) throw e;
+        } catch (e2) {
+          if (e2 instanceof SessionExpiredError) throw e2;
           debug.push("json-ERR");
         }
         this.lastGroupsDebug = "GROUPS empty " + debug.join(" | ").slice(0, 1200);
@@ -5093,21 +5093,21 @@
 
   // src/client.ts
   function directUrl(raw) {
-    const u = new URL(raw, location.origin);
+    const u2 = new URL(raw, location.origin);
     const prefix = "/https/77726476706e69737468656265737421fcf2408e297e7c4377068ea48d546d30ca8cc97bcc";
-    if (u.hostname === "webvpn.tsinghua.edu.cn" && u.pathname.startsWith(prefix + "/")) {
-      u.pathname = u.pathname.slice(prefix.length);
-      u.host = location.host;
-      u.protocol = location.protocol;
+    if (u2.hostname === "webvpn.tsinghua.edu.cn" && u2.pathname.startsWith(prefix + "/")) {
+      u2.pathname = u2.pathname.slice(prefix.length);
+      u2.host = location.host;
+      u2.protocol = location.protocol;
     }
-    if (u.origin !== location.origin) throw new Error("\u4E0D\u5141\u8BB8\u8BBF\u95EE\u7F51\u7EDC\u5B66\u5802\u4EE5\u5916\u7684\u5730\u5740");
-    return u.href;
+    if (u2.origin !== location.origin) throw new Error("\u4E0D\u5141\u8BB8\u8BBF\u95EE\u7F51\u7EDC\u5B66\u5802\u4EE5\u5916\u7684\u5730\u5740");
+    return u2.href;
   }
   function originalUrl(raw) {
-    const u = new URL(directUrl(raw));
-    u.searchParams.delete("_csrf");
-    if (u.pathname.startsWith("/f/")) u.searchParams.set("ntl", "original");
-    return u.href;
+    const u2 = new URL(directUrl(raw));
+    u2.searchParams.delete("_csrf");
+    if (u2.pathname.startsWith("/f/")) u2.searchParams.set("ntl", "original");
+    return u2.href;
   }
   var active = 0;
   var waiting = [];
@@ -5140,9 +5140,299 @@
   };
   var client = new LearnClient(transport);
   function resourceUrl(raw) {
-    const u = new URL(directUrl(raw));
-    if (u.pathname.startsWith("/b/") && client.csrfToken) u.searchParams.set("_csrf", client.csrfToken);
-    return u.href;
+    const u2 = new URL(directUrl(raw));
+    if (u2.pathname.startsWith("/b/") && client.csrfToken) u2.searchParams.set("_csrf", client.csrfToken);
+    return u2.href;
+  }
+
+  // node_modules/client-zip/index.js
+  var n = (n2) => new DataView(new ArrayBuffer(n2));
+  var e = (n2) => new Uint8Array(n2.buffer || n2);
+  var t = (n2) => new TextEncoder().encode(String(n2));
+  var o = (n2) => Math.min(4294967295, Number(n2));
+  var r = (n2) => Math.min(65535, Number(n2));
+  function i(n2, o2, r2) {
+    void 0 === o2 || o2 instanceof Date || (o2 = new Date(o2));
+    const i2 = void 0 !== n2;
+    if (r2 || (r2 = i2 ? 436 : 509), n2 instanceof File) return { isFile: i2, t: o2 || new Date(n2.lastModified), bytes: n2.stream(), mode: r2 };
+    if (n2 instanceof Response) return { isFile: i2, t: o2 || new Date(n2.headers.get("Last-Modified") || Date.now()), bytes: n2.body, mode: r2 };
+    if (void 0 === o2) o2 = /* @__PURE__ */ new Date();
+    else if (isNaN(o2)) throw new Error("Invalid modification date.");
+    if (!i2) return { isFile: i2, t: o2, mode: r2 };
+    if ("string" == typeof n2) return { isFile: i2, t: o2, bytes: t(n2), mode: r2 };
+    if (n2 instanceof Blob) return { isFile: i2, t: o2, bytes: n2.stream(), mode: r2 };
+    if (n2 instanceof Uint8Array || n2 instanceof ReadableStream) return { isFile: i2, t: o2, bytes: n2, mode: r2 };
+    if (n2 instanceof ArrayBuffer || ArrayBuffer.isView(n2)) return { isFile: i2, t: o2, bytes: e(n2), mode: r2 };
+    if (Symbol.asyncIterator in n2) return { isFile: i2, t: o2, bytes: f(n2[Symbol.asyncIterator]()), mode: r2 };
+    throw new TypeError("Unsupported input format.");
+  }
+  function f(n2, e2 = n2) {
+    return new ReadableStream({ async pull(e3) {
+      let t2 = 0;
+      for (; e3.desiredSize > t2; ) {
+        const o2 = await n2.next();
+        if (!o2.value) {
+          e3.close();
+          break;
+        }
+        {
+          const n3 = a(o2.value);
+          e3.enqueue(n3), t2 += n3.byteLength;
+        }
+      }
+    }, async cancel(n3) {
+      await e2.throw?.(n3);
+    } });
+  }
+  function a(n2) {
+    return "string" == typeof n2 ? t(n2) : n2 instanceof Uint8Array ? n2 : e(n2);
+  }
+  function s(n2, o2, r2) {
+    let [i2, f2] = (function(n3) {
+      return n3 ? n3 instanceof Uint8Array ? [n3, 1] : ArrayBuffer.isView(n3) || n3 instanceof ArrayBuffer ? [e(n3), 1] : [t(n3), 0] : [void 0, 0];
+    })(o2);
+    if (n2 instanceof File) return { o: l(i2 || t(n2.name)), i: BigInt(n2.size), u: f2 };
+    if (n2 instanceof Response) {
+      const e2 = n2.headers.get("content-disposition"), o3 = e2 && e2.match(/;\s*filename\*?\s*=\s*(?:UTF-\d+''|)["']?([^;"'\r\n]*)["']?(?:;|$)/i), a2 = o3 && o3[1] || n2.url && new URL(n2.url).pathname.split("/").findLast(Boolean), s2 = a2 && decodeURIComponent(a2), u2 = r2 || +n2.headers.get("content-length");
+      return { o: l(i2 || t(s2)), i: BigInt(u2), u: f2 };
+    }
+    return i2 = l(i2, void 0 !== n2 || void 0 !== r2), "string" == typeof n2 ? { o: i2, i: BigInt(t(n2).length), u: f2 } : n2 instanceof Blob ? { o: i2, i: BigInt(n2.size), u: f2 } : n2 instanceof ArrayBuffer || ArrayBuffer.isView(n2) ? { o: i2, i: BigInt(n2.byteLength), u: f2 } : { o: i2, i: d(n2, r2), u: f2 };
+  }
+  function u(n2, e2) {
+    return void 0 !== e2 && e2 > -1 ? 1 : n2 instanceof Response ? n2.headers.has("content-length") && !n2.headers.has("content-encoding") : void 0 === n2 || n2 instanceof File || n2 instanceof Blob || "string" == typeof n2 || n2 instanceof ArrayBuffer || ArrayBuffer.isView(n2);
+  }
+  function d(n2, e2) {
+    return e2 > -1 ? BigInt(e2) : n2 ? void 0 : 0n;
+  }
+  function l(n2, e2 = 1) {
+    if (!n2 || n2.every((c) => 47 === c)) throw new Error("The file must have a name.");
+    if (e2) for (; 47 === n2[n2.length - 1]; ) n2 = n2.subarray(0, -1);
+    else 47 !== n2[n2.length - 1] && (n2 = new Uint8Array([...n2, 47]));
+    return n2;
+  }
+  var y = new Uint32Array(256);
+  for (let n2 = 0; n2 < 256; ++n2) {
+    let e2 = n2;
+    for (let n3 = 0; n3 < 8; ++n3) e2 = e2 >>> 1 ^ (1 & e2 && 3988292384);
+    y[n2] = e2;
+  }
+  function w(n2, e2 = 0) {
+    e2 ^= -1;
+    for (let t2 = 0, o2 = n2.length; t2 < o2; t2++) e2 = e2 >>> 8 ^ y[255 & e2 ^ n2[t2]];
+    return (-1 ^ e2) >>> 0;
+  }
+  function p(n2, e2, t2 = 0) {
+    const o2 = n2.getSeconds() >> 1 | n2.getMinutes() << 5 | n2.getHours() << 11, r2 = n2.getDate() | n2.getMonth() + 1 << 5 | n2.getFullYear() - 1980 << 9;
+    e2.setUint16(t2, o2, 1), e2.setUint16(t2 + 2, r2, 1);
+  }
+  function B({ o: n2, u: e2 }, t2) {
+    return 8 * (!e2 || (t2 ?? (function(n3) {
+      try {
+        g.decode(n3);
+      } catch {
+        return 0;
+      }
+      return 1;
+    })(n2)));
+  }
+  var g = new TextDecoder("utf8", { fatal: 1 });
+  function b(t2, o2 = 0, r2 = 0) {
+    const i2 = n(30);
+    return i2.setUint32(0, 1347093252), i2.setUint32(4, (t2.l ?? 45) << 24 | 2048 | o2), r2 && i2.setUint16(8, 8, 1), p(t2.t, i2, 10), i2.setUint16(26, t2.o.length, 1), e(i2);
+  }
+  async function* I(n2) {
+    let { bytes: e2 } = n2;
+    if ("then" in e2 && (e2 = await e2), e2 instanceof Uint8Array) yield e2, n2.m = w(e2, 0), n2.i = BigInt(e2.length);
+    else {
+      n2.i = 0n;
+      const t2 = e2.getReader();
+      for (; ; ) {
+        const { value: e3, done: o2 } = await t2.read();
+        if (o2) break;
+        n2.m = w(e3, n2.m), n2.i += BigInt(e3.length), yield e3;
+      }
+    }
+  }
+  async function* v(n2) {
+    let { bytes: e2 } = n2;
+    "then" in e2 && (e2 = await e2);
+    const t2 = e2 instanceof Uint8Array ? new ReadableStream({ start(n3) {
+      n3.enqueue(e2), n3.close();
+    } }) : e2;
+    n2.m = 0, n2.i = 0n, n2.p = 0n;
+    const o2 = t2.pipeThrough(new TransformStream({ transform(e3, t3) {
+      n2.m = w(e3, n2.m), n2.i += BigInt(e3.length), t3.enqueue(e3);
+    } })).pipeThrough(new CompressionStream("deflate-raw")).getReader();
+    try {
+      for (; ; ) {
+        const { value: e3, done: t3 } = await o2.read();
+        if (t3) break;
+        n2.p += BigInt(e3.length), yield e3;
+      }
+    } finally {
+      o2.cancel().catch(() => {
+      });
+    }
+  }
+  function h(t2, r2) {
+    const i2 = n(16 + (r2 ? 8 : 0));
+    i2.setUint32(0, 1347094280), i2.setUint32(4, t2.isFile ? t2.m : 0, 1);
+    const f2 = t2.p ?? t2.i;
+    return r2 ? (i2.setBigUint64(8, f2, 1), i2.setBigUint64(16, t2.i, 1)) : (i2.setUint32(8, o(f2), 1), i2.setUint32(12, o(t2.i), 1)), e(i2);
+  }
+  function S(t2, r2, i2 = 0, f2 = 0, a2 = 0) {
+    const s2 = n(46);
+    s2.setUint32(0, 1347092738);
+    const u2 = f2 ? 45 : t2.l ?? 45;
+    s2.setUint32(4, 755171328 | u2 << 8), s2.setUint16(8, 2048 | i2), a2 && s2.setUint16(10, 8, 1), p(t2.t, s2, 12), s2.setUint32(16, t2.isFile ? t2.m : 0, 1);
+    const d2 = !!(16 & f2);
+    return s2.setUint32(20, d2 ? 4294967295 : o(t2.p ?? t2.i), 1), s2.setUint32(24, d2 ? 4294967295 : o(t2.i), 1), s2.setUint16(28, t2.o.length, 1), s2.setUint16(30, f2, 1), s2.setUint16(40, t2.mode | (t2.isFile ? 32768 : 16384), 1), s2.setUint32(42, d2 ? 4294967295 : o(r2), 1), e(s2);
+  }
+  function A(t2, o2, r2) {
+    const i2 = n(r2);
+    return i2.setUint16(0, 1, 1), i2.setUint16(2, r2 - 4, 1), 16 & r2 && (i2.setBigUint64(4, t2.i, 1), i2.setBigUint64(12, t2.p ?? t2.i, 1)), i2.setBigUint64(r2 - 8, o2, 1), e(i2);
+  }
+  function D(n2) {
+    return (n2 instanceof Blob ? n2.type : n2 instanceof Response ? n2.headers.get("content-type") : "string" == typeof n2 ? "text/plain" : "") || "";
+  }
+  var x = /(?!)/;
+  var F = /(?:)/;
+  function R(n2, e2) {
+    return e2.lastIndex = 0, n2 instanceof File || n2 instanceof Response ? e2.test(D(n2)) : void 0 === n2.input ? 0 : "boolean" == typeof n2.compress ? n2.compress : e2.test(D(n2.input));
+  }
+  function U(n2) {
+    return n2 instanceof File || n2 instanceof Response ? [[n2], [n2]] : [[n2.input, n2.name, n2.size], [n2.input, n2.lastModified, n2.mode]];
+  }
+  var N = (n2) => (function(n3) {
+    let e2 = BigInt(22), t2 = 0n, o2 = 0;
+    for (const r2 of n3) {
+      if (!r2.o) throw new Error("Every file must have a non-empty name.");
+      if (void 0 === r2.i) throw new Error(`Missing size for file "${new TextDecoder().decode(r2.o)}".`);
+      const n4 = r2.i >= 0xffffffffn, i2 = t2 >= 0xffffffffn;
+      t2 += BigInt(46 + r2.o.length + (n4 && 8)) + r2.i, e2 += BigInt(r2.o.length + 46 + (12 * i2 | 28 * n4)), o2 ||= n4;
+    }
+    return (o2 || t2 >= 0xffffffffn) && (e2 += BigInt(76)), e2 + t2;
+  })((function* (n3) {
+    for (const e2 of n3) yield s(...U(e2)[0]);
+  })(n2));
+  function E(n2, e2 = {}) {
+    const t2 = { "Content-Type": "application/zip", "Content-Disposition": "attachment" };
+    return ("bigint" == typeof e2.length || Number.isInteger(e2.length)) && e2.length > 0 && (t2["Content-Length"] = String(e2.length)), e2.metadata && (t2["Content-Length"] = String(N(e2.metadata))), new Response(z(n2, e2), { headers: t2 });
+  }
+  function z(t2, a2 = {}) {
+    const d2 = (function(n2) {
+      return n2 instanceof RegExp ? n2 : Array.isArray(n2) ? n2.length ? new RegExp(n2.map((n3) => `(?:${"string" == typeof n3 ? `^${n3.trim().replace(/[.*+?^${}()|[\]\\/]/g, (c) => "*" === c ? "[^;]*" : "\\" + c)}\\s*(?:;|$)` : n3.source})`).join("|"), "i") : x : n2 ? F : x;
+    })(a2.compress);
+    if (d2 !== x) {
+      if (a2.length || a2.metadata) throw new Error("The length of a compressed archive can't be predicted.");
+      new CompressionStream("deflate-raw");
+    }
+    const l2 = (function(n2, e2) {
+      const t3 = n2[Symbol.iterator in n2 ? Symbol.iterator : Symbol.asyncIterator]();
+      return { async next() {
+        const n3 = await t3.next();
+        if (n3.done) return n3;
+        const [o2, r2] = U(n3.value);
+        return { done: 0, value: Object.assign(i(...r2), s(...o2), { B: u(o2[0], o2[2]), I: !!e2 && R(n3.value, e2) }) };
+      }, throw: t3.throw?.bind(t3), [Symbol.asyncIterator]() {
+        return this;
+      } };
+    })(t2, a2.length || a2.metadata ? void 0 : d2);
+    return f((async function* (t3, i2) {
+      const f2 = [];
+      let a3 = 0n, s2 = 0n, u2 = 0;
+      for await (const n2 of t3) {
+        const e2 = B(n2, i2.buffersAreUTF8), t4 = !!n2.I;
+        n2.l = n2.B && n2.i < 4292870144n ? 20 : 45, yield b(n2, e2, t4), yield new Uint8Array(n2.o), n2.isFile && (yield* t4 ? v(n2) : I(n2));
+        const o2 = n2.p ?? n2.i, r2 = n2.i >= 0xffffffffn || o2 >= 0xffffffffn, d4 = 12 * (a3 >= 0xffffffffn) | 28 * r2;
+        yield h(n2, r2), f2.push(S(n2, a3, e2, d4, t4)), f2.push(n2.o), d4 && f2.push(A(n2, a3, d4)), r2 && (a3 += 8n), s2++, a3 += BigInt(46 + n2.o.length) + o2, u2 ||= r2;
+      }
+      let d3 = 0n;
+      for (const n2 of f2) yield n2, d3 += BigInt(n2.length);
+      if (u2 || a3 >= 0xffffffffn) {
+        const t4 = n(76);
+        t4.setUint32(0, 1347094022), t4.setBigUint64(4, BigInt(44), 1), t4.setUint32(12, 755182848), t4.setBigUint64(24, s2, 1), t4.setBigUint64(32, s2, 1), t4.setBigUint64(40, d3, 1), t4.setBigUint64(48, a3, 1), t4.setUint32(56, 1347094023), t4.setBigUint64(64, a3 + d3, 1), t4.setUint32(72, 1, 1), yield e(t4);
+      }
+      const l3 = n(22);
+      l3.setUint32(0, 1347093766), l3.setUint16(8, r(s2), 1), l3.setUint16(10, r(s2), 1), l3.setUint32(12, o(d3), 1), l3.setUint32(16, o(a3), 1), yield e(l3);
+    })(l2, a2), l2);
+  }
+
+  // src/course-zip.ts
+  async function downloadCourseZip(files, { title, folderFor, signal, progress }) {
+    const folders = /* @__PURE__ */ new Map();
+    const used = /* @__PURE__ */ new Set();
+    const failed = [];
+    const describe = (file) => (folderFor ? folderFor(file.courseId) + " / " : "") + file.title;
+    function safeName(value) {
+      const clean2 = String(value || "").normalize("NFC").replace(/[\\/:*?"<>|\x00-\x1f\u202a-\u202e\u2066-\u2069]/g, "_").trim().slice(0, 120).replace(/[. ]+$/, "");
+      return /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(clean2) ? "_" + clean2 : clean2;
+    }
+    function unique(path, extension = "") {
+      let candidate = path + extension;
+      for (let n2 = 2; used.has(candidate.toLowerCase()); n2++) {
+        candidate = path + " (" + n2 + ")" + extension;
+      }
+      used.add(candidate.toLowerCase());
+      return candidate;
+    }
+    function filePath(file, disposition) {
+      let prefix = "";
+      if (folderFor) {
+        if (!folders.has(file.courseId)) {
+          folders.set(file.courseId, unique(safeName(folderFor(file.courseId)) || "\u8BFE\u7A0B"));
+        }
+        prefix = folders.get(file.courseId) + "/";
+      }
+      const serverExt = disposition.match(/\.([a-z0-9]{1,12})["']?\s*(?:;|$)/i)?.[1];
+      const type = /^[a-z0-9]{1,12}$/i.test(file.fileType || "") ? file.fileType : serverExt;
+      const base = safeName(file.title) || "\u672A\u547D\u540D\u6587\u4EF6";
+      const ext = type ? "." + type : base.match(/\.[a-z0-9]{1,12}$/i)?.[0] || "";
+      const stem = ext && base.toLowerCase().endsWith(ext.toLowerCase()) ? base.slice(0, -ext.length) : base;
+      return unique(prefix + (stem || "\u6587\u4EF6"), ext);
+    }
+    async function* entries() {
+      for (const [index, file] of files.entries()) {
+        if (signal.aborted) return;
+        progress(index + 1);
+        let entry;
+        try {
+          const response = await fetch(resourceUrl(file.downloadUrl), { credentials: "same-origin", signal });
+          const disposition = response.headers.get("content-disposition") || "";
+          const type = response.headers.get("content-type") || "";
+          if (response.status === 401 || response.redirected && /^text\/html/i.test(type) && /login|\/auth\//i.test(response.url)) {
+            failed.push(...files.slice(index).map(describe));
+            await response.body?.cancel();
+            break;
+          }
+          if (!response.ok || response.status === 204 || /^(text\/html|application\/(?:xhtml\+xml|json))/i.test(type) && !/^attachment/i.test(disposition)) {
+            await response.body?.cancel();
+            throw new Error("\u6587\u4EF6\u4E0D\u53EF\u7528");
+          }
+          const input = await response.blob();
+          if (!input.size) throw new Error("\u7A7A\u6587\u4EF6");
+          entry = { name: filePath(file, disposition), input };
+        } catch {
+          if (signal.aborted) return;
+          failed.push(describe(file));
+          continue;
+        }
+        yield entry;
+      }
+      if (failed.length && failed.length < files.length) {
+        yield { name: unique("\u672A\u4E0B\u8F7D\u6587\u4EF6\u6E05\u5355", ".txt"), input: "\uFEFF" + failed.join("\r\n") };
+      }
+    }
+    const archive = await E(entries()).blob();
+    const count = files.length - failed.length;
+    if (!signal.aborted && count) {
+      const link = document.createElement("a");
+      link.download = (safeName(title) || "\u8BFE\u7A0B\u6587\u4EF6") + ".zip";
+      link.href = URL.createObjectURL(archive);
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 6e4);
+    }
+    return { count, failed: failed.length };
   }
 
   // src/brand.generated.ts
@@ -5179,42 +5469,42 @@
   var brandCss = '.brand-logo {\n  display: inline-grid;\n  grid-template-columns: auto auto auto auto auto;\n  line-height: 1;\n  text-align: center;\n  color: var(--ink);\n}\n.brand-logo .p {\n  font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace;\n  font-weight: 400;\n  transform: scaleY(1.06);\n}\n.brand-logo .word {\n  grid-column: 2 / 5;\n  display: flex;\n  justify-content: space-between;\n  align-items: baseline;\n  font-family: Georgia, "Playfair Display", "Times New Roman", serif;\n  font-weight: 500;\n  font-size: 1.14em;\n  letter-spacing: -0.035em;\n  line-height: 1;\n}\n.brand-logo .word i { font-style: normal; display: block; }\n.brand-logo .u {\n  font-family: Inter, "SF Pro Display", "Helvetica Neue", system-ui, -apple-system, sans-serif;\n  font-weight: 800;\n}\n\n';
 
   // src/ui.ts
-  var esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var esc = (x2) => String(x2 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   var text = (html) => {
-    const d = new DOMParser().parseFromString(html, "text/html");
-    return d.body.textContent || "";
+    const d2 = new DOMParser().parseFromString(html, "text/html");
+    return d2.body.textContent || "";
   };
   function safeHtml(html) {
     const doc = new DOMParser().parseFromString(html || "", "text/html");
-    doc.querySelectorAll("script,style,iframe,object,embed,form,input,button,textarea,select,svg,link,meta,base").forEach((n) => n.remove());
+    doc.querySelectorAll("script,style,iframe,object,embed,form,input,button,textarea,select,svg,link,meta,base").forEach((n2) => n2.remove());
     for (const el of Array.from(doc.body.querySelectorAll("*"))) {
       const attrs = Array.from(el.attributes);
-      for (const a of attrs) if (!["href", "src", "alt", "title", "colspan", "rowspan", "width", "height"].includes(a.name)) el.removeAttribute(a.name);
-      for (const a of ["href", "src"]) if (el.hasAttribute(a)) {
+      for (const a2 of attrs) if (!["href", "src", "alt", "title", "colspan", "rowspan", "width", "height"].includes(a2.name)) el.removeAttribute(a2.name);
+      for (const a2 of ["href", "src"]) if (el.hasAttribute(a2)) {
         try {
-          const u = new URL(el.getAttribute(a), location.origin);
-          if (!["https:", "http:"].includes(u.protocol)) throw 0;
-          if (a === "src" && u.origin !== location.origin) throw 0;
-          el.setAttribute(a, u.origin === location.origin ? resourceUrl(u.href) : u.href);
-          if (a === "href") {
+          const u2 = new URL(el.getAttribute(a2), location.origin);
+          if (!["https:", "http:"].includes(u2.protocol)) throw 0;
+          if (a2 === "src" && u2.origin !== location.origin) throw 0;
+          el.setAttribute(a2, u2.origin === location.origin ? resourceUrl(u2.href) : u2.href);
+          if (a2 === "href") {
             el.setAttribute("target", "_blank");
             el.setAttribute("rel", "noopener noreferrer");
           }
         } catch {
-          el.removeAttribute(a);
+          el.removeAttribute(a2);
         }
       }
     }
     return doc.body.innerHTML;
   }
   var rich = (html) => `<div class="rich">${safeHtml(html) || "<p>\u672A\u63D0\u4F9B\u6B63\u6587\u3002</p>"}</div>`;
-  var loading = (t = "\u6B63\u5728\u8BFB\u53D6\u2026") => `<div class="loading"><span class="spinner"></span>${esc(t)}</div>`;
-  var empty = (t) => `<div class="empty"><strong>${esc(t)}</strong></div>`;
-  var error = (t = "\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002") => `<div class="warning" role="alert">${esc(t)}</div>`;
+  var loading = (t2 = "\u6B63\u5728\u8BFB\u53D6\u2026") => `<div class="loading"><span class="spinner"></span>${esc(t2)}</div>`;
+  var empty = (t2) => `<div class="empty"><strong>${esc(t2)}</strong></div>`;
+  var error = (t2 = "\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002") => `<div class="warning" role="alert">${esc(t2)}</div>`;
   var btn = (action, label, attrs = "") => `<button data-action="${action}" ${attrs}>${label}</button>`;
-  function attachment(a) {
+  function attachment(a2) {
     try {
-      return `<a class="attachment" target="_blank" rel="noopener" href="${esc(resourceUrl(a.downloadUrl))}" download><span>${icon("File")} ${esc(a.name)}</span><small>${esc(a.size || "\u4E0B\u8F7D\u9644\u4EF6")} ${icon("Download")}</small></a>`;
+      return `<a class="attachment" target="_blank" rel="noopener" href="${esc(resourceUrl(a2.downloadUrl))}" download><span>${icon("File")} ${esc(a2.name)}</span><small>${esc(a2.size || "\u4E0B\u8F7D\u9644\u4EF6")} ${icon("Download")}</small></a>`;
     } catch {
       return error("\u9644\u4EF6\u5730\u5740\u4E0D\u53EF\u7528");
     }
@@ -5242,27 +5532,27 @@
     let token = 0, current = null, page = null;
     let forum = null;
     const nativeLink = (url) => `<a class="button-link" href="${esc(originalUrl(url))}" target="_blank" rel="noopener">\u539F\u7248\u9875\u9762 ${icon("External")}</a>`;
-    async function hw(h) {
-      current = h;
+    async function hw(h2) {
+      current = h2;
       page = null;
-      token = ui.open(h.title, loading("\u6B63\u5728\u8BFB\u53D6\u4F5C\u4E1A\u6B63\u6587\u3001\u9644\u4EF6\u4E0E\u63D0\u4EA4\u72B6\u6001\u2026"));
+      token = ui.open(h2.title, loading("\u6B63\u5728\u8BFB\u53D6\u4F5C\u4E1A\u6B63\u6587\u3001\u9644\u4EF6\u4E0E\u63D0\u4EA4\u72B6\u6001\u2026"));
       const id = token;
       try {
-        const results = await Promise.allSettled([client.getHomeworkPageDetail(h.courseId, h.id), h.baseId ? client.getHomeworkDetail(h.baseId) : Promise.resolve({ description: h.content })]);
+        const results = await Promise.allSettled([client.getHomeworkPageDetail(h2.courseId, h2.id), h2.baseId ? client.getHomeworkDetail(h2.baseId) : Promise.resolve({ description: h2.content })]);
         if (id !== token) return;
         if (results[0].status === "rejected") throw results[0].reason;
         page = results[0].value;
-        const description = results[1].status === "fulfilled" ? results[1].value.description : page.description || h.content;
+        const description = results[1].status === "fulfilled" ? results[1].value.description : page.description || h2.content;
         const groups2 = [["\u6559\u5E08\u9644\u4EF6", "teacher", page.attachment], ["\u7B54\u6848\u9644\u4EF6", "answer", page.answerAttachment], ["\u6211\u7684\u63D0\u4EA4\u9644\u4EF6", "submission", page.submittedAttachment], ["\u6279\u6539\u9644\u4EF6", "grade", page.gradeAttachment]];
-        ui.update(id, `<div class="detail-meta"><span>${icon("Clock")}${esc(h.deadline ? "\u622A\u6B62 " + h.deadline : "\u622A\u6B62\u65F6\u95F4\u672A\u63D0\u4F9B")} ${!h.submitted ? `<b class="deadline ${deadlineInfo(h.deadline).tone}">${esc(deadlineInfo(h.deadline).label)}</b>` : ""}</span><span class="badge">${h.graded ? "\u5DF2\u6279\u6539" : h.submitted ? "\u5DF2\u63D0\u4EA4" : "\u672A\u63D0\u4EA4"}</span>${nativeLink(h.url)}</div><h3>\u4F5C\u4E1A\u8BF4\u660E</h3>${rich(description || page.description || "")}${groups2.map(([label, role, a]) => {
-          const rows = page.attachments?.filter((x) => x.role === role) || [];
+        ui.update(id, `<div class="detail-meta"><span>${icon("Clock")}${esc(h2.deadline ? "\u622A\u6B62 " + h2.deadline : "\u622A\u6B62\u65F6\u95F4\u672A\u63D0\u4F9B")} ${!h2.submitted ? `<b class="deadline ${deadlineInfo(h2.deadline).tone}">${esc(deadlineInfo(h2.deadline).label)}</b>` : ""}</span><span class="badge">${h2.graded ? "\u5DF2\u6279\u6539" : h2.submitted ? "\u5DF2\u63D0\u4EA4" : "\u672A\u63D0\u4EA4"}</span>${nativeLink(h2.url)}</div><h3>\u4F5C\u4E1A\u8BF4\u660E</h3>${rich(description || page.description || "")}${groups2.map(([label, role, a2]) => {
+          const rows = page.attachments?.filter((x2) => x2.role === role) || [];
           const seen = /* @__PURE__ */ new Set();
-          const atts = (rows.length ? rows : a ? [a] : []).filter((x) => {
-            let key = x.downloadUrl;
+          const atts = (rows.length ? rows : a2 ? [a2] : []).filter((x2) => {
+            let key = x2.downloadUrl;
             try {
-              const u = new URL(resourceUrl(key));
-              u.searchParams.delete("_csrf");
-              key = u.href;
+              const u2 = new URL(resourceUrl(key));
+              u2.searchParams.delete("_csrf");
+              key = u2.href;
             } catch {
             }
             if (seen.has(key)) return false;
@@ -5270,32 +5560,32 @@
             return true;
           });
           return atts.length ? `<h3>${label}</h3>${atts.map(attachment).join("")}` : "";
-        }).join("")}${text(page.submittedContent || "").trim() ? `<h3>\u5DF2\u63D0\u4EA4\u5185\u5BB9</h3>${rich(page.submittedContent)}` : ""}${h.graded ? `<section class="panel"><h3>\u6279\u6539\u7ED3\u679C</h3><p class="grade">${esc(h.grade ?? "\u672A\u63D0\u4F9B\u5206\u6570")}</p><p>${esc(h.graderName || "")} ${esc(h.gradeTime || "")}</p>${rich(h.gradeContent || "")}</section>` : ""}${page.hasSubmitForm ? `<form id="homework-form" class="editor-form"><h3>${h.submitted ? "\u66F4\u65B0\u4F5C\u4E1A" : "\u63D0\u4EA4\u4F5C\u4E1A"}</h3><label>\u4F5C\u4E1A\u5185\u5BB9</label><div class="editor-toolbar">${["bold", "italic", "insertUnorderedList", "insertOrderedList"].map((k, i) => `<button type="button" data-format="${k}">${["\u52A0\u7C97", "\u659C\u4F53", "\u65E0\u5E8F\u5217\u8868", "\u7F16\u53F7\u5217\u8868"][i]}</button>`).join("")}</div><div id="hw-content" role="textbox" aria-label="\u4F5C\u4E1A\u5185\u5BB9" aria-multiline="true" contenteditable="true" class="rich rich-editor">${safeHtml(page.submittedContent || "")}</div><label>\u9644\u4EF6<input type="file" id="hw-file"></label>${page.submittedAttachment ? "<p>\u672A\u9009\u62E9\u65B0\u6587\u4EF6\u65F6\u4FDD\u7559\u5F53\u524D\u9644\u4EF6\u3002</p>" : ""}<div class="form-actions"><button type="submit" class="primary">${h.submitted ? "\u66F4\u65B0\u63D0\u4EA4" : "\u63D0\u4EA4\u4F5C\u4E1A"}</button>${page.submittedAttachment ? btn("remove-attachment", "\u79FB\u9664\u5DF2\u63D0\u4EA4\u9644\u4EF6", 'class="danger"') : ""}</div><div id="write-status" role="status"></div></form>` : '<div class="notice-note">\u5B66\u6821\u5F53\u524D\u672A\u5F00\u653E\u6B64\u4F5C\u4E1A\u7684\u63D0\u4EA4\u8868\u5355\u3002</div>'}`);
+        }).join("")}${text(page.submittedContent || "").trim() ? `<h3>\u5DF2\u63D0\u4EA4\u5185\u5BB9</h3>${rich(page.submittedContent)}` : ""}${h2.graded ? `<section class="panel"><h3>\u6279\u6539\u7ED3\u679C</h3><p class="grade">${esc(h2.grade ?? "\u672A\u63D0\u4F9B\u5206\u6570")}</p><p>${esc(h2.graderName || "")} ${esc(h2.gradeTime || "")}</p>${rich(h2.gradeContent || "")}</section>` : ""}${page.hasSubmitForm ? `<form id="homework-form" class="editor-form"><h3>${h2.submitted ? "\u66F4\u65B0\u4F5C\u4E1A" : "\u63D0\u4EA4\u4F5C\u4E1A"}</h3><label>\u4F5C\u4E1A\u5185\u5BB9</label><div class="editor-toolbar">${["bold", "italic", "insertUnorderedList", "insertOrderedList"].map((k, i2) => `<button type="button" data-format="${k}">${["\u52A0\u7C97", "\u659C\u4F53", "\u65E0\u5E8F\u5217\u8868", "\u7F16\u53F7\u5217\u8868"][i2]}</button>`).join("")}</div><div id="hw-content" role="textbox" aria-label="\u4F5C\u4E1A\u5185\u5BB9" aria-multiline="true" contenteditable="true" class="rich rich-editor">${safeHtml(page.submittedContent || "")}</div><label>\u9644\u4EF6<input type="file" id="hw-file"></label>${page.submittedAttachment ? "<p>\u672A\u9009\u62E9\u65B0\u6587\u4EF6\u65F6\u4FDD\u7559\u5F53\u524D\u9644\u4EF6\u3002</p>" : ""}<div class="form-actions"><button type="submit" class="primary">${h2.submitted ? "\u66F4\u65B0\u63D0\u4EA4" : "\u63D0\u4EA4\u4F5C\u4E1A"}</button>${page.submittedAttachment ? btn("remove-attachment", "\u79FB\u9664\u5DF2\u63D0\u4EA4\u9644\u4EF6", 'class="danger"') : ""}</div><div id="write-status" role="status"></div></form>` : '<div class="notice-note">\u5B66\u6821\u5F53\u524D\u672A\u5F00\u653E\u6B64\u4F5C\u4E1A\u7684\u63D0\u4EA4\u8868\u5355\u3002</div>'}`);
       } catch {
-        ui.update(id, error("\u4F5C\u4E1A\u8BE6\u60C5\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002") + btn("retry-homework", "\u91CD\u8BD5") + nativeLink(h.url));
+        ui.update(id, error("\u4F5C\u4E1A\u8BE6\u60C5\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002") + btn("retry-homework", "\u91CD\u8BD5") + nativeLink(h2.url));
       }
     }
-    async function notice(n) {
-      token = ui.open(n.title, loading());
+    async function notice(n2) {
+      token = ui.open(n2.title, loading());
       const id = token;
       try {
-        const p = await client.getNotificationPageDetail(n.courseId, n.id, n.attachmentName);
-        ui.update(id, `<div class="detail-meta">${esc(n.publisher)} \xB7 ${esc(n.publishTime)} ${nativeLink(n.url)}</div>${rich(n.content || "")}${(p.attachments?.length ? p.attachments : p.attachment ? [p.attachment] : []).map(attachment).join("")}`);
-        if (id === token) void ui.noticeRead(n.courseId);
+        const p2 = await client.getNotificationPageDetail(n2.courseId, n2.id, n2.attachmentName);
+        ui.update(id, `<div class="detail-meta">${esc(n2.publisher)} \xB7 ${esc(n2.publishTime)} ${nativeLink(n2.url)}</div>${rich(n2.content || "")}${(p2.attachments?.length ? p2.attachments : p2.attachment ? [p2.attachment] : []).map(attachment).join("")}`);
+        if (id === token) void ui.noticeRead(n2.courseId);
       } catch {
-        ui.update(id, error("\u901A\u77E5\u9644\u4EF6\u8BFB\u53D6\u5931\u8D25\u3002") + rich(n.content || "") + nativeLink(n.url));
+        ui.update(id, error("\u901A\u77E5\u9644\u4EF6\u8BFB\u53D6\u5931\u8D25\u3002") + rich(n2.content || "") + nativeLink(n2.url));
       }
     }
-    function file(f) {
-      preview = f;
-      token = ui.open(f.title, `<div class="detail-meta">${esc(f.uploadTime)} \xB7 ${esc(f.size || "")} \xB7 ${esc(f.fileType || "")}</div>${f.description ? rich(f.description) : ""}${attachment({ name: f.title, downloadUrl: f.downloadUrl, size: f.size })}${/^(pdf|png|jpe?g|gif|webp|txt)$/i.test(f.fileType || "") ? `<button data-action="preview-file">\u9884\u89C8\u6587\u4EF6</button><div id="preview-area"></div>` : '<p class="notice-note">\u6B64\u683C\u5F0F\u8BF7\u4E0B\u8F7D\u540E\u4F7F\u7528\u5BF9\u5E94\u5E94\u7528\u6253\u5F00\u3002</p>'}`);
+    function file(f2) {
+      preview = f2;
+      token = ui.open(f2.title, `<div class="detail-meta">${esc(f2.uploadTime)} \xB7 ${esc(f2.size || "")} \xB7 ${esc(f2.fileType || "")}</div>${f2.description ? rich(f2.description) : ""}${attachment({ name: f2.title, downloadUrl: f2.downloadUrl, size: f2.size })}${/^(pdf|png|jpe?g|gif|webp|txt)$/i.test(f2.fileType || "") ? `<button data-action="preview-file">\u9884\u89C8\u6587\u4EF6</button><div id="preview-area"></div>` : '<p class="notice-note">\u6B64\u683C\u5F0F\u8BF7\u4E0B\u8F7D\u540E\u4F7F\u7528\u5BF9\u5E94\u5E94\u7528\u6253\u5F00\u3002</p>'}`);
     }
     async function groups(cid) {
       token = ui.open("\u6211\u7684\u5206\u7EC4", loading());
       const id = token;
       try {
         const rows = await client.getCourseGroups(cid);
-        ui.update(id, rows.length ? rows.map((g) => `<section class="panel"><h3>${esc(g.name)}</h3><p>${esc(g.creator || "")} ${esc(g.createTime || "")}</p><div class="members">${g.members.map((m) => `<span class="badge">${esc(m.name)}${m.role ? " \xB7 " + esc(m.role) : ""}</span>`).join("")}</div></section>`).join("") : empty("\u6682\u65E0\u5206\u7EC4"));
+        ui.update(id, rows.length ? rows.map((g2) => `<section class="panel"><h3>${esc(g2.name)}</h3><p>${esc(g2.creator || "")} ${esc(g2.createTime || "")}</p><div class="members">${g2.members.map((m) => `<span class="badge">${esc(m.name)}${m.role ? " \xB7 " + esc(m.role) : ""}</span>`).join("")}</div></section>`).join("") : empty("\u6682\u65E0\u5206\u7EC4"));
       } catch {
         ui.update(id, error("\u5206\u7EC4\u8BFB\u53D6\u5931\u8D25\u3002"));
       }
@@ -5304,37 +5594,37 @@
       if (reset || !forum || forum.cid !== cid) forum = { cid, boards: [], bqid: "", kind: "yb", start: 0, page: 0, seen: /* @__PURE__ */ new Set() };
       token = ui.open("\u8BFE\u7A0B\u8BA8\u8BBA", loading());
       const id = token;
-      const f = forum;
+      const f2 = forum;
       try {
-        if (!f.boards.length) f.boards = await client.getBbsBoards(cid);
-        const data = await client.getBbsThreads(cid, { bqid: f.bqid, kind: f.kind, start: f.start, length: 20 });
+        if (!f2.boards.length) f2.boards = await client.getBbsBoards(cid);
+        const data = await client.getBbsThreads(cid, { bqid: f2.bqid, kind: f2.kind, start: f2.start, length: 20 });
         if (id !== token) return;
-        ui.update(id, `<div class="forum-tools"><select id="forum-board" aria-label="\u8BA8\u8BBA\u677F\u5757"><option value="">\u5168\u90E8\u677F\u5757</option>${f.boards.map((b) => `<option value="${esc(b.bqid)}" ${b.bqid === f.bqid ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select><select id="forum-kind" aria-label="\u8BA8\u8BBA\u7B5B\u9009"><option value="yb" ${f.kind === "yb" ? "selected" : ""}>\u5168\u90E8</option><option value="jh" ${f.kind === "jh" ? "selected" : ""}>\u7CBE\u534E</option><option value="cy" ${f.kind === "cy" ? "selected" : ""}>\u6211\u53C2\u4E0E\u7684</option></select>${btn("new-thread", "\u53D1\u8868\u8BDD\u9898", 'class="primary"')}</div><div class="thread-list">${data.threads.map((t) => `<button class="thread-row" data-action="thread" data-id="${esc(t.id)}" data-board="${esc(t.bqid || f.bqid)}"><strong>${t.pinned ? "\u7F6E\u9876 \xB7 " : ""}${t.essence ? "\u7CBE\u534E \xB7 " : ""}${esc(t.title)}</strong><small>${esc(t.author)} \xB7 ${esc(t.time)} \xB7 ${t.replies} \u56DE\u590D</small></button>`).join("") || empty("\u6682\u65E0\u8BDD\u9898")}</div><div class="pager">${btn("forum-prev", "\u4E0A\u4E00\u9875", f.start === 0 ? "disabled" : "")}<span>${f.start + 1}\u2013${Math.min(f.start + 20, data.total)} / ${data.total}</span>${btn("forum-next", "\u4E0B\u4E00\u9875", f.start + 20 >= data.total ? "disabled" : "")}</div>`);
+        ui.update(id, `<div class="forum-tools"><select id="forum-board" aria-label="\u8BA8\u8BBA\u677F\u5757"><option value="">\u5168\u90E8\u677F\u5757</option>${f2.boards.map((b2) => `<option value="${esc(b2.bqid)}" ${b2.bqid === f2.bqid ? "selected" : ""}>${esc(b2.name)}</option>`).join("")}</select><select id="forum-kind" aria-label="\u8BA8\u8BBA\u7B5B\u9009"><option value="yb" ${f2.kind === "yb" ? "selected" : ""}>\u5168\u90E8</option><option value="jh" ${f2.kind === "jh" ? "selected" : ""}>\u7CBE\u534E</option><option value="cy" ${f2.kind === "cy" ? "selected" : ""}>\u6211\u53C2\u4E0E\u7684</option></select>${btn("new-thread", "\u53D1\u8868\u8BDD\u9898", 'class="primary"')}</div><div class="thread-list">${data.threads.map((t2) => `<button class="thread-row" data-action="thread" data-id="${esc(t2.id)}" data-board="${esc(t2.bqid || f2.bqid)}"><strong>${t2.pinned ? "\u7F6E\u9876 \xB7 " : ""}${t2.essence ? "\u7CBE\u534E \xB7 " : ""}${esc(t2.title)}</strong><small>${esc(t2.author)} \xB7 ${esc(t2.time)} \xB7 ${t2.replies} \u56DE\u590D</small></button>`).join("") || empty("\u6682\u65E0\u8BDD\u9898")}</div><div class="pager">${btn("forum-prev", "\u4E0A\u4E00\u9875", f2.start === 0 ? "disabled" : "")}<span>${f2.start + 1}\u2013${Math.min(f2.start + 20, data.total)} / ${data.total}</span>${btn("forum-next", "\u4E0B\u4E00\u9875", f2.start + 20 >= data.total ? "disabled" : "")}</div>`);
       } catch {
         ui.update(id, error("\u8BA8\u8BBA\u5217\u8868\u8BFB\u53D6\u5931\u8D25\u3002") + btn("retry-forum", "\u91CD\u8BD5"));
       }
     }
     function posts(rows) {
-      return rows.map((p) => `<article class="post"><div class="detail-meta">${esc(p.author)} \xB7 ${esc(p.time)}</div>${rich(p.html)}${p.attachments.map((a) => attachment({ name: a.wjmc, downloadUrl: `/b/wlxt/bbs/bbs_tltb/student/downloadFileByTlForStu?wlkcid=${encodeURIComponent(forum.cid)}&wjid=${encodeURIComponent(a.wjid)}` })).join("")}${btn("reply-to", "\u56DE\u590D", 'data-id="' + esc(p.hhid) + '"')}${p.children?.length ? `<div class="nested">${posts(p.children)}</div>` : ""}</article>`).join("");
+      return rows.map((p2) => `<article class="post"><div class="detail-meta">${esc(p2.author)} \xB7 ${esc(p2.time)}</div>${rich(p2.html)}${p2.attachments.map((a2) => attachment({ name: a2.wjmc, downloadUrl: `/b/wlxt/bbs/bbs_tltb/student/downloadFileByTlForStu?wlkcid=${encodeURIComponent(forum.cid)}&wjid=${encodeURIComponent(a2.wjid)}` })).join("")}${btn("reply-to", "\u56DE\u590D", 'data-id="' + esc(p2.hhid) + '"')}${p2.children?.length ? `<div class="nested">${posts(p2.children)}</div>` : ""}</article>`).join("");
     }
     async function thread(threadId, bqid) {
       if (!forum) return;
       token = ui.open("\u8BA8\u8BBA\u8BE6\u60C5", loading());
       const id = token;
       try {
-        const t = await client.getBbsThread(forum.cid, threadId, bqid);
-        forum.thread = t;
+        const t2 = await client.getBbsThread(forum.cid, threadId, bqid);
+        forum.thread = t2;
         forum.page = 0;
-        forum.seen = new Set(t.posts.map((p) => p.hhid));
+        forum.seen = new Set(t2.posts.map((p2) => p2.hhid));
         replyTo = "";
-        ui.update(id, btn("back-forum", icon("Chevron") + " \u8FD4\u56DE\u8BA8\u8BBA\u5217\u8868") + `<h2>${esc(t.title)}</h2><div class="detail-meta">${esc(t.author)} \xB7 ${esc(t.time)}</div>${rich(t.html)}<h3>\u56DE\u590D \xB7 ${t.replyCount}</h3><div id="forum-posts">${posts(t.posts)}</div>${t.replyCount > t.posts.length || t.posts.length >= 15 ? btn("more-posts", "\u52A0\u8F7D\u66F4\u591A\u56DE\u590D") : ""}<form id="reply-form" class="editor-form"><h3 id="reply-label">\u53D1\u8868\u56DE\u590D</h3><textarea id="reply-content" required rows="5" placeholder="\u8F93\u5165\u56DE\u590D\u5185\u5BB9"></textarea><input type="file" id="reply-file"><button type="submit" class="primary">\u53D1\u9001\u56DE\u590D</button><div id="write-status" role="status"></div></form>`);
+        ui.update(id, btn("back-forum", icon("Chevron") + " \u8FD4\u56DE\u8BA8\u8BBA\u5217\u8868") + `<h2>${esc(t2.title)}</h2><div class="detail-meta">${esc(t2.author)} \xB7 ${esc(t2.time)}</div>${rich(t2.html)}<h3>\u56DE\u590D \xB7 ${t2.replyCount}</h3><div id="forum-posts">${posts(t2.posts)}</div>${t2.replyCount > t2.posts.length || t2.posts.length >= 15 ? btn("more-posts", "\u52A0\u8F7D\u66F4\u591A\u56DE\u590D") : ""}<form id="reply-form" class="editor-form"><h3 id="reply-label">\u53D1\u8868\u56DE\u590D</h3><textarea id="reply-content" required rows="5" placeholder="\u8F93\u5165\u56DE\u590D\u5185\u5BB9"></textarea><input type="file" id="reply-file"><button type="submit" class="primary">\u53D1\u9001\u56DE\u590D</button><div id="write-status" role="status"></div></form>`);
       } catch {
         ui.update(id, error("\u8BDD\u9898\u8BFB\u53D6\u5931\u8D25\u3002") + btn("back-forum", "\u8FD4\u56DE\u5217\u8868"));
       }
     }
     function newThread() {
       if (!forum) return;
-      token = ui.open("\u53D1\u8868\u8BDD\u9898", `<form id="thread-form" class="editor-form"><label>\u677F\u5757<select id="new-board" required>${forum.boards.map((b) => `<option value="${esc(b.bqid)}">${esc(b.name)}</option>`).join("")}</select></label><label>\u6807\u9898<input id="thread-title" required maxlength="200"></label><label>\u6B63\u6587<textarea id="thread-content" required rows="8"></textarea></label><label>\u9644\u4EF6<input id="thread-file" type="file"></label><button type="submit" class="primary">\u53D1\u8868\u8BDD\u9898</button><div id="write-status" role="status"></div></form>`);
+      token = ui.open("\u53D1\u8868\u8BDD\u9898", `<form id="thread-form" class="editor-form"><label>\u677F\u5757<select id="new-board" required>${forum.boards.map((b2) => `<option value="${esc(b2.bqid)}">${esc(b2.name)}</option>`).join("")}</select></label><label>\u6807\u9898<input id="thread-title" required maxlength="200"></label><label>\u6B63\u6587<textarea id="thread-content" required rows="8"></textarea></label><label>\u9644\u4EF6<input id="thread-file" type="file"></label><button type="submit" class="primary">\u53D1\u8868\u8BDD\u9898</button><div id="write-status" role="status"></div></form>`);
     }
     let replyTo = "";
     let writing = false;
@@ -5354,16 +5644,16 @@
       const file2 = (id) => form.querySelector("#" + id)?.files?.[0];
       const value = (id) => form.querySelector("#" + id)?.value || "";
       writing = true;
-      form.querySelectorAll("button").forEach((b) => b.disabled = true);
+      form.querySelectorAll("button").forEach((b2) => b2.disabled = true);
       status.textContent = "\u6B63\u5728\u63D0\u4EA4\uFF0C\u8BF7\u7B49\u5F85\u5B66\u6821\u786E\u8BA4\u2026";
       try {
         if (form.id === "homework-form" && current && page?.hasSubmitForm) {
-          const h = current;
+          const h2 = current;
           const html = safeHtml(form.querySelector("#hw-content")?.innerHTML || "");
-          const result = await client.submitHomework(h.id, { content: html, file: file2("hw-file") });
+          const result = await client.submitHomework(h2.id, { content: html, file: file2("hw-file") });
           if (!result.ok) throw new Error(result.msg || "\u63D0\u4EA4\u672A\u83B7\u786E\u8BA4");
-          const actual = await client.getAllHomework([h.courseId]);
-          const row = actual.find((row2) => row2.id === h.id);
+          const actual = await client.getAllHomework([h2.courseId]);
+          const row = actual.find((row2) => row2.id === h2.id);
           if (!row?.submitted) throw new Error("\u5B66\u6821\u8FD4\u56DE\u6210\u529F\uFF0C\u4F46\u56DE\u8BFB\u5C1A\u672A\u663E\u793A\u5DF2\u63D0\u4EA4\uFF1B\u8BF7\u6838\u5BF9\u540E\u518D\u64CD\u4F5C\u3002");
           ui.toast("\u4F5C\u4E1A\u5DF2\u63D0\u4EA4\uFF0C\u5DF2\u6838\u5BF9\u5B66\u6821\u72B6\u6001");
           await ui.refresh();
@@ -5382,7 +5672,7 @@
         status.textContent = err instanceof Error ? err.message : "\u63D0\u4EA4\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002";
       } finally {
         writing = false;
-        form.querySelectorAll("button").forEach((b) => b.disabled = false);
+        form.querySelectorAll("button").forEach((b2) => b2.disabled = false);
       }
     }
     ui.root.addEventListener("submit", (ev) => {
@@ -5470,8 +5760,8 @@
       if (action === "more-posts" && forum?.thread) {
         try {
           const rows = await client.getBbsThreadPosts(forum.cid, forum.thread.id, ++forum.page, forum.thread.bqid);
-          const fresh2 = rows.filter((p) => !forum.seen.has(p.hhid));
-          fresh2.forEach((p) => forum.seen.add(p.hhid));
+          const fresh2 = rows.filter((p2) => !forum.seen.has(p2.hhid));
+          fresh2.forEach((p2) => forum.seen.add(p2.hhid));
           ui.root.querySelector("#forum-posts")?.insertAdjacentHTML("beforeend", posts(fresh2));
           if (!fresh2.length) el.remove();
         } catch {
@@ -5484,7 +5774,7 @@
   }
 
   // src/style.css
-  var style_default = '/* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n * NextTHULearn \xB7 OneTHU macOS Tahoe Liquid Glass & Editorial Bento Design\n * Strictly aligned with OneTHU OneGUI v2 (reference.css + macos-tahoe.css + learn.css)\n * \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */\n:host {\n  all: initial;\n  color-scheme: light;\n  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;\n  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n\n  /* OneTHU Tahoe Stage & Liquid Glass Surfaces (Light) */\n  --stage: #f5f5f7;\n  --sidebar-bg: rgba(250, 250, 252, 0.78);\n  --pill-bg: rgba(255, 255, 255, 0.76);\n  --pill-hover: rgba(255, 255, 255, 0.94);\n  --surface: rgba(255, 255, 255, 0.92);\n  --surface-solid: #ffffff;\n  --surface-soft: rgba(247, 247, 249, 0.84);\n  --well: rgba(15, 18, 28, 0.055);\n  --hover: rgba(15, 18, 28, 0.042);\n  --active-thumb: #ffffff;\n\n  /* Ink & Hairline Strokes */\n  --ink: #171716;\n  --secondary: #50504b;\n  --muted: #8a8a84;\n  --line: rgba(15, 18, 28, 0.082);\n  --line-2: rgba(15, 18, 28, 0.16);\n  --rim-top: rgba(255, 255, 255, 0.94);\n  --specular: rgba(255, 255, 255, 0.78);\n\n  /* Stable Neutral Action Pair (OneGUI Semantic v2) */\n  --action: #212120;\n  --action-hover: #383835;\n  --on-action: #ffffff;\n\n  /* Brand Ambient & Semantic Tones */\n  --brand-wash-1: rgba(144, 57, 156, 0.075);\n  --brand-wash-2: rgba(47, 111, 208, 0.068);\n  --danger: #b42332;\n  --danger-soft: #fceef0;\n  --danger-border: #ecc1c8;\n  --success: #18734b;\n  --success-soft: #eaf5ef;\n  --success-border: #b9dac9;\n  --info: #2865a8;\n  --info-soft: #edf3fa;\n  --info-border: #bed1e7;\n  --warn: #8a570c;\n  --warn-soft: #faf2e5;\n  --warn-border: #e7d0ab;\n\n  /* Tahoe Glass Blur & Shadows */\n  --blur: blur(28px) saturate(165%);\n  --shadow-sidebar: 0 1px 2px rgba(15, 18, 28, 0.05), 0 14px 36px rgba(15, 18, 28, 0.08);\n  --shadow-pill: 0 1px 2px rgba(15, 18, 28, 0.04), 0 6px 20px rgba(15, 18, 28, 0.07);\n  --shadow-thumb: 0 1px 3px rgba(15, 18, 28, 0.08), 0 2px 6px rgba(15, 18, 28, 0.04);\n  --shadow-card: 0 1px 2px rgba(15, 18, 28, 0.035), 0 6px 22px rgba(15, 18, 28, 0.04);\n  --shadow-card-hover: 0 2px 4px rgba(15, 18, 28, 0.05), 0 12px 30px rgba(15, 18, 28, 0.075);\n  --scrim: rgba(15, 18, 28, 0.28);\n  --scrollbar: rgba(15, 18, 28, 0.18);\n\n  font-family: var(--font-ui);\n  color: var(--ink);\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\n:host([data-theme=dark]) {\n  color-scheme: dark;\n  --stage: #141518;\n  --sidebar-bg: rgba(28, 29, 34, 0.78);\n  --pill-bg: rgba(36, 38, 45, 0.74);\n  --pill-hover: rgba(48, 50, 59, 0.86);\n  --surface: rgba(30, 31, 37, 0.88);\n  --surface-solid: #1e1f25;\n  --surface-soft: rgba(38, 40, 48, 0.72);\n  --well: rgba(255, 255, 255, 0.075);\n  --hover: rgba(255, 255, 255, 0.06);\n  --active-thumb: rgba(255, 255, 255, 0.14);\n\n  --ink: #f3f3f0;\n  --secondary: #b9b9b3;\n  --muted: #82827c;\n  --line: rgba(255, 255, 255, 0.09);\n  --line-2: rgba(255, 255, 255, 0.18);\n  --rim-top: rgba(255, 255, 255, 0.18);\n  --specular: rgba(255, 255, 255, 0.14);\n\n  --action: #f3f3f0;\n  --action-hover: #dcdcd6;\n  --on-action: #141518;\n\n  --brand-wash-1: rgba(164, 75, 176, 0.14);\n  --brand-wash-2: rgba(107, 154, 230, 0.12);\n  --danger: #ff9ba7;\n  --danger-soft: rgba(255, 155, 167, 0.13);\n  --danger-border: rgba(255, 155, 167, 0.30);\n  --success: #88d6b1;\n  --success-soft: rgba(136, 214, 177, 0.13);\n  --success-border: rgba(136, 214, 177, 0.28);\n  --info: #9fc6f3;\n  --info-soft: rgba(159, 198, 243, 0.13);\n  --info-border: rgba(159, 198, 243, 0.28);\n  --warn: #efc280;\n  --warn-soft: rgba(239, 194, 128, 0.13);\n  --warn-border: rgba(239, 194, 128, 0.30);\n\n  --shadow-sidebar: 0 1px 2px rgba(0, 0, 0, 0.38), 0 18px 46px rgba(0, 0, 0, 0.46);\n  --shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.32), 0 10px 28px rgba(0, 0, 0, 0.40);\n  --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.18);\n  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px rgba(0, 0, 0, 0.26);\n  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.36), 0 16px 36px rgba(0, 0, 0, 0.38);\n  --scrim: rgba(0, 0, 0, 0.56);\n  --scrollbar: rgba(255, 255, 255, 0.20);\n}\n\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, select, textarea { font: inherit; color: var(--ink); }\nbutton { cursor: pointer; -webkit-tap-highlight-color: transparent; }\nbutton:disabled { opacity: 0.42; cursor: not-allowed; }\na { color: inherit; text-decoration: none; }\nh1, h2, h3, p { margin: 0; }\nbutton:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {\n  outline: 2px solid var(--line-2);\n  outline-offset: 2px;\n}\n\n::-webkit-scrollbar { width: 6px; height: 6px; }\n::-webkit-scrollbar-track { background: transparent; }\n::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 999px; }\n\n/* \u2500\u2500 Tahoe Full-Bleed Stage + Floating Inset Glass Sidebar \u2500\u2500 */\n.app {\n  position: relative;\n  height: 100dvh;\n  display: flex;\n  background: var(--stage);\n  color: var(--ink);\n  font-size: 14px;\n  line-height: 1.5;\n  overflow: hidden;\n}\n\n/* Subtle OneTHU Tahoe Ambient Hero Wash at top of stage */\n.app::before {\n  content: "";\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 280px;\n  pointer-events: none;\n  z-index: 0;\n  background:\n    radial-gradient(ellipse 62% 88% at 24% 0%, var(--brand-wash-1), transparent 72%),\n    radial-gradient(ellipse 50% 78% at 78% 0%, var(--brand-wash-2), transparent 74%);\n}\n\n.sidebar {\n  position: relative;\n  z-index: 2;\n  width: 238px;\n  margin: 12px 0 12px 12px;\n  flex: none;\n  display: flex;\n  flex-direction: column;\n  border-radius: 20px;\n  background: var(--sidebar-bg);\n  -webkit-backdrop-filter: var(--blur);\n  backdrop-filter: var(--blur);\n  border: 1px solid var(--line);\n  box-shadow: var(--shadow-sidebar), inset 0 1px 0 var(--rim-top);\n  padding: 16px 10px 12px;\n  overflow: hidden;\n}\n\n.brand {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  padding: 4px 10px 18px;\n  margin-bottom: 6px;\n  border-bottom: 1px solid var(--line);\n}\n.brand-logo { font-size: 16px; flex: none; }\n.brand .brand-logo .word { font-size: 1.14em; }\n.brand strong {\n  font-family: var(--font-display);\n  font-size: 14px;\n  font-weight: 650;\n  display: block;\n  letter-spacing: -0.025em;\n  color: var(--ink);\n  line-height: 1.2;\n}\n.brand small {\n  display: block;\n  color: var(--muted);\n  font-size: 11px;\n  margin-top: 2px;\n}\n\n.nav-label {\n  font-size: 10.5px;\n  color: var(--muted);\n  font-weight: 650;\n  padding: 6px 10px 5px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  user-select: none;\n}\n\n.nav { display: flex; flex-direction: column; gap: 3px; }\n.nav-item {\n  border: 1px solid transparent;\n  background: transparent;\n  text-align: left;\n  color: var(--secondary);\n  border-radius: 11px;\n  height: 37px;\n  padding: 0 11px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font-size: 13.5px;\n  font-weight: 500;\n  transition: transform 0.14s var(--ease), color 0.12s var(--ease);\n}\n.nav-item:hover { background: var(--hover); color: var(--ink); }\n.nav-item:active { transform: scale(0.985); }\n.nav-item.active {\n  background: var(--active-thumb);\n  color: var(--ink);\n  font-weight: 600;\n  border-color: var(--line);\n  box-shadow: var(--shadow-thumb), inset 0 1px 0 var(--rim-top);\n}\n.nav-icon {\n  display: grid;\n  place-items: center;\n  width: 20px;\n  height: 20px;\n  color: var(--muted);\n  flex: none;\n}\n.nav-item:hover .nav-icon,\n.nav-item.active .nav-icon { color: var(--ink); }\n.nav-icon .icon { width: 17px; height: 17px; }\n.nav-count {\n  margin-left: auto;\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--muted);\n  font-variant-numeric: tabular-nums;\n}\n.nav-count.has-count {\n  min-width: 22px;\n  text-align: center;\n  padding: 1px 7px;\n  border-radius: 999px;\n  background: var(--well);\n}\n#count-homework.has-count { color: var(--danger); background: var(--danger-soft); }\n#count-notices.has-count { color: var(--info); background: var(--info-soft); }\n#count-files.has-count { color: var(--success); background: var(--success-soft); }\n\n.sidebar-bottom {\n  margin-top: auto;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n  display: grid;\n  gap: 4px;\n}\n.sidebar-bottom button,\n.sidebar-bottom a {\n  border: 0;\n  background: transparent;\n  color: var(--secondary);\n  height: 33px;\n  padding: 0 10px;\n  border-radius: 10px;\n  text-align: left;\n  font-size: 12.5px;\n  font-weight: 500;\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n}\n.sidebar-bottom button:hover,\n.sidebar-bottom a:hover { background: var(--hover); color: var(--ink); }\n.sidebar-bottom .icon { width: 15px; height: 15px; color: var(--muted); }\n.sidebar-bottom button:hover .icon,\n.sidebar-bottom a:hover .icon { color: var(--ink); }\n.sidebar-bottom small {\n  font-size: 10.5px;\n  color: var(--muted);\n  padding: 6px 10px 2px;\n  letter-spacing: 0.02em;\n}\n\n/* \u2500\u2500 Main Stage (Zero Box-in-Box! Cards Float Directly on Calm Tahoe Stage) \u2500\u2500 */\n.main {\n  position: relative;\n  z-index: 1;\n  min-width: 0;\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  background: transparent;\n  overflow: hidden;\n}\n\n/* Floating Tahoe Topbar: Clean Breadcrumb Left + Glass Pill Capsule Right */\n.top {\n  height: 60px;\n  flex: none;\n  padding: 12px 28px 6px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n}\n\n.breadcrumb {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  height: 34px;\n  padding: 0 14px;\n  border-radius: 999px;\n  background: var(--pill-bg);\n  -webkit-backdrop-filter: var(--blur);\n  backdrop-filter: var(--blur);\n  border: 1px solid var(--line);\n  box-shadow: var(--shadow-pill), inset 0 1px 0 var(--rim-top);\n  color: var(--muted);\n  font-size: 12.5px;\n  font-weight: 500;\n  min-width: 0;\n  max-width: 60%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.breadcrumb span { opacity: 0.45; }\n.breadcrumb b { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }\n\n.top-actions {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 3px;\n  border-radius: 999px;\n  background: var(--pill-bg);\n  -webkit-backdrop-filter: var(--blur);\n  backdrop-filter: var(--blur);\n  border: 1px solid var(--line);\n  box-shadow: var(--shadow-pill), inset 0 1px 0 var(--rim-top);\n  flex-shrink: 0;\n}\n\nselect, input, textarea {\n  background: var(--surface-solid);\n  color: var(--ink);\n  border: 1px solid var(--line);\n  border-radius: 11px;\n  padding: 8px 12px;\n}\nselect:focus, input:focus, textarea:focus {\n  border-color: var(--line-2);\n  box-shadow: 0 0 0 3px var(--well);\n  outline: none;\n}\n\n.top-actions select,\n.icon-btn,\n.original {\n  height: 30px;\n  border: 0;\n  background: transparent;\n  color: var(--secondary);\n  font-size: 12px;\n  font-weight: 550;\n  border-radius: 999px;\n}\n.top-actions select { max-width: 164px; padding: 0 10px; color: var(--ink); }\n.icon-btn {\n  width: 30px;\n  padding: 0;\n  display: grid;\n  place-items: center;\n}\n.icon-btn .icon { width: 15px; height: 15px; }\n.original {\n  padding: 0 12px;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  white-space: nowrap;\n}\n.icon-btn:hover,\n.original:hover,\n.top-actions select:hover {\n  background: var(--hover);\n  color: var(--ink);\n}\n\n/* \u2500\u2500 Content Scroll Canvas & Editorial Hero \u2500\u2500 */\n.content {\n  overflow-y: auto;\n  overflow-x: hidden;\n  flex: 1;\n  padding: 14px 28px 56px;\n}\n#body { max-width: 1220px; margin: 0 auto; min-width: 0; }\n\n.page-head {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 16px;\n  margin-bottom: 18px;\n}\n.eyebrow {\n  font-size: 10.5px;\n  font-weight: 650;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--muted);\n  margin-bottom: 4px;\n}\nh1 {\n  font-family: var(--font-display);\n  font-size: 26px;\n  font-weight: 700;\n  letter-spacing: -0.032em;\n  line-height: 1.2;\n  color: var(--ink);\n}\n.page-head p {\n  margin-top: 4px;\n  font-size: 13px;\n  color: var(--secondary);\n}\n\n/* \u2500\u2500 Toolbar: Search Capsule + Course Select + Tahoe Floating-Thumb Segments \u2500\u2500 */\n.toolbar {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin-bottom: 18px;\n  flex-wrap: wrap;\n}\n.search {\n  height: 38px;\n  min-width: 220px;\n  max-width: 400px;\n  flex: 1;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  padding: 0 12px;\n  box-shadow: var(--shadow-card);\n}\n.search span { display: inline-flex; color: var(--muted); line-height: 1; }\n.search:focus-within {\n  border-color: var(--line-2);\n  box-shadow: 0 0 0 3px var(--well), var(--shadow-card);\n}\n.search input {\n  border: 0;\n  outline: 0;\n  background: transparent;\n  min-width: 0;\n  width: 100%;\n  padding: 0;\n  font-size: 13px;\n  color: var(--ink);\n  box-shadow: none;\n}\n.search input:focus { box-shadow: none; border: 0; }\n.search input::placeholder { color: var(--muted); }\n.toolbar #resource-course {\n  max-width: 200px;\n  height: 38px;\n  background: var(--surface);\n  border-radius: 12px;\n  font-size: 12.5px;\n  box-shadow: var(--shadow-card);\n}\n\n.segments {\n  display: flex;\n  gap: 2px;\n  background: var(--well);\n  padding: 3px;\n  border-radius: 12px;\n  overflow-x: auto;\n  max-width: 100%;\n}\n.segments button {\n  border: 0;\n  border-radius: 9px;\n  background: transparent;\n  color: var(--secondary);\n  white-space: nowrap;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 550;\n}\n.segments button:hover { color: var(--ink); }\n.segments button.selected {\n  background: var(--active-thumb);\n  color: var(--ink);\n  font-weight: 600;\n  box-shadow: var(--shadow-thumb), inset 0 1px 0 var(--rim-top);\n}\n.filter-count {\n  font-size: 10px;\n  font-variant-numeric: tabular-nums;\n  background: var(--well);\n  color: var(--secondary);\n  border-radius: 999px;\n  padding: 1px 5px;\n  margin-left: 5px;\n  display: inline-block;\n  min-width: 18px;\n  text-align: center;\n}\n.segments .selected .filter-count { color: var(--ink); }\n\n/* \u2500\u2500 Compact OneTHU Horizontal Stat Strip (No Giant Empty Boxes!) \u2500\u2500 */\n.metrics {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n  margin-bottom: 16px;\n}\n.metric {\n  display: grid;\n  grid-template-columns: auto 1fr auto;\n  grid-template-rows: auto auto;\n  align-items: center;\n  column-gap: 12px;\n  row-gap: 2px;\n  text-align: left;\n  border: 1px solid var(--line);\n  border-radius: 16px;\n  background: var(--surface);\n  padding: 14px 16px;\n  box-shadow: var(--shadow-card), inset 0 1px 0 var(--rim-top);\n  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), border-color 0.16s var(--ease);\n}\n.metric:hover {\n  transform: translateY(-1px);\n  border-color: var(--line-2);\n  box-shadow: var(--shadow-card-hover), inset 0 1px 0 var(--rim-top);\n}\n.metric-label {\n  display: contents;\n}\n.metric .metric-label .icon {\n  grid-column: 1;\n  grid-row: 1 / 3;\n  width: 18px;\n  height: 18px;\n  padding: 9px;\n  box-sizing: content-box;\n  border-radius: 12px;\n  background: var(--well);\n  color: var(--secondary);\n}\n.metric-label-text {\n  grid-column: 2;\n  grid-row: 1;\n  font-size: 13px;\n  font-weight: 600;\n  color: var(--ink);\n  line-height: 1.25;\n}\n.metric b {\n  grid-column: 3;\n  grid-row: 1 / 3;\n  font-family: var(--font-display);\n  font-size: 28px;\n  font-weight: 700;\n  letter-spacing: -0.03em;\n  line-height: 1;\n  font-variant-numeric: tabular-nums;\n  color: var(--ink);\n  padding-left: 6px;\n}\n.metric small {\n  grid-column: 2;\n  grid-row: 2;\n  font-size: 11.5px;\n  color: var(--muted);\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.metric small .icon { width: 12px; height: 12px; opacity: 0.7; }\n.metric.has-count.metric-notices b,\n.metric.has-count.metric-notices .metric-label .icon { color: var(--info); }\n.metric.has-count.metric-notices .metric-label .icon { background: var(--info-soft); }\n.metric.has-count.metric-homework b,\n.metric.has-count.metric-homework .metric-label .icon { color: var(--danger); }\n.metric.has-count.metric-homework .metric-label .icon { background: var(--danger-soft); }\n.metric.has-count.metric-files b,\n.metric.has-count.metric-files .metric-label .icon { color: var(--success); }\n.metric.has-count.metric-files .metric-label .icon { background: var(--success-soft); }\n\n/* \u2500\u2500 Asymmetric 2-Column Editorial Bento Overview \u2500\u2500 */\n.overview-columns {\n  display: grid;\n  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);\n  gap: 14px;\n  align-items: stretch;\n}\n.overview-columns > .panel:first-child {\n  grid-row: span 2;\n}\n.panel {\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  background: var(--surface);\n  padding: 16px 18px;\n  min-width: 0;\n  margin-bottom: 14px;\n  box-shadow: var(--shadow-card), inset 0 1px 0 var(--rim-top);\n}\n.overview-columns .panel { padding: 15px 14px 12px; margin-bottom: 0; }\n.overview-columns .section-line { padding: 0 6px; margin-bottom: 10px; }\n\n.section-line {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 12px;\n}\n.section-line h2 {\n  font-family: var(--font-display);\n  font-size: 14px;\n  font-weight: 650;\n  letter-spacing: -0.015em;\n  color: var(--ink);\n}\n.section-line span { font-size: 12px; color: var(--muted); }\n.panel .section-line button,\n.section-line > button {\n  border: 0;\n  background: none;\n  font-size: 12px;\n  font-weight: 550;\n  color: var(--secondary);\n  padding: 4px 8px;\n  border-radius: 8px;\n  display: inline-flex;\n  gap: 3px;\n  align-items: center;\n}\n.panel .section-line button:hover,\n.section-line > button:hover { background: var(--hover); color: var(--ink); }\n.section-line .icon { width: 12px; height: 12px; }\n.section-gap { margin-top: 24px; }\n\n/* \u2500\u2500 OneTHU LearnCourseCard-Grade Course Grid \u2500\u2500 */\n.course-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));\n  gap: 14px;\n}\n.course-card {\n  position: relative;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  padding: 18px 20px 16px;\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  box-shadow: var(--shadow-card), inset 0 1px 0 var(--rim-top);\n  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), border-color 0.16s var(--ease);\n}\n.course-card:hover {\n  transform: translateY(-1px);\n  border-color: var(--line-2);\n  box-shadow: var(--shadow-card-hover), inset 0 1px 0 var(--rim-top);\n}\n.course-top {\n  display: flex;\n  justify-content: space-between;\n  gap: 8px;\n  align-items: center;\n  margin-bottom: 6px;\n}\n.course-top span {\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--muted);\n  font-variant-numeric: tabular-nums;\n  padding: 2px 8px;\n  border-radius: 999px;\n  background: var(--well);\n}\n.course-top button {\n  background: none;\n  border: 0;\n  padding: 4px;\n  border-radius: 8px;\n  color: var(--muted);\n  display: inline-flex;\n}\n.course-top button:hover { background: var(--hover); color: var(--ink); }\n.course-title {\n  border: 0;\n  padding: 0;\n  background: none;\n  text-align: left;\n  font-family: var(--font-display);\n  font-weight: 650;\n  font-size: 15.5px;\n  letter-spacing: -0.02em;\n  line-height: 1.38;\n  color: var(--ink);\n  display: flex;\n  gap: 8px;\n  justify-content: space-between;\n  align-items: flex-start;\n  overflow-wrap: anywhere;\n}\n.course-title span { color: var(--muted); flex-shrink: 0; margin-top: 2px; }\n.course-title .icon { width: 15px; height: 15px; }\n.course-card p { font-size: 12.5px; color: var(--secondary); margin: 5px 0 0; }\n.schedule-text { color: var(--muted) !important; font-size: 11.5px !important; margin-top: 2px !important; }\n\n/* Inline OneTHU Tonal Stat Pills (Replaces Clunky 3 Nested Sub-Boxes) */\n.course-stats {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin: 14px 0 12px;\n}\n.course-stats button {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  background: var(--well);\n  border: 1px solid transparent;\n  border-radius: 999px;\n  padding: 4px 10px;\n}\n.course-stats button:hover { border-color: var(--line-2); }\n.course-stats b {\n  font-size: 12px;\n  font-weight: 700;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n}\n.course-stats span { font-size: 11.5px; color: var(--secondary); font-weight: 500; }\n.course-stats button:has(.stat-number[data-positive=true][data-tone=homework]) {\n  background: var(--danger-soft);\n}\n.course-stats button:has(.stat-number[data-positive=true][data-tone=notices]) {\n  background: var(--info-soft);\n}\n.course-stats button:has(.stat-number[data-positive=true][data-tone=files]) {\n  background: var(--success-soft);\n}\n.stat-number[data-positive=true][data-tone=notices] { color: var(--info); }\n.stat-number[data-positive=true][data-tone=homework] { color: var(--danger); }\n.stat-number[data-positive=true][data-tone=files] { color: var(--success); }\n\n.course-actions {\n  display: flex;\n  gap: 6px;\n  flex-wrap: wrap;\n  margin-top: auto;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n}\n.course-actions button,\n.course-actions a {\n  border: 1px solid transparent;\n  background: var(--well);\n  color: var(--secondary);\n  border-radius: 9px;\n  padding: 5px 11px;\n  font-size: 12px;\n  font-weight: 550;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.course-actions button:first-child {\n  background: var(--info-soft);\n  color: var(--info);\n  font-weight: 600;\n}\n.course-actions button:hover,\n.course-actions a:hover { border-color: var(--line-2); color: var(--ink); }\n.course-actions button:first-child:hover { border-color: var(--info-border); color: var(--info); }\n.course-actions a { margin-left: auto; }\n.course-actions .icon { width: 13px; height: 13px; }\n\n/* \u2500\u2500 Lists, Rows & Razor-Sharp Straight Accent Bars (Zero Curved Parentheses!) \u2500\u2500 */\n.list {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  overflow: hidden;\n  box-shadow: var(--shadow-card), inset 0 1px 0 var(--rim-top);\n}\n.row {\n  position: relative;\n  width: 100%;\n  text-align: left;\n  border: 0;\n  border-bottom: 1px solid var(--line);\n  background: transparent;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 13px 16px;\n}\n.row:last-child { border-bottom: 0; }\n.row:hover { background: var(--hover); }\n.row-icon {\n  width: 34px;\n  height: 34px;\n  display: grid;\n  place-items: center;\n  border-radius: 10px;\n  background: var(--well);\n  color: var(--secondary);\n  font-size: 15px;\n  flex: none;\n  font-weight: 650;\n}\n.row-icon.urgent, .badge.urgent,\n.row-icon.soon, .badge.soon { background: var(--danger-soft); color: var(--danger); }\n.row-icon.done, .badge.done,\n.row-icon.file-type { background: var(--success-soft); color: var(--success); }\n.row-icon.submitted, .badge.submitted { background: var(--info-soft); color: var(--info); }\n.row-icon.upcoming, .badge.upcoming,\n.row-icon.neutral, .badge.neutral,\n.badge.warning { background: var(--warn-soft); color: var(--warn); }\n\n.row-main { flex: 1; min-width: 0; display: grid; gap: 3px; }\n.row-main strong { font-size: 13.5px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }\n.row-main span { font-size: 12px; color: var(--secondary); }\n.row-main small { font-size: 11px; color: var(--muted); }\n.badge {\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--secondary);\n  background: var(--well);\n  border-radius: 999px;\n  padding: 3px 9px;\n  white-space: nowrap;\n}\n.badge.warning { margin: 0; padding: 3px 8px; border: 0; }\n\n.compact {\n  padding: 10px 10px 10px 14px;\n  gap: 10px;\n  align-items: center;\n  border-radius: 11px;\n  border-bottom: 0;\n}\n.compact + .compact { margin-top: 2px; }\n.compact .row-icon { width: 30px; height: 30px; font-size: 13px; border-radius: 9px; }\n.compact .row-main strong { font-size: 13px; }\n.compact .row-main > span { font-size: 11.5px; }\n.compact .badge { font-size: 10.5px; padding: 2px 8px; }\n.row.compact .deadline { display: flex; font-size: 11px; }\n.row.compact .row-main small { display: flex; }\n.row.compact .deadline > b { font-size: 10px; }\n\n/* Straight rounded urgency rail (replaces ugly curved inset box-shadow!) */\n.task-soon::before,\n.task-urgent::before,\n.task-upcoming::before {\n  content: "";\n  position: absolute;\n  left: 4px;\n  top: 11px;\n  bottom: 11px;\n  width: 3px;\n  border-radius: 999px;\n  pointer-events: none;\n}\n.task-soon::before, .task-urgent::before { background: var(--danger); }\n.task-upcoming::before { background: var(--warn); }\n\n.homework-list-row {\n  display: flex;\n  align-items: center;\n  border-bottom: 1px solid var(--line);\n}\n.homework-list-row:last-child { border-bottom: 0; }\n.homework-list-row > .row { flex: 1; min-width: 0; border-bottom: 0; }\n.ignore-btn {\n  border: 0;\n  background: none;\n  color: var(--muted);\n  font-size: 11.5px;\n  padding: 7px 12px;\n  margin-right: 6px;\n  border-radius: 9px;\n}\n.ignore-btn:hover { background: var(--hover); color: var(--ink); }\n\n.deadline {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 5px;\n  margin-top: 2px;\n  font-size: 11.5px;\n  color: var(--muted);\n}\n.deadline > .icon { width: 12px; height: 12px; }\n.deadline > b {\n  border-radius: 999px;\n  padding: 1px 7px;\n  background: var(--well);\n  font-size: 10.5px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n.deadline.soon, .deadline.urgent { color: var(--danger); }\n.deadline.soon > b, .deadline.urgent > b { color: var(--danger); background: var(--danger-soft); }\n.deadline.upcoming { color: var(--warn); }\n.deadline.upcoming > b { color: var(--warn); background: var(--warn-soft); }\n\n/* \u2500\u2500 Course Detail Tabs & Sub-Header \u2500\u2500 */\n.back {\n  border: 0;\n  background: var(--well);\n  padding: 5px 12px 5px 9px;\n  color: var(--secondary);\n  font-size: 12px;\n  font-weight: 600;\n  margin-bottom: 14px;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  border-radius: 999px;\n}\n.back:hover { background: var(--line); color: var(--ink); }\n.back > .icon { transform: rotate(180deg); width: 13px; height: 13px; }\n.course-heading h2 {\n  font-family: var(--font-display);\n  font-size: 24px;\n  font-weight: 700;\n  letter-spacing: -0.028em;\n}\n.course-heading p { font-size: 13px; color: var(--secondary); margin-top: 4px; }\n\n.course-tabs {\n  display: flex;\n  gap: 3px;\n  overflow-x: auto;\n  margin: 16px 0 20px;\n  padding: 4px;\n  background: var(--well);\n  border-radius: 13px;\n}\n.course-tabs button {\n  background: transparent;\n  color: var(--secondary);\n  border: 0;\n  border-radius: 9px;\n  padding: 7px 12px;\n  white-space: nowrap;\n  font-size: 12.5px;\n  font-weight: 550;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.course-tabs button:hover { color: var(--ink); }\n.course-tabs .selected {\n  background: var(--active-thumb);\n  color: var(--ink);\n  font-weight: 600;\n  box-shadow: var(--shadow-thumb), inset 0 1px 0 var(--rim-top);\n}\n.course-tabs .icon { width: 14px; height: 14px; }\n\n/* \u2500\u2500 Native Service Frame \u2500\u2500 */\n.native-toolbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  font-size: 12px;\n  color: var(--secondary);\n  padding: 0 0 12px;\n}\n.native-toolbar > button {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  margin-left: auto;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface);\n  padding: 5px 12px;\n  color: var(--secondary);\n  font-size: 12px;\n  font-weight: 550;\n}\n.native-toolbar > button:hover { background: var(--well); color: var(--ink); }\n.native-toolbar > button .icon { width: 13px; height: 13px; }\n.native-frame {\n  border: 1px solid var(--line);\n  border-radius: 16px;\n  width: 100%;\n  min-height: 75vh;\n  background: #ffffff;\n  box-shadow: var(--shadow-card);\n}\n\n/* \u2500\u2500 Detail Modal, Rich Text & Forms \u2500\u2500 */\n.detail-mask[hidden], .toast[hidden] { display: none; }\n.detail-mask {\n  position: fixed;\n  inset: 0;\n  background: var(--scrim);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  z-index: 20;\n  -webkit-backdrop-filter: blur(10px);\n  backdrop-filter: blur(10px);\n  color: var(--ink);\n}\n.detail-dialog {\n  width: min(880px, 100%);\n  max-height: calc(100dvh - 48px);\n  display: flex;\n  flex-direction: column;\n  background: var(--surface-solid);\n  border: 1px solid var(--line);\n  border-radius: 22px;\n  overflow: hidden;\n  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--rim-top);\n}\n.detail-dialog > header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 16px 22px;\n  background: var(--sidebar-bg);\n  -webkit-backdrop-filter: var(--blur);\n  backdrop-filter: var(--blur);\n  border-bottom: 1px solid var(--line);\n  gap: 16px;\n}\n.detail-dialog > header h2 {\n  font-family: var(--font-display);\n  font-size: 16.5px;\n  font-weight: 650;\n  letter-spacing: -0.02em;\n  overflow-wrap: anywhere;\n}\n.detail-dialog > header button {\n  border: 0;\n  background: var(--well);\n  color: var(--secondary);\n  border-radius: 999px;\n  width: 30px;\n  height: 30px;\n  display: grid;\n  place-items: center;\n  flex: none;\n}\n.detail-dialog > header button:hover { background: var(--line-2); color: var(--ink); }\n\n.detail-body { padding: 22px 26px; overflow: auto; min-height: 160px; }\n.detail-body h2 { font-size: 18px; margin: 18px 0 10px; }\n.detail-body h3 { font-size: 14px; margin: 20px 0 10px; }\n.detail-meta {\n  display: flex;\n  gap: 12px;\n  align-items: center;\n  flex-wrap: wrap;\n  font-size: 12px;\n  color: var(--secondary);\n  margin-bottom: 16px;\n}\n.detail-meta > .icon { width: 13px; height: 13px; }\n.rich { font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; overflow: auto; color: var(--ink); }\n.rich img { max-width: 100%; height: auto; border-radius: 10px; }\n.rich table { border-collapse: collapse; max-width: 100%; }\n.rich td, .rich th { border: 1px solid var(--line); padding: 8px 10px; }\n.rich p { margin: 6px 0 12px; }\n.rich a { text-decoration: underline; text-underline-offset: 2px; color: var(--info); }\n.rich pre { background: var(--well); padding: 12px 14px; border-radius: 10px; overflow: auto; }\n\n.attachment {\n  display: flex;\n  justify-content: space-between;\n  gap: 14px;\n  border: 1px solid var(--line);\n  background: var(--surface-soft);\n  border-radius: 13px;\n  padding: 12px 14px;\n  margin: 8px 0;\n  font-size: 13px;\n  overflow-wrap: anywhere;\n}\n.attachment:hover { border-color: var(--line-2); background: var(--surface-solid); }\n.attachment small { font-size: 11px; color: var(--secondary); white-space: nowrap; }\n.attachment > span, .attachment > small { display: flex; gap: 7px; align-items: center; }\n.attachment > span > .icon { width: 17px; height: 17px; color: var(--info); }\n.attachment > small > .icon { width: 13px; height: 13px; }\n\n.editor-form {\n  border-top: 1px solid var(--line);\n  padding-top: 14px;\n  margin-top: 22px;\n  display: grid;\n  gap: 14px;\n}\n.editor-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--secondary); }\n.editor-form textarea { resize: vertical; min-height: 100px; width: 100%; line-height: 1.7; font-size: 13px; }\n.editor-form p { font-size: 11.5px; color: var(--secondary); }\n.editor-form input:not([type=file]) { width: 100%; }\n.editor-toolbar { display: flex; gap: 5px; }\n.rich-editor {\n  min-height: 160px;\n  border: 1px solid var(--line);\n  padding: 12px;\n  border-radius: 12px;\n  background: var(--surface-soft);\n  outline-color: var(--line-2);\n}\n\n.form-actions, .forum-tools, .pager, .members {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n  flex-wrap: wrap;\n}\n.detail-body button,\n.button-link {\n  border: 1px solid var(--line);\n  background: var(--surface);\n  color: var(--ink);\n  border-radius: 10px;\n  padding: 7px 14px;\n  font-size: 12.5px;\n  font-weight: 550;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n.detail-body button:hover,\n.button-link:hover { background: var(--well); border-color: var(--line-2); }\n.primary, .detail-body button.primary {\n  background: var(--action);\n  color: var(--on-action);\n  border-color: var(--action);\n}\n.primary:hover, .detail-body button.primary:hover {\n  background: var(--action-hover);\n  border-color: var(--action-hover);\n}\n.danger, .detail-body button.danger {\n  background: var(--danger-soft);\n  color: var(--danger);\n  border-color: var(--danger-border);\n}\n\n.notice-note { background: var(--well); color: var(--secondary); padding: 13px 15px; border-radius: 12px; font-size: 12.5px; margin: 14px 0; }\n.grade { font-family: var(--font-display); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }\n.file-preview { height: 65vh; width: 100%; border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; }\n.forum-tools { margin-bottom: 16px; }\n.thread-row { display: grid; width: 100%; text-align: left; gap: 5px; margin-bottom: 6px; }\n.thread-row small { color: var(--secondary); }\n.pager { justify-content: space-between; margin-top: 14px; font-size: 12px; }\n.post { border-top: 1px solid var(--line); padding: 16px 0; }\n.nested { margin-left: 20px; padding-left: 16px; border-left: 2px solid var(--line); }\n#write-status { font-size: 12px; white-space: pre-wrap; color: var(--danger); }\n\n/* \u2500\u2500 States, Feedback & Icons \u2500\u2500 */\n.loading, .empty { padding: 36px 20px; text-align: center; color: var(--secondary); font-size: 13px; }\n.empty { border: 1px dashed var(--line-2); border-radius: 14px; background: var(--surface-soft); padding: 24px 16px; }\n.empty strong { font-size: 13.5px; color: var(--secondary); font-weight: 600; }\n.empty p { margin: 8px 0 18px; }\n.action {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--action);\n  color: var(--on-action);\n  border-radius: 10px;\n  padding: 9px 16px;\n  font-size: 12.5px;\n  font-weight: 600;\n}\n.spinner {\n  display: inline-block;\n  width: 14px;\n  height: 14px;\n  border: 2px solid var(--line-2);\n  border-top-color: var(--ink);\n  border-radius: 50%;\n  animation: spin 0.75s linear infinite;\n  vertical-align: -2px;\n  margin-right: 8px;\n}\n@keyframes spin { to { transform: rotate(360deg); } }\n.warning {\n  padding: 10px 13px;\n  border: 1px solid var(--warn-border);\n  background: var(--warn-soft);\n  color: var(--warn);\n  border-radius: 12px;\n  margin-bottom: 10px;\n  font-size: 12px;\n}\n.toast {\n  position: fixed;\n  bottom: 24px;\n  left: 50%;\n  transform: translateX(-50%);\n  padding: 10px 18px;\n  border-radius: 999px;\n  background: var(--action);\n  color: var(--on-action);\n  z-index: 50;\n  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);\n  font-size: 12.5px;\n  font-weight: 550;\n}\n\n.icon { display: inline-block; width: 17px; height: 17px; flex: none; vertical-align: -3px; pointer-events: none; }\n.original .icon, .button-link .icon { width: 13px; height: 13px; }\n.pin .icon { width: 16px; height: 16px; }\n.pin.is-pinned { color: var(--warn); }\n.pin.is-pinned .icon { fill: currentColor; }\n\n/* \u2500\u2500 Responsive Breakpoints \u2500\u2500 */\n@media (max-width: 1120px) {\n  .overview-columns { grid-template-columns: 1fr; }\n  .overview-columns > .panel:first-child { grid-row: auto; }\n  .sidebar { width: 212px; }\n  .top { padding: 10px 20px 6px; }\n  .content { padding: 12px 20px 56px; }\n}\n\n@media (max-width: 800px) {\n  .sidebar {\n    width: 64px;\n    margin: 0;\n    border-radius: 0;\n    border: 0;\n    border-right: 1px solid var(--line);\n    box-shadow: none;\n    padding: 16px 8px;\n  }\n  .brand { justify-content: center; padding: 0 0 18px; gap: 0; }\n  .brand-logo { font-size: 14px; }\n  .brand > div, .nav-label, .nav-text, .nav-count, .sidebar-bottom { display: none; }\n  .nav-item { font-size: 0; justify-content: center; padding: 0; height: 40px; }\n  .metrics { gap: 8px; }\n  .metric { padding: 12px; border-radius: 14px; column-gap: 8px; }\n  .metric b { font-size: 24px; }\n  .metric .metric-label .icon { width: 15px; height: 15px; padding: 6px; }\n  .course-grid { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); }\n}\n\n@media (max-width: 520px) {\n  .sidebar { width: 52px; padding: 14px 6px; }\n  .brand-logo { font-size: 12px; }\n  .top { height: 54px; padding: 8px 12px 4px; }\n  .breadcrumb { display: none; }\n  .top-actions { width: 100%; justify-content: space-between; }\n  .top-actions select { flex: 1; min-width: 0; max-width: none; }\n  .content { padding: 12px 12px 48px; }\n  .page-head { margin-bottom: 14px; }\n  h1 { font-size: 22px; }\n  .metrics { grid-template-columns: 1fr; gap: 8px; }\n  .metric { padding: 12px 14px; }\n  .toolbar #resource-course { width: 100%; max-width: none; }\n  .course-grid { grid-template-columns: 1fr; }\n  .row { padding: 12px 10px; gap: 9px; }\n  .row-icon { width: 30px; height: 30px; }\n  .badge { font-size: 10px; }\n  .detail-mask { padding: 0; }\n  .detail-dialog { height: 100dvh; max-height: 100dvh; border-radius: 0; width: 100%; }\n  .detail-dialog > header { padding: 14px 16px; }\n  .detail-body { padding: 16px; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n';
+  var style_default = '/* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n * NextTHULearn \xB7 OneTHU macOS Tahoe Liquid Glass & Editorial Bento Design\n * Strictly aligned with OneTHU OneGUI v2 (reference.css + macos-tahoe.css + learn.css)\n * \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */\n:host {\n  all: initial;\n  color-scheme: light;\n  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;\n  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n\n  /* OneTHU Tahoe Stage & Liquid Glass Surfaces (Light) */\n  --stage: #f5f5f7;\n  --sidebar-bg: rgba(250, 250, 252, 0.78);\n  --pill-bg: rgba(255, 255, 255, 0.76);\n  --pill-hover: rgba(255, 255, 255, 0.94);\n  --surface: rgba(255, 255, 255, 0.92);\n  --surface-solid: #ffffff;\n  --surface-soft: rgba(247, 247, 249, 0.84);\n  --well: rgba(15, 18, 28, 0.055);\n  --hover: rgba(15, 18, 28, 0.042);\n  --active-thumb: #ffffff;\n\n  /* Ink & Hairline Strokes */\n  --ink: #171716;\n  --secondary: #50504b;\n  --muted: #8a8a84;\n  --line: rgba(15, 18, 28, 0.082);\n  --line-2: rgba(15, 18, 28, 0.16);\n  --rim-top: rgba(255, 255, 255, 0.94);\n  --specular: rgba(255, 255, 255, 0.78);\n\n  /* Stable Neutral Action Pair (OneGUI Semantic v2) */\n  --action: #212120;\n  --action-hover: #383835;\n  --on-action: #ffffff;\n\n  /* Brand Ambient & Semantic Tones */\n  --brand-wash-1: rgba(144, 57, 156, 0.075);\n  --brand-wash-2: rgba(47, 111, 208, 0.068);\n  --danger: #b42332;\n  --danger-soft: #fceef0;\n  --danger-border: #ecc1c8;\n  --success: #18734b;\n  --success-soft: #eaf5ef;\n  --success-border: #b9dac9;\n  --info: #2865a8;\n  --info-soft: #edf3fa;\n  --info-border: #bed1e7;\n  --warn: #8a570c;\n  --warn-soft: #faf2e5;\n  --warn-border: #e7d0ab;\n\n  /* Tahoe Glass Blur & Shadows */\n  --blur: blur(28px) saturate(165%);\n  --shadow-sidebar: 0 1px 2px rgba(15, 18, 28, 0.05), 0 14px 36px rgba(15, 18, 28, 0.08);\n  --shadow-pill: 0 1px 2px rgba(15, 18, 28, 0.04), 0 6px 20px rgba(15, 18, 28, 0.07);\n  --shadow-thumb: 0 1px 3px rgba(15, 18, 28, 0.08), 0 2px 6px rgba(15, 18, 28, 0.04);\n  --shadow-card: 0 1px 2px rgba(15, 18, 28, 0.035), 0 6px 22px rgba(15, 18, 28, 0.04);\n  --shadow-card-hover: 0 2px 4px rgba(15, 18, 28, 0.05), 0 12px 30px rgba(15, 18, 28, 0.075);\n  --scrim: rgba(15, 18, 28, 0.28);\n  --scrollbar: rgba(15, 18, 28, 0.18);\n\n  font-family: var(--font-ui);\n  color: var(--ink);\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n}\n\n:host([data-theme=dark]) {\n  color-scheme: dark;\n  --stage: #141518;\n  --sidebar-bg: rgba(28, 29, 34, 0.78);\n  --pill-bg: rgba(36, 38, 45, 0.74);\n  --pill-hover: rgba(48, 50, 59, 0.86);\n  --surface: rgba(30, 31, 37, 0.88);\n  --surface-solid: #1e1f25;\n  --surface-soft: rgba(38, 40, 48, 0.72);\n  --well: rgba(255, 255, 255, 0.075);\n  --hover: rgba(255, 255, 255, 0.06);\n  --active-thumb: rgba(255, 255, 255, 0.14);\n\n  --ink: #f3f3f0;\n  --secondary: #b9b9b3;\n  --muted: #82827c;\n  --line: rgba(255, 255, 255, 0.09);\n  --line-2: rgba(255, 255, 255, 0.18);\n  --rim-top: rgba(255, 255, 255, 0.18);\n  --specular: rgba(255, 255, 255, 0.14);\n\n  --action: #f3f3f0;\n  --action-hover: #dcdcd6;\n  --on-action: #141518;\n\n  --brand-wash-1: rgba(164, 75, 176, 0.14);\n  --brand-wash-2: rgba(107, 154, 230, 0.12);\n  --danger: #ff9ba7;\n  --danger-soft: rgba(255, 155, 167, 0.13);\n  --danger-border: rgba(255, 155, 167, 0.30);\n  --success: #88d6b1;\n  --success-soft: rgba(136, 214, 177, 0.13);\n  --success-border: rgba(136, 214, 177, 0.28);\n  --info: #9fc6f3;\n  --info-soft: rgba(159, 198, 243, 0.13);\n  --info-border: rgba(159, 198, 243, 0.28);\n  --warn: #efc280;\n  --warn-soft: rgba(239, 194, 128, 0.13);\n  --warn-border: rgba(239, 194, 128, 0.30);\n\n  --shadow-sidebar: 0 1px 2px rgba(0, 0, 0, 0.38), 0 18px 46px rgba(0, 0, 0, 0.46);\n  --shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.32), 0 10px 28px rgba(0, 0, 0, 0.40);\n  --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.18);\n  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px rgba(0, 0, 0, 0.26);\n  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.36), 0 16px 36px rgba(0, 0, 0, 0.38);\n  --scrim: rgba(0, 0, 0, 0.56);\n  --scrollbar: rgba(255, 255, 255, 0.20);\n}\n\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, select, textarea { font: inherit; color: var(--ink); }\nbutton { cursor: pointer; -webkit-tap-highlight-color: transparent; }\nbutton:disabled { opacity: 0.42; cursor: not-allowed; }\na { color: inherit; text-decoration: none; }\nh1, h2, h3, p { margin: 0; }\nbutton:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {\n  outline: 2px solid var(--line-2);\n  outline-offset: 2px;\n}\n\n::-webkit-scrollbar { width: 6px; height: 6px; }\n::-webkit-scrollbar-track { background: transparent; }\n::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 999px; }\n\n/* \u2500\u2500 Tahoe Full-Bleed Stage + Floating Inset Glass Sidebar \u2500\u2500 */\n.app {\n  position: relative;\n  height: 100dvh;\n  display: flex;\n  background: var(--stage);\n  color: var(--ink);\n  font-size: 14px;\n  line-height: 1.5;\n  overflow: hidden;\n}\n\n/* Subtle OneTHU Tahoe Ambient Hero Wash at top of stage */\n.app::before {\n  content: "";\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 280px;\n  pointer-events: none;\n  z-index: 0;\n  background:\n    radial-gradient(ellipse 62% 88% at 24% 0%, var(--brand-wash-1), transparent 72%),\n    radial-gradient(ellipse 50% 78% at 78% 0%, var(--brand-wash-2), transparent 74%);\n}\n\n.sidebar {\n  position: relative;\n  z-index: 2;\n  width: 238px;\n  margin: 12px 0 12px 12px;\n  flex: none;\n  display: flex;\n  flex-direction: column;\n  border-radius: 20px;\n  background: var(--sidebar-bg);\n  -webkit-backdrop-filter: var(--blur);\n  backdrop-filter: var(--blur);\n  border: 1px solid var(--line);\n  box-shadow: var(--shadow-sidebar), inset 0 1px 0 var(--rim-top);\n  padding: 16px 10px 12px;\n  overflow: hidden;\n}\n\n.brand {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  padding: 4px 10px 18px;\n  margin-bottom: 6px;\n  border-bottom: 1px solid var(--line);\n}\n.brand-logo { font-size: 16px; flex: none; }\n.brand .brand-logo .word { font-size: 1.14em; }\n.brand strong {\n  font-family: var(--font-display);\n  font-size: 14px;\n  font-weight: 650;\n  display: block;\n  letter-spacing: -0.025em;\n  color: var(--ink);\n  line-height: 1.2;\n}\n.brand small {\n  display: block;\n  color: var(--muted);\n  font-size: 11px;\n  margin-top: 2px;\n}\n\n.nav-label {\n  font-size: 10.5px;\n  color: var(--muted);\n  font-weight: 650;\n  padding: 6px 10px 5px;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  user-select: none;\n}\n\n.nav { display: flex; flex-direction: column; gap: 3px; }\n.nav-item {\n  border: 1px solid transparent;\n  background: transparent;\n  text-align: left;\n  color: var(--secondary);\n  border-radius: 11px;\n  height: 37px;\n  padding: 0 11px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font-size: 13.5px;\n  font-weight: 500;\n  transition: transform 0.14s var(--ease), color 0.12s var(--ease);\n}\n.nav-item:hover { background: var(--hover); color: var(--ink); }\n.nav-item:active { transform: scale(0.985); }\n.nav-item.active {\n  background: var(--active-thumb);\n  color: var(--ink);\n  font-weight: 600;\n  border-color: var(--line);\n  box-shadow: var(--shadow-thumb), inset 0 1px 0 var(--rim-top);\n}\n.nav-icon {\n  display: grid;\n  place-items: center;\n  width: 20px;\n  height: 20px;\n  color: var(--muted);\n  flex: none;\n}\n.nav-item:hover .nav-icon,\n.nav-item.active .nav-icon { color: var(--ink); }\n.nav-icon .icon { width: 17px; height: 17px; }\n.nav-count {\n  margin-left: auto;\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--muted);\n  font-variant-numeric: tabular-nums;\n}\n.nav-count.has-count {\n  min-width: 22px;\n  text-align: center;\n  padding: 1px 7px;\n  border-radius: 999px;\n  background: var(--well);\n}\n#count-homework.has-count { color: var(--danger); background: var(--danger-soft); }\n#count-notices.has-count { color: var(--info); background: var(--info-soft); }\n#count-files.has-count { color: var(--success); background: var(--success-soft); }\n\n.sidebar-bottom {\n  margin-top: auto;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n  display: grid;\n  gap: 4px;\n}\n.sidebar-bottom button,\n.sidebar-bottom a {\n  border: 0;\n  background: transparent;\n  color: var(--secondary);\n  height: 33px;\n  padding: 0 10px;\n  border-radius: 10px;\n  text-align: left;\n  font-size: 12.5px;\n  font-weight: 500;\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n}\n.sidebar-bottom button:hover,\n.sidebar-bottom a:hover { background: var(--hover); color: var(--ink); }\n.sidebar-bottom .icon { width: 15px; height: 15px; color: var(--muted); }\n.sidebar-bottom button:hover .icon,\n.sidebar-bottom a:hover .icon { color: var(--ink); }\n.sidebar-bottom small {\n  font-size: 10.5px;\n  color: var(--muted);\n  padding: 6px 10px 2px;\n  letter-spacing: 0.02em;\n}\n\n/* \u2500\u2500 Main Stage (Zero Box-in-Box! Cards Float Directly on Calm Tahoe Stage) \u2500\u2500 */\n.main {\n  position: relative;\n  z-index: 1;\n  min-width: 0;\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  background: transparent;\n  overflow: hidden;\n}\n\n/* Floating Tahoe Topbar: Clean Breadcrumb Left + Glass Pill Capsule Right */\n.top {\n  height: 60px;\n  flex: none;\n  padding: 12px 28px 6px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n}\n\n.breadcrumb {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  height: 34px;\n  padding: 0 14px;\n  border-radius: 999px;\n  background: var(--pill-bg);\n  -webkit-backdrop-filter: var(--blur);\n  backdrop-filter: var(--blur);\n  border: 1px solid var(--line);\n  box-shadow: var(--shadow-pill), inset 0 1px 0 var(--rim-top);\n  color: var(--muted);\n  font-size: 12.5px;\n  font-weight: 500;\n  min-width: 0;\n  max-width: 60%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.breadcrumb span { opacity: 0.45; }\n.breadcrumb b { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }\n\n.top-actions {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 3px;\n  border-radius: 999px;\n  background: var(--pill-bg);\n  -webkit-backdrop-filter: var(--blur);\n  backdrop-filter: var(--blur);\n  border: 1px solid var(--line);\n  box-shadow: var(--shadow-pill), inset 0 1px 0 var(--rim-top);\n  flex-shrink: 0;\n}\n\nselect, input, textarea {\n  background: var(--surface-solid);\n  color: var(--ink);\n  border: 1px solid var(--line);\n  border-radius: 11px;\n  padding: 8px 12px;\n}\nselect:focus, input:focus, textarea:focus {\n  border-color: var(--line-2);\n  box-shadow: 0 0 0 3px var(--well);\n  outline: none;\n}\n\n.top-actions select,\n.icon-btn,\n.original {\n  height: 30px;\n  border: 0;\n  background: transparent;\n  color: var(--secondary);\n  font-size: 12px;\n  font-weight: 550;\n  border-radius: 999px;\n}\n.top-actions select { max-width: 164px; padding: 0 10px; color: var(--ink); }\n.icon-btn {\n  width: 30px;\n  padding: 0;\n  display: grid;\n  place-items: center;\n}\n.icon-btn .icon { width: 15px; height: 15px; }\n.original {\n  padding: 0 12px;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  white-space: nowrap;\n}\n.icon-btn:hover,\n.original:hover,\n.top-actions select:hover {\n  background: var(--hover);\n  color: var(--ink);\n}\n\n/* \u2500\u2500 Content Scroll Canvas & Editorial Hero \u2500\u2500 */\n.content {\n  overflow-y: auto;\n  overflow-x: hidden;\n  flex: 1;\n  padding: 14px 28px 56px;\n}\n#body { max-width: 1220px; margin: 0 auto; min-width: 0; }\n\n.page-head {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 16px;\n  margin-bottom: 18px;\n}\n.eyebrow {\n  font-size: 10.5px;\n  font-weight: 650;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--muted);\n  margin-bottom: 4px;\n}\nh1 {\n  font-family: var(--font-display);\n  font-size: 26px;\n  font-weight: 700;\n  letter-spacing: -0.032em;\n  line-height: 1.2;\n  color: var(--ink);\n}\n.page-head p {\n  margin-top: 4px;\n  font-size: 13px;\n  color: var(--secondary);\n}\n\n/* \u2500\u2500 Toolbar: Search Capsule + Course Select + Tahoe Floating-Thumb Segments \u2500\u2500 */\n.toolbar {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin-bottom: 18px;\n  flex-wrap: wrap;\n}\n.search {\n  height: 38px;\n  min-width: 220px;\n  max-width: 400px;\n  flex: 1;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  padding: 0 12px;\n  box-shadow: var(--shadow-card);\n}\n.search span { display: inline-flex; color: var(--muted); line-height: 1; }\n.search:focus-within {\n  border-color: var(--line-2);\n  box-shadow: 0 0 0 3px var(--well), var(--shadow-card);\n}\n.search input {\n  border: 0;\n  outline: 0;\n  background: transparent;\n  min-width: 0;\n  width: 100%;\n  padding: 0;\n  font-size: 13px;\n  color: var(--ink);\n  box-shadow: none;\n}\n.search input:focus { box-shadow: none; border: 0; }\n.search input::placeholder { color: var(--muted); }\n.toolbar #resource-course {\n  max-width: 200px;\n  height: 38px;\n  background: var(--surface);\n  border-radius: 12px;\n  font-size: 12.5px;\n  box-shadow: var(--shadow-card);\n}\n\n.segments {\n  display: flex;\n  gap: 2px;\n  background: var(--well);\n  padding: 3px;\n  border-radius: 12px;\n  overflow-x: auto;\n  max-width: 100%;\n}\n.segments button {\n  border: 0;\n  border-radius: 9px;\n  background: transparent;\n  color: var(--secondary);\n  white-space: nowrap;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 550;\n}\n.segments button:hover { color: var(--ink); }\n.segments button.selected {\n  background: var(--active-thumb);\n  color: var(--ink);\n  font-weight: 600;\n  box-shadow: var(--shadow-thumb), inset 0 1px 0 var(--rim-top);\n}\n.filter-count {\n  font-size: 10px;\n  font-variant-numeric: tabular-nums;\n  background: var(--well);\n  color: var(--secondary);\n  border-radius: 999px;\n  padding: 1px 5px;\n  margin-left: 5px;\n  display: inline-block;\n  min-width: 18px;\n  text-align: center;\n}\n.segments .selected .filter-count { color: var(--ink); }\n\n/* \u2500\u2500 Compact OneTHU Horizontal Stat Strip (No Giant Empty Boxes!) \u2500\u2500 */\n.metrics {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n  margin-bottom: 16px;\n}\n.metric {\n  display: grid;\n  grid-template-columns: auto 1fr auto;\n  grid-template-rows: auto auto;\n  align-items: center;\n  column-gap: 12px;\n  row-gap: 2px;\n  text-align: left;\n  border: 1px solid var(--line);\n  border-radius: 16px;\n  background: var(--surface);\n  padding: 14px 16px;\n  box-shadow: var(--shadow-card), inset 0 1px 0 var(--rim-top);\n  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), border-color 0.16s var(--ease);\n}\n.metric:hover {\n  transform: translateY(-1px);\n  border-color: var(--line-2);\n  box-shadow: var(--shadow-card-hover), inset 0 1px 0 var(--rim-top);\n}\n.metric-label {\n  display: contents;\n}\n.metric .metric-label .icon {\n  grid-column: 1;\n  grid-row: 1 / 3;\n  width: 18px;\n  height: 18px;\n  padding: 9px;\n  box-sizing: content-box;\n  border-radius: 12px;\n  background: var(--well);\n  color: var(--secondary);\n}\n.metric-label-text {\n  grid-column: 2;\n  grid-row: 1;\n  font-size: 13px;\n  font-weight: 600;\n  color: var(--ink);\n  line-height: 1.25;\n}\n.metric b {\n  grid-column: 3;\n  grid-row: 1 / 3;\n  font-family: var(--font-display);\n  font-size: 28px;\n  font-weight: 700;\n  letter-spacing: -0.03em;\n  line-height: 1;\n  font-variant-numeric: tabular-nums;\n  color: var(--ink);\n  padding-left: 6px;\n}\n.metric small {\n  grid-column: 2;\n  grid-row: 2;\n  font-size: 11.5px;\n  color: var(--muted);\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.metric small .icon { width: 12px; height: 12px; opacity: 0.7; }\n.metric.has-count.metric-notices b,\n.metric.has-count.metric-notices .metric-label .icon { color: var(--info); }\n.metric.has-count.metric-notices .metric-label .icon { background: var(--info-soft); }\n.metric.has-count.metric-homework b,\n.metric.has-count.metric-homework .metric-label .icon { color: var(--danger); }\n.metric.has-count.metric-homework .metric-label .icon { background: var(--danger-soft); }\n.metric.has-count.metric-files b,\n.metric.has-count.metric-files .metric-label .icon { color: var(--success); }\n.metric.has-count.metric-files .metric-label .icon { background: var(--success-soft); }\n\n/* \u2500\u2500 Asymmetric 2-Column Editorial Bento Overview \u2500\u2500 */\n.overview-columns {\n  display: grid;\n  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);\n  gap: 14px;\n  align-items: stretch;\n}\n.overview-columns > .panel:first-child {\n  grid-row: span 2;\n}\n.panel {\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  background: var(--surface);\n  padding: 16px 18px;\n  min-width: 0;\n  margin-bottom: 14px;\n  box-shadow: var(--shadow-card), inset 0 1px 0 var(--rim-top);\n}\n.overview-columns .panel { padding: 15px 14px 12px; margin-bottom: 0; }\n.overview-columns .section-line { padding: 0 6px; margin-bottom: 10px; }\n\n.section-line {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 12px;\n}\n.section-line h2 {\n  font-family: var(--font-display);\n  font-size: 14px;\n  font-weight: 650;\n  letter-spacing: -0.015em;\n  color: var(--ink);\n}\n.section-line span { font-size: 12px; color: var(--muted); }\n.panel .section-line button,\n.section-line > button {\n  border: 0;\n  background: none;\n  font-size: 12px;\n  font-weight: 550;\n  color: var(--secondary);\n  padding: 4px 8px;\n  border-radius: 8px;\n  display: inline-flex;\n  gap: 3px;\n  align-items: center;\n}\n.panel .section-line button:hover,\n.section-line > button:hover { background: var(--hover); color: var(--ink); }\n.section-line .icon { width: 12px; height: 12px; }\n.section-gap { margin-top: 24px; }\n\n/* \u2500\u2500 OneTHU LearnCourseCard-Grade Course Grid \u2500\u2500 */\n.course-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));\n  gap: 14px;\n}\n.course-card {\n  position: relative;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  padding: 18px 20px 16px;\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  box-shadow: var(--shadow-card), inset 0 1px 0 var(--rim-top);\n  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), border-color 0.16s var(--ease);\n}\n.course-card:hover {\n  transform: translateY(-1px);\n  border-color: var(--line-2);\n  box-shadow: var(--shadow-card-hover), inset 0 1px 0 var(--rim-top);\n}\n.course-top {\n  display: flex;\n  justify-content: space-between;\n  gap: 8px;\n  align-items: center;\n  margin-bottom: 6px;\n}\n.course-top span {\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--muted);\n  font-variant-numeric: tabular-nums;\n  padding: 2px 8px;\n  border-radius: 999px;\n  background: var(--well);\n}\n.course-top button {\n  background: none;\n  border: 0;\n  padding: 4px;\n  border-radius: 8px;\n  color: var(--muted);\n  display: inline-flex;\n}\n.course-top button:hover { background: var(--hover); color: var(--ink); }\n.course-title {\n  border: 0;\n  padding: 0;\n  background: none;\n  text-align: left;\n  font-family: var(--font-display);\n  font-weight: 650;\n  font-size: 15.5px;\n  letter-spacing: -0.02em;\n  line-height: 1.38;\n  color: var(--ink);\n  display: flex;\n  gap: 8px;\n  justify-content: space-between;\n  align-items: flex-start;\n  overflow-wrap: anywhere;\n}\n.course-title span { color: var(--muted); flex-shrink: 0; margin-top: 2px; }\n.course-title .icon { width: 15px; height: 15px; }\n.course-card p { font-size: 12.5px; color: var(--secondary); margin: 5px 0 0; }\n.schedule-text { color: var(--muted) !important; font-size: 11.5px !important; margin-top: 2px !important; }\n\n/* Inline OneTHU Tonal Stat Pills (Replaces Clunky 3 Nested Sub-Boxes) */\n.course-stats {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin: 14px 0 12px;\n}\n.course-stats button {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  background: var(--well);\n  border: 1px solid transparent;\n  border-radius: 999px;\n  padding: 4px 10px;\n}\n.course-stats button:hover { border-color: var(--line-2); }\n.course-stats b {\n  font-size: 12px;\n  font-weight: 700;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n}\n.course-stats span { font-size: 11.5px; color: var(--secondary); font-weight: 500; }\n.course-stats button:has(.stat-number[data-positive=true][data-tone=homework]) {\n  background: var(--danger-soft);\n}\n.course-stats button:has(.stat-number[data-positive=true][data-tone=notices]) {\n  background: var(--info-soft);\n}\n.course-stats button:has(.stat-number[data-positive=true][data-tone=files]) {\n  background: var(--success-soft);\n}\n.stat-number[data-positive=true][data-tone=notices] { color: var(--info); }\n.stat-number[data-positive=true][data-tone=homework] { color: var(--danger); }\n.stat-number[data-positive=true][data-tone=files] { color: var(--success); }\n\n.course-actions {\n  display: flex;\n  gap: 6px;\n  flex-wrap: wrap;\n  margin-top: auto;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n}\n.course-actions button,\n.course-actions a {\n  border: 1px solid transparent;\n  background: var(--well);\n  color: var(--secondary);\n  border-radius: 9px;\n  padding: 5px 11px;\n  font-size: 12px;\n  font-weight: 550;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.course-actions button:first-child {\n  background: var(--info-soft);\n  color: var(--info);\n  font-weight: 600;\n}\n.course-actions button:hover,\n.course-actions a:hover { border-color: var(--line-2); color: var(--ink); }\n.course-actions button:first-child:hover { border-color: var(--info-border); color: var(--info); }\n.course-actions a { margin-left: auto; }\n.course-actions .icon { width: 13px; height: 13px; }\n\n/* \u2500\u2500 Lists, Rows & Razor-Sharp Straight Accent Bars (Zero Curved Parentheses!) \u2500\u2500 */\n/* Course file selection and ZIP download */\n.page-head:has(.zip-action) { flex-wrap: wrap; gap: 12px; }\n.zip-action { min-height: 38px; white-space: nowrap; }\n.zip-action .icon { width: 16px; height: 16px; }\n.zip-action:disabled { cursor: default; }\n.zip-action span { font-variant-numeric: tabular-nums; }\n.file-selection, .file-item {\n  display: flex;\n  border-bottom: 1px solid var(--line);\n}\n.file-selection {\n  align-items: center;\n  flex-wrap: wrap;\n  min-height: 44px;\n  padding-right: 14px;\n  gap: 0 12px;\n  font-size: 12px;\n  color: var(--secondary);\n}\n.file-selection label { color: var(--ink); font-weight: 600; }\n.file-selection label, .file-item label {\n  display: flex;\n  align-items: center;\n  cursor: pointer;\n  min-height: 42px;\n}\n.file-selection input, .file-item input {\n  width: 16px;\n  height: 16px;\n  margin: 0 12px 0 16px;\n  accent-color: var(--ink);\n  cursor: pointer;\n}\n.file-selection button {\n  margin-left: auto;\n  background: none;\n  border: 0;\n  font-weight: 600;\n  padding: 8px 0;\n}\n.file-selection button:hover { text-decoration: underline; }\n.file-item:last-child { border: 0; }\n.file-item .row { flex: 1; min-width: 0; padding-left: 0; }\n.file-item:has(:checked) { background: var(--well); }\n@media (max-width: 520px) {\n  .file-selection { gap: 0 7px; padding-right: 10px; }\n  .file-selection input, .file-item input { margin: 0 10px; }\n  .file-item .row-icon { display: none; }\n}\n\n.list {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  overflow: hidden;\n  box-shadow: var(--shadow-card), inset 0 1px 0 var(--rim-top);\n}\n.row {\n  position: relative;\n  width: 100%;\n  text-align: left;\n  border: 0;\n  border-bottom: 1px solid var(--line);\n  background: transparent;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 13px 16px;\n}\n.row:last-child { border-bottom: 0; }\n.row:hover { background: var(--hover); }\n.row-icon {\n  width: 34px;\n  height: 34px;\n  display: grid;\n  place-items: center;\n  border-radius: 10px;\n  background: var(--well);\n  color: var(--secondary);\n  font-size: 15px;\n  flex: none;\n  font-weight: 650;\n}\n.row-icon.urgent, .badge.urgent,\n.row-icon.soon, .badge.soon { background: var(--danger-soft); color: var(--danger); }\n.row-icon.done, .badge.done,\n.row-icon.file-type { background: var(--success-soft); color: var(--success); }\n.row-icon.submitted, .badge.submitted { background: var(--info-soft); color: var(--info); }\n.row-icon.upcoming, .badge.upcoming,\n.row-icon.neutral, .badge.neutral,\n.badge.warning { background: var(--warn-soft); color: var(--warn); }\n\n.row-main { flex: 1; min-width: 0; display: grid; gap: 3px; }\n.row-main strong { font-size: 13.5px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }\n.row-main span { font-size: 12px; color: var(--secondary); }\n.row-main small { font-size: 11px; color: var(--muted); }\n.badge {\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--secondary);\n  background: var(--well);\n  border-radius: 999px;\n  padding: 3px 9px;\n  white-space: nowrap;\n}\n.badge.warning { margin: 0; padding: 3px 8px; border: 0; }\n\n.compact {\n  padding: 10px 10px 10px 14px;\n  gap: 10px;\n  align-items: center;\n  border-radius: 11px;\n  border-bottom: 0;\n}\n.compact + .compact { margin-top: 2px; }\n.compact .row-icon { width: 30px; height: 30px; font-size: 13px; border-radius: 9px; }\n.compact .row-main strong { font-size: 13px; }\n.compact .row-main > span { font-size: 11.5px; }\n.compact .badge { font-size: 10.5px; padding: 2px 8px; }\n.row.compact .deadline { display: flex; font-size: 11px; }\n.row.compact .row-main small { display: flex; }\n.row.compact .deadline > b { font-size: 10px; }\n\n/* Straight rounded urgency rail (replaces ugly curved inset box-shadow!) */\n.task-soon::before,\n.task-urgent::before,\n.task-upcoming::before {\n  content: "";\n  position: absolute;\n  left: 4px;\n  top: 11px;\n  bottom: 11px;\n  width: 3px;\n  border-radius: 999px;\n  pointer-events: none;\n}\n.task-soon::before, .task-urgent::before { background: var(--danger); }\n.task-upcoming::before { background: var(--warn); }\n\n.homework-list-row {\n  display: flex;\n  align-items: center;\n  border-bottom: 1px solid var(--line);\n}\n.homework-list-row:last-child { border-bottom: 0; }\n.homework-list-row > .row { flex: 1; min-width: 0; border-bottom: 0; }\n.ignore-btn {\n  border: 0;\n  background: none;\n  color: var(--muted);\n  font-size: 11.5px;\n  padding: 7px 12px;\n  margin-right: 6px;\n  border-radius: 9px;\n}\n.ignore-btn:hover { background: var(--hover); color: var(--ink); }\n\n.deadline {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 5px;\n  margin-top: 2px;\n  font-size: 11.5px;\n  color: var(--muted);\n}\n.deadline > .icon { width: 12px; height: 12px; }\n.deadline > b {\n  border-radius: 999px;\n  padding: 1px 7px;\n  background: var(--well);\n  font-size: 10.5px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n.deadline.soon, .deadline.urgent { color: var(--danger); }\n.deadline.soon > b, .deadline.urgent > b { color: var(--danger); background: var(--danger-soft); }\n.deadline.upcoming { color: var(--warn); }\n.deadline.upcoming > b { color: var(--warn); background: var(--warn-soft); }\n\n/* \u2500\u2500 Course Detail Tabs & Sub-Header \u2500\u2500 */\n.back {\n  border: 0;\n  background: var(--well);\n  padding: 5px 12px 5px 9px;\n  color: var(--secondary);\n  font-size: 12px;\n  font-weight: 600;\n  margin-bottom: 14px;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  border-radius: 999px;\n}\n.back:hover { background: var(--line); color: var(--ink); }\n.back > .icon { transform: rotate(180deg); width: 13px; height: 13px; }\n.course-heading h2 {\n  font-family: var(--font-display);\n  font-size: 24px;\n  font-weight: 700;\n  letter-spacing: -0.028em;\n}\n.course-heading p { font-size: 13px; color: var(--secondary); margin-top: 4px; }\n\n.course-tabs {\n  display: flex;\n  gap: 3px;\n  overflow-x: auto;\n  margin: 16px 0 20px;\n  padding: 4px;\n  background: var(--well);\n  border-radius: 13px;\n}\n.course-tabs button {\n  background: transparent;\n  color: var(--secondary);\n  border: 0;\n  border-radius: 9px;\n  padding: 7px 12px;\n  white-space: nowrap;\n  font-size: 12.5px;\n  font-weight: 550;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n.course-tabs button:hover { color: var(--ink); }\n.course-tabs .selected {\n  background: var(--active-thumb);\n  color: var(--ink);\n  font-weight: 600;\n  box-shadow: var(--shadow-thumb), inset 0 1px 0 var(--rim-top);\n}\n.course-tabs .icon { width: 14px; height: 14px; }\n\n/* \u2500\u2500 Native Service Frame \u2500\u2500 */\n.native-toolbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  font-size: 12px;\n  color: var(--secondary);\n  padding: 0 0 12px;\n}\n.native-toolbar > button {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  margin-left: auto;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface);\n  padding: 5px 12px;\n  color: var(--secondary);\n  font-size: 12px;\n  font-weight: 550;\n}\n.native-toolbar > button:hover { background: var(--well); color: var(--ink); }\n.native-toolbar > button .icon { width: 13px; height: 13px; }\n.native-frame {\n  border: 1px solid var(--line);\n  border-radius: 16px;\n  width: 100%;\n  min-height: 75vh;\n  background: #ffffff;\n  box-shadow: var(--shadow-card);\n}\n\n/* \u2500\u2500 Detail Modal, Rich Text & Forms \u2500\u2500 */\n.detail-mask[hidden], .toast[hidden] { display: none; }\n.detail-mask {\n  position: fixed;\n  inset: 0;\n  background: var(--scrim);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  z-index: 20;\n  -webkit-backdrop-filter: blur(10px);\n  backdrop-filter: blur(10px);\n  color: var(--ink);\n}\n.detail-dialog {\n  width: min(880px, 100%);\n  max-height: calc(100dvh - 48px);\n  display: flex;\n  flex-direction: column;\n  background: var(--surface-solid);\n  border: 1px solid var(--line);\n  border-radius: 22px;\n  overflow: hidden;\n  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--rim-top);\n}\n.detail-dialog > header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 16px 22px;\n  background: var(--sidebar-bg);\n  -webkit-backdrop-filter: var(--blur);\n  backdrop-filter: var(--blur);\n  border-bottom: 1px solid var(--line);\n  gap: 16px;\n}\n.detail-dialog > header h2 {\n  font-family: var(--font-display);\n  font-size: 16.5px;\n  font-weight: 650;\n  letter-spacing: -0.02em;\n  overflow-wrap: anywhere;\n}\n.detail-dialog > header button {\n  border: 0;\n  background: var(--well);\n  color: var(--secondary);\n  border-radius: 999px;\n  width: 30px;\n  height: 30px;\n  display: grid;\n  place-items: center;\n  flex: none;\n}\n.detail-dialog > header button:hover { background: var(--line-2); color: var(--ink); }\n\n.detail-body { padding: 22px 26px; overflow: auto; min-height: 160px; }\n.detail-body h2 { font-size: 18px; margin: 18px 0 10px; }\n.detail-body h3 { font-size: 14px; margin: 20px 0 10px; }\n.detail-meta {\n  display: flex;\n  gap: 12px;\n  align-items: center;\n  flex-wrap: wrap;\n  font-size: 12px;\n  color: var(--secondary);\n  margin-bottom: 16px;\n}\n.detail-meta > .icon { width: 13px; height: 13px; }\n.rich { font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; overflow: auto; color: var(--ink); }\n.rich img { max-width: 100%; height: auto; border-radius: 10px; }\n.rich table { border-collapse: collapse; max-width: 100%; }\n.rich td, .rich th { border: 1px solid var(--line); padding: 8px 10px; }\n.rich p { margin: 6px 0 12px; }\n.rich a { text-decoration: underline; text-underline-offset: 2px; color: var(--info); }\n.rich pre { background: var(--well); padding: 12px 14px; border-radius: 10px; overflow: auto; }\n\n.attachment {\n  display: flex;\n  justify-content: space-between;\n  gap: 14px;\n  border: 1px solid var(--line);\n  background: var(--surface-soft);\n  border-radius: 13px;\n  padding: 12px 14px;\n  margin: 8px 0;\n  font-size: 13px;\n  overflow-wrap: anywhere;\n}\n.attachment:hover { border-color: var(--line-2); background: var(--surface-solid); }\n.attachment small { font-size: 11px; color: var(--secondary); white-space: nowrap; }\n.attachment > span, .attachment > small { display: flex; gap: 7px; align-items: center; }\n.attachment > span > .icon { width: 17px; height: 17px; color: var(--info); }\n.attachment > small > .icon { width: 13px; height: 13px; }\n\n.editor-form {\n  border-top: 1px solid var(--line);\n  padding-top: 14px;\n  margin-top: 22px;\n  display: grid;\n  gap: 14px;\n}\n.editor-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--secondary); }\n.editor-form textarea { resize: vertical; min-height: 100px; width: 100%; line-height: 1.7; font-size: 13px; }\n.editor-form p { font-size: 11.5px; color: var(--secondary); }\n.editor-form input:not([type=file]) { width: 100%; }\n.editor-toolbar { display: flex; gap: 5px; }\n.rich-editor {\n  min-height: 160px;\n  border: 1px solid var(--line);\n  padding: 12px;\n  border-radius: 12px;\n  background: var(--surface-soft);\n  outline-color: var(--line-2);\n}\n\n.form-actions, .forum-tools, .pager, .members {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n  flex-wrap: wrap;\n}\n.detail-body button,\n.button-link {\n  border: 1px solid var(--line);\n  background: var(--surface);\n  color: var(--ink);\n  border-radius: 10px;\n  padding: 7px 14px;\n  font-size: 12.5px;\n  font-weight: 550;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n.detail-body button:hover,\n.button-link:hover { background: var(--well); border-color: var(--line-2); }\n.primary, .detail-body button.primary {\n  background: var(--action);\n  color: var(--on-action);\n  border-color: var(--action);\n}\n.primary:hover, .detail-body button.primary:hover {\n  background: var(--action-hover);\n  border-color: var(--action-hover);\n}\n.danger, .detail-body button.danger {\n  background: var(--danger-soft);\n  color: var(--danger);\n  border-color: var(--danger-border);\n}\n\n.notice-note { background: var(--well); color: var(--secondary); padding: 13px 15px; border-radius: 12px; font-size: 12.5px; margin: 14px 0; }\n.grade { font-family: var(--font-display); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }\n.file-preview { height: 65vh; width: 100%; border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; }\n.forum-tools { margin-bottom: 16px; }\n.thread-row { display: grid; width: 100%; text-align: left; gap: 5px; margin-bottom: 6px; }\n.thread-row small { color: var(--secondary); }\n.pager { justify-content: space-between; margin-top: 14px; font-size: 12px; }\n.post { border-top: 1px solid var(--line); padding: 16px 0; }\n.nested { margin-left: 20px; padding-left: 16px; border-left: 2px solid var(--line); }\n#write-status { font-size: 12px; white-space: pre-wrap; color: var(--danger); }\n\n/* \u2500\u2500 States, Feedback & Icons \u2500\u2500 */\n.loading, .empty { padding: 36px 20px; text-align: center; color: var(--secondary); font-size: 13px; }\n.empty { border: 1px dashed var(--line-2); border-radius: 14px; background: var(--surface-soft); padding: 24px 16px; }\n.empty strong { font-size: 13.5px; color: var(--secondary); font-weight: 600; }\n.empty p { margin: 8px 0 18px; }\n.action {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--action);\n  color: var(--on-action);\n  border-radius: 10px;\n  padding: 9px 16px;\n  font-size: 12.5px;\n  font-weight: 600;\n}\n.spinner {\n  display: inline-block;\n  width: 14px;\n  height: 14px;\n  border: 2px solid var(--line-2);\n  border-top-color: var(--ink);\n  border-radius: 50%;\n  animation: spin 0.75s linear infinite;\n  vertical-align: -2px;\n  margin-right: 8px;\n}\n@keyframes spin { to { transform: rotate(360deg); } }\n.warning {\n  padding: 10px 13px;\n  border: 1px solid var(--warn-border);\n  background: var(--warn-soft);\n  color: var(--warn);\n  border-radius: 12px;\n  margin-bottom: 10px;\n  font-size: 12px;\n}\n.toast {\n  position: fixed;\n  bottom: 24px;\n  left: 50%;\n  transform: translateX(-50%);\n  padding: 10px 18px;\n  border-radius: 999px;\n  background: var(--action);\n  color: var(--on-action);\n  z-index: 50;\n  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);\n  font-size: 12.5px;\n  font-weight: 550;\n}\n\n.icon { display: inline-block; width: 17px; height: 17px; flex: none; vertical-align: -3px; pointer-events: none; }\n.original .icon, .button-link .icon { width: 13px; height: 13px; }\n.pin .icon { width: 16px; height: 16px; }\n.pin.is-pinned { color: var(--warn); }\n.pin.is-pinned .icon { fill: currentColor; }\n\n/* \u2500\u2500 Responsive Breakpoints \u2500\u2500 */\n@media (max-width: 1120px) {\n  .overview-columns { grid-template-columns: 1fr; }\n  .overview-columns > .panel:first-child { grid-row: auto; }\n  .sidebar { width: 212px; }\n  .top { padding: 10px 20px 6px; }\n  .content { padding: 12px 20px 56px; }\n}\n\n@media (max-width: 800px) {\n  .sidebar {\n    width: 64px;\n    margin: 0;\n    border-radius: 0;\n    border: 0;\n    border-right: 1px solid var(--line);\n    box-shadow: none;\n    padding: 16px 8px;\n  }\n  .brand { justify-content: center; padding: 0 0 18px; gap: 0; }\n  .brand-logo { font-size: 14px; }\n  .brand > div, .nav-label, .nav-text, .nav-count, .sidebar-bottom { display: none; }\n  .nav-item { font-size: 0; justify-content: center; padding: 0; height: 40px; }\n  .metrics { gap: 8px; }\n  .metric { padding: 12px; border-radius: 14px; column-gap: 8px; }\n  .metric b { font-size: 24px; }\n  .metric .metric-label .icon { width: 15px; height: 15px; padding: 6px; }\n  .course-grid { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); }\n}\n\n@media (max-width: 520px) {\n  .sidebar { width: 52px; padding: 14px 6px; }\n  .brand-logo { font-size: 12px; }\n  .top { height: 54px; padding: 8px 12px 4px; }\n  .breadcrumb { display: none; }\n  .top-actions { width: 100%; justify-content: space-between; }\n  .top-actions select { flex: 1; min-width: 0; max-width: none; }\n  .content { padding: 12px 12px 48px; }\n  .page-head { margin-bottom: 14px; }\n  h1 { font-size: 22px; }\n  .metrics { grid-template-columns: 1fr; gap: 8px; }\n  .metric { padding: 12px 14px; }\n  .toolbar #resource-course { width: 100%; max-width: none; }\n  .course-grid { grid-template-columns: 1fr; }\n  .row { padding: 12px 10px; gap: 9px; }\n  .row-icon { width: 30px; height: 30px; }\n  .badge { font-size: 10px; }\n  .detail-mask { padding: 0; }\n  .detail-dialog { height: 100dvh; max-height: 100dvh; border-radius: 0; width: 100%; }\n  .detail-dialog > header { padding: 14px 16px; }\n  .detail-body { padding: 16px; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n';
 
   // src/content.ts
   var fresh = () => ({ state: "loading", rows: [], failed: [] });
@@ -5496,16 +5786,16 @@
     style.textContent = nativeFrameCss();
     document.documentElement.append(style);
   } else if (params.get("ntl") === "original") {
-    const a = document.createElement("a");
-    a.href = "/f/wlxt/index/course/student/";
-    a.textContent = "\u8FD4\u56DE NextTHULearn";
-    a.style.cssText = "position:fixed;bottom:20px;right:20px;z-index:2147483647;background:#212120;color:#fff;border-radius:10px;padding:10px 16px;text-decoration:none;font:600 13px sans-serif";
-    document.documentElement.append(a);
+    const a2 = document.createElement("a");
+    a2.href = "/f/wlxt/index/course/student/";
+    a2.textContent = "\u8FD4\u56DE NextTHULearn";
+    a2.style.cssText = "position:fixed;bottom:20px;right:20px;z-index:2147483647;background:#212120;color:#fff;border-radius:10px;padding:10px 16px;text-decoration:none;font:600 13px sans-serif";
+    document.documentElement.append(a2);
   } else if (/^\/f\/(wlxt|xt)\//.test(location.pathname)) void start();
   async function start() {
     if (document.getElementById("nextthulearn-root")) return;
     const identity = document.querySelector("#filtericon2")?.textContent?.trim() || "local";
-    const scope = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity)))).map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 24);
+    const scope = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity)))).map((x2) => x2.toString(16).padStart(2, "0")).join("").slice(0, 24);
     const prefKey = "nextthulearn:preferences:" + scope;
     try {
       const saved = JSON.parse(localStorage.getItem(prefKey) || "{}");
@@ -5531,8 +5821,8 @@
       document.body.append(host);
     } else document.documentElement.append(host);
     const root = host.attachShadow({ mode: "open" });
-    root.innerHTML = `<style>${style_default}${brandCss}</style><div class="app"><aside class="sidebar"><div class="brand">${brandLogo}<div><strong>NextTHULearn</strong><small>\u7F51\u7EDC\u5B66\u5802 \xB7 \u5B66\u4E60\u5DE5\u4F5C\u53F0</small></div></div><div class="nav-label">\u5B66\u4E60</div><nav class="nav">${["dashboard", "courses", "homework", "notices", "files"].map((v, i) => `<button class="nav-item" data-view="${v}" aria-label="${labels[v]}"><span class="nav-icon">${icon(["Today", "Learn", "Pen", "Bell", "File"][i])}</span><span class="nav-text">${labels[v]}</span><span class="nav-count" id="count-${v}"></span></button>`).join("")}</nav><div class="sidebar-bottom"><button data-action="school-services">${icon("Learn")}\u5B66\u5802\u670D\u52A1</button><button data-action="toggle-theme" id="theme">${icon("Sun")}<span>\u5207\u6362\u5916\u89C2</span></button><a href="${esc(originalUrl(location.href))}">${icon("External")}\u539F\u7248\u7F51\u7AD9</a><small>OneTHU \xB7 NextTHULearn 0.3.0</small></div></aside><main class="main"><header class="top"><div class="breadcrumb">\u5B66\u4E60 <span>/</span><b id="crumb">\u5B66\u4E60\u9996\u9875</b></div><div class="top-actions"><select id="semester" aria-label="\u9009\u62E9\u5B66\u671F" disabled><option>\u8BFB\u53D6\u5B66\u671F\u2026</option></select><button id="refresh" class="icon-btn" aria-label="\u5237\u65B0" title="\u5237\u65B0">${icon("Refresh")}</button><a class="original" href="${esc(originalUrl(location.href))}">\u539F\u7248\u7F51\u7AD9 ${icon("External")}</a></div></header><div class="content"><div id="body">${loading("\u6B63\u5728\u8FDE\u63A5\u7F51\u7EDC\u5B66\u5802\u2026")}</div></div></main></div><div class="detail-mask" id="detail-mask" hidden><section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title"><header><h2 id="detail-title"></h2><button data-action="close-detail" aria-label="\u5173\u95ED\u8BE6\u60C5">${icon("X")}</button></header><div class="detail-body" id="detail-body"></div></section></div><div class="toast" id="toast" role="status" hidden></div>`;
-    const $ = (s) => root.querySelector(s);
+    root.innerHTML = `<style>${style_default}${brandCss}</style><div class="app"><aside class="sidebar"><div class="brand">${brandLogo}<div><strong>NextTHULearn</strong><small>\u7F51\u7EDC\u5B66\u5802 \xB7 \u5B66\u4E60\u5DE5\u4F5C\u53F0</small></div></div><div class="nav-label">\u5B66\u4E60</div><nav class="nav">${["dashboard", "courses", "homework", "notices", "files"].map((v2, i2) => `<button class="nav-item" data-view="${v2}" aria-label="${labels[v2]}"><span class="nav-icon">${icon(["Today", "Learn", "Pen", "Bell", "File"][i2])}</span><span class="nav-text">${labels[v2]}</span><span class="nav-count" id="count-${v2}"></span></button>`).join("")}</nav><div class="sidebar-bottom"><button data-action="school-services">${icon("Learn")}\u5B66\u5802\u670D\u52A1</button><button data-action="toggle-theme" id="theme">${icon("Sun")}<span>\u5207\u6362\u5916\u89C2</span></button><a href="${esc(originalUrl(location.href))}">${icon("External")}\u539F\u7248\u7F51\u7AD9</a><small>OneTHU \xB7 NextTHULearn 0.3.0</small></div></aside><main class="main"><header class="top"><div class="breadcrumb">\u5B66\u4E60 <span>/</span><b id="crumb">\u5B66\u4E60\u9996\u9875</b></div><div class="top-actions"><select id="semester" aria-label="\u9009\u62E9\u5B66\u671F" disabled><option>\u8BFB\u53D6\u5B66\u671F\u2026</option></select><button id="refresh" class="icon-btn" aria-label="\u5237\u65B0" title="\u5237\u65B0">${icon("Refresh")}</button><a class="original" href="${esc(originalUrl(location.href))}">\u539F\u7248\u7F51\u7AD9 ${icon("External")}</a></div></header><div class="content"><div id="body">${loading("\u6B63\u5728\u8FDE\u63A5\u7F51\u7EDC\u5B66\u5802\u2026")}</div></div></main></div><div class="detail-mask" id="detail-mask" hidden><section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title"><header><h2 id="detail-title"></h2><button data-action="close-detail" aria-label="\u5173\u95ED\u8BE6\u60C5">${icon("X")}</button></header><div class="detail-body" id="detail-body"></div></section></div><div class="toast" id="toast" role="status" hidden></div>`;
+    const $ = (s2) => root.querySelector(s2);
     const body = $("#body");
     const app = $(".app");
     let detailToken = 0, focusBefore = null;
@@ -5545,8 +5835,8 @@
     let expiredLoading = false;
     const savedTheme = localStorage.getItem("nextthulearn:theme");
     if (savedTheme === "dark") host.dataset.theme = "dark";
-    function toast(t) {
-      $("#toast").textContent = t;
+    function toast(t2) {
+      $("#toast").textContent = t2;
       $("#toast").hidden = false;
       setTimeout(() => {
         $("#toast").hidden = true;
@@ -5570,7 +5860,7 @@
       const [courses2, notices] = await Promise.allSettled([client.getCourseList(state.semester), client.getNotificationList(cid)]);
       if (gen !== state.generation) return;
       if (courses2.status === "fulfilled") state.courses = courses2.value;
-      if (notices.status === "fulfilled") state.notices.rows = [...state.notices.rows.filter((n) => n.courseId !== cid), ...notices.value];
+      if (notices.status === "fulfilled") state.notices.rows = [...state.notices.rows.filter((n2) => n2.courseId !== cid), ...notices.value];
       render();
     }, toast });
     function close() {
@@ -5620,6 +5910,7 @@
     const name = (id) => state.courses.find((c) => c.id === id)?.name || "\u8BFE\u7A0B";
     const course = () => state.courses.find((c) => c.id === state.cid);
     function route(view, cid = "", filter = "all") {
+      if (view !== "files" || cid !== state.cid) selectedFiles.clear();
       state.view = view;
       state.cid = cid;
       state.resourceCid = "";
@@ -5635,12 +5926,12 @@
     }
     function initialRoute() {
       const hash = new URLSearchParams(location.hash.slice(1));
-      const v = hash.get("view");
-      if (v && v in labels) {
-        state.view = v;
+      const v2 = hash.get("view");
+      if (v2 && v2 in labels) {
+        state.view = v2;
         state.cid = hash.get("course") || "";
         state.filter = hash.get("filter") || "all";
-        if (v === "native") {
+        if (v2 === "native") {
           try {
             state.native = directUrl(hash.get("native") || "/f/wlxt/index/course/student/");
           } catch {
@@ -5661,69 +5952,136 @@
       }
     }
     const heading = (title, desc, extra = "") => `<div class="page-head"><div><div class="eyebrow">OneTHU \xB7 \u5B66\u4E60</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>${extra}</div>`;
-    const count = (d) => d.state === "loading" ? "\u2026" : `${d.rows.length}${d.failed.length ? "+" : ""}`;
-    const status = (d) => d.failed.length ? error(`${d.failed.length} \u95E8\u8BFE\u7A0B\u8BFB\u53D6\u5931\u8D25\uFF0C\u5DF2\u663E\u793A\u6210\u529F\u8BFB\u53D6\u7684\u5185\u5BB9\u3002\u8BF7\u5237\u65B0\u91CD\u8BD5\u3002`) : d.state === "loading" ? loading() : "";
-    const byCid = (rows) => rows.filter((x) => !(state.cid || state.resourceCid) || x.courseId === (state.cid || state.resourceCid));
-    const matches = (...x) => !state.query || x.some((s) => String(s ?? "").toLowerCase().includes(state.query.toLowerCase()));
-    const time = (x) => parseLearnTime(x)?.getTime() ?? Infinity;
-    const pending = (h) => !h.submitted && !state.ignored.has(h.id);
-    const overdue = (h) => pending(h) && time(h.deadline) < Date.now();
+    const count = (d2) => d2.state === "loading" ? "\u2026" : `${d2.rows.length}${d2.failed.length ? "+" : ""}`;
+    const status = (d2) => d2.failed.length ? error(`${d2.failed.length} \u95E8\u8BFE\u7A0B\u8BFB\u53D6\u5931\u8D25\uFF0C\u5DF2\u663E\u793A\u6210\u529F\u8BFB\u53D6\u7684\u5185\u5BB9\u3002\u8BF7\u5237\u65B0\u91CD\u8BD5\u3002`) : d2.state === "loading" ? loading() : "";
+    const byCid = (rows) => rows.filter((x2) => !(state.cid || state.resourceCid) || x2.courseId === (state.cid || state.resourceCid));
+    const matches = (...x2) => !state.query || x2.some((s2) => String(s2 ?? "").toLowerCase().includes(state.query.toLowerCase()));
+    const time = (x2) => parseLearnTime(x2)?.getTime() ?? Infinity;
+    const pending = (h2) => !h2.submitted && !state.ignored.has(h2.id);
+    const overdue = (h2) => pending(h2) && time(h2.deadline) < Date.now();
     const currentRows = () => byCid(state.homework.rows);
+    const selectedFiles = /* @__PURE__ */ new Set();
+    let visibleFiles = [];
+    let fileBatch = null;
+    function fileRows(filter = state.filter) {
+      return byCid(state.files.rows).filter((f2) => matches(f2.title, f2.description, name(f2.courseId))).filter((f2) => filter === "pdf" ? /^pdf$/i.test(f2.fileType || "") : filter === "slides" ? /^pptx?$/i.test(f2.fileType || "") : true);
+    }
+    function selectableFile(file, index) {
+      const label = esc(`\u9009\u62E9 ${file.title}\uFF08${name(file.courseId)}\uFF09`);
+      return `<div class="file-item"><label><input type="checkbox" data-file-index="${index}" aria-label="${label}" ${selectedFiles.has(file) ? "checked" : ""}></label>${fileRow(file)}</div>`;
+    }
+    function selectionBar() {
+      if (!visibleFiles.length && !selectedFiles.size) return "";
+      return `<div class="file-selection">
+      <label><input type="checkbox" id="select-visible" ${visibleFiles.length ? "" : "disabled"}>\u5168\u9009\u5F53\u524D\u5217\u8868</label>
+      <span id="selection-summary" role="status"></span>
+      <button data-action="clear-selection" hidden>\u6E05\u7A7A\u9009\u62E9</button>
+    </div>`;
+    }
+    function syncSelection(updateButton = true) {
+      const all = $("#select-visible");
+      if (!all) return;
+      const count2 = visibleFiles.filter((file) => selectedFiles.has(file)).length;
+      const hidden = selectedFiles.size - count2;
+      all.checked = count2 > 0 && count2 === visibleFiles.length;
+      all.indeterminate = count2 > 0 && count2 < visibleFiles.length;
+      $("#selection-summary").textContent = selectedFiles.size ? `\u5DF2\u9009 ${selectedFiles.size} \u4E2A` + (hidden ? `\uFF08\u542B\u9690\u85CF\u7684 ${hidden} \u4E2A\uFF09` : "") : "";
+      $('[data-action="clear-selection"]').hidden = !selectedFiles.size;
+      if (updateButton && !fileBatch) $(".zip-action").outerHTML = zipButton();
+    }
+    function zipButton() {
+      if (fileBatch) {
+        return `<button class="button-link zip-action" data-action="cancel-zip"><span>\u6253\u5305\u4E2D ${fileBatch.current}/${fileBatch.total}</span> \xB7 \u53D6\u6D88</button>`;
+      }
+      const total = selectedFiles.size || visibleFiles.length;
+      const label = selectedFiles.size ? "\u4E0B\u8F7D\u6240\u9009" : state.query || state.filter !== "all" ? "\u4E0B\u8F7D\u7B5B\u9009\u7ED3\u679C" : "\u4E0B\u8F7D\u5168\u90E8";
+      return `<button class="button-link primary zip-action" data-action="download-zip" title="${label}\uFF0C\u6253\u5305\u4E3A ZIP" ${total ? "" : "disabled"}>${icon("Download")}${label}\uFF08${total}\uFF09</button>`;
+    }
+    async function exportFiles() {
+      if (fileBatch) return;
+      const files = selectedFiles.size ? [...selectedFiles] : visibleFiles;
+      if (!files.length) return;
+      const cid = selectedFiles.size ? files.every((f2) => f2.courseId === files[0].courseId) ? files[0].courseId : "" : state.cid || state.resourceCid;
+      const courseNames = new Map(state.courses.map((c) => [c.id, c.name]));
+      const title = (cid ? name(cid) : state.semester) + "-\u8BFE\u7A0B\u6587\u4EF6";
+      const controller = new AbortController();
+      fileBatch = { controller, current: 0, total: files.length };
+      $(".zip-action").outerHTML = zipButton();
+      try {
+        const { count: count2, failed } = await downloadCourseZip(files, {
+          title,
+          signal: controller.signal,
+          folderFor: cid ? null : (id) => courseNames.get(id) || "\u8BFE\u7A0B",
+          progress(index) {
+            fileBatch.current = index;
+            const status2 = $(".zip-action span");
+            if (status2) status2.textContent = `\u6253\u5305\u4E2D ${index}/${files.length}`;
+          }
+        });
+        if (controller.signal.aborted) toast("\u5DF2\u53D6\u6D88\u6253\u5305");
+        else if (!count2) toast("\u672A\u80FD\u4E0B\u8F7D\u6587\u4EF6\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u548C\u767B\u5F55\u72B6\u6001\u540E\u91CD\u8BD5");
+        else if (failed) toast(`\u5DF2\u6253\u5305 ${count2} \u4E2A\u6587\u4EF6\uFF0C${failed} \u4E2A\u5931\u8D25\uFF0C\u8BE6\u89C1\u538B\u7F29\u5305\u5185\u7684\u6E05\u5355`);
+        else toast(`\u5DF2\u6253\u5305 ${count2} \u4E2A\u6587\u4EF6\uFF0C\u5DF2\u53D1\u8D77\u4E0B\u8F7D`);
+      } catch {
+        toast(controller.signal.aborted ? "\u5DF2\u53D6\u6D88\u6253\u5305" : "\u6253\u5305\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u6216\u5206\u6279\u4E0B\u8F7D");
+      } finally {
+        fileBatch = null;
+        const button = $(".zip-action");
+        if (button) button.outerHTML = zipButton();
+      }
+    }
     function filterCount(key) {
       if (state.view === "homework") {
         if (state.homework.state === "loading") return "\u2026";
-        const all = byCid(state.homework.rows).filter((h) => matches(h.title, name(h.courseId)));
-        const live = all.filter((h) => !state.ignored.has(h.id));
-        const sets = { all: live, pending: live.filter(pending), new: live.filter((h) => pending(h) && !overdue(h)), overdue: live.filter(overdue), submitted: live.filter((h) => h.submitted && !h.graded), graded: live.filter((h) => h.graded), ignored: all.filter((h) => state.ignored.has(h.id)) };
+        const all = byCid(state.homework.rows).filter((h2) => matches(h2.title, name(h2.courseId)));
+        const live = all.filter((h2) => !state.ignored.has(h2.id));
+        const sets = { all: live, pending: live.filter(pending), new: live.filter((h2) => pending(h2) && !overdue(h2)), overdue: live.filter(overdue), submitted: live.filter((h2) => h2.submitted && !h2.graded), graded: live.filter((h2) => h2.graded), ignored: all.filter((h2) => state.ignored.has(h2.id)) };
         return String(sets[key]?.length ?? 0);
       }
       if (state.view === "notices") {
-        const d = key === "expired" ? state.expiredNotices : state.notices;
-        if (d.state === "loading") return "\u2026";
-        return String(byCid(d.rows).filter((n) => matches(n.title, name(n.courseId))).filter((n) => key === "unread" ? !n.hasRead : key === "important" ? n.important : true).length);
+        const d2 = key === "expired" ? state.expiredNotices : state.notices;
+        if (d2.state === "loading") return "\u2026";
+        return String(byCid(d2.rows).filter((n2) => matches(n2.title, name(n2.courseId))).filter((n2) => key === "unread" ? !n2.hasRead : key === "important" ? n2.important : true).length);
       }
-      if (state.view === "files") {
-        if (state.files.state === "loading") return "\u2026";
-        return String(byCid(state.files.rows).filter((f) => matches(f.title, f.description, name(f.courseId))).filter((f) => key === "pdf" ? f.fileType?.toLowerCase() === "pdf" : key === "slides" ? /^(ppt|pptx)$/i.test(f.fileType || "") : true).length);
-      }
+      if (state.view === "files") return state.files.state === "loading" ? "\u2026" : String(fileRows(key).length);
       return "";
     }
     function toolbar(ph, filters = []) {
-      return `<div class="toolbar"><div class="search"><span>${icon("Search")}</span><input id="search" aria-label="${ph}" placeholder="${ph}" value="${esc(state.query)}"></div>${!state.cid && ["homework", "notices", "files"].includes(state.view) ? `<select id="resource-course" aria-label="\u7B5B\u9009\u8BFE\u7A0B"><option value="">\u5168\u90E8\u8BFE\u7A0B</option>${state.courses.map((c) => `<option value="${esc(c.id)}" ${c.id === state.resourceCid ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>` : ""}${filters.length ? `<div class="segments">${filters.map(([k, v]) => `<button data-filter="${k}" class="${state.filter === k ? "selected" : ""}">${v}<span class="filter-count">${filterCount(k)}</span></button>`).join("")}</div>` : ""}</div>`;
+      return `<div class="toolbar"><div class="search"><span>${icon("Search")}</span><input id="search" aria-label="${ph}" placeholder="${ph}" value="${esc(state.query)}"></div>${!state.cid && ["homework", "notices", "files"].includes(state.view) ? `<select id="resource-course" aria-label="\u7B5B\u9009\u8BFE\u7A0B"><option value="">\u5168\u90E8\u8BFE\u7A0B</option>${state.courses.map((c) => `<option value="${esc(c.id)}" ${c.id === state.resourceCid ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>` : ""}${filters.length ? `<div class="segments">${filters.map(([k, v2]) => `<button data-filter="${k}" class="${state.filter === k ? "selected" : ""}">${v2}<span class="filter-count">${filterCount(k)}</span></button>`).join("")}</div>` : ""}</div>`;
     }
     function courseTabs() {
       if (!state.cid) return "";
-      return `<div class="course-heading">${btn("all-courses", icon("Chevron") + " \u5168\u90E8\u8BFE\u7A0B", 'class="back"')}<h2>${esc(name(state.cid))}</h2><p>${esc(course()?.teacherName || "")} \xB7 ${esc(course()?.timeAndLocation.join("\uFF1B") || "")}</p></div><div class="course-tabs">${["overview", "homework", "notices", "files", "forum", "groups", "info", "questions", "questionnaires", "mail", "online", "favorites", "notes"].map((k, i) => `<button data-course-tab="${k}" class="${k === "overview" && state.view === "courses" || k === state.view ? "selected" : ""}">${icon(["Today", "Pen", "Bell", "File", "More", "User", "Info", "HelpCircle", "Book", "Mail", "Camera", "Star", "Pen"][i])}${["\u6982\u89C8", "\u4F5C\u4E1A", "\u901A\u77E5", "\u6587\u4EF6", "\u8BA8\u8BBA", "\u5206\u7EC4", "\u8BFE\u7A0B\u4FE1\u606F", "\u7B54\u7591", "\u95EE\u5377", "\u90AE\u4EF6", "\u5728\u7EBF\u8BFE\u5802", "\u6536\u85CF", "\u5907\u6CE8"][i]}</button>`).join("")}</div>`;
+      return `<div class="course-heading">${btn("all-courses", icon("Chevron") + " \u5168\u90E8\u8BFE\u7A0B", 'class="back"')}<h2>${esc(name(state.cid))}</h2><p>${esc(course()?.teacherName || "")} \xB7 ${esc(course()?.timeAndLocation.join("\uFF1B") || "")}</p></div><div class="course-tabs">${["overview", "homework", "notices", "files", "forum", "groups", "info", "questions", "questionnaires", "mail", "online", "favorites", "notes"].map((k, i2) => `<button data-course-tab="${k}" class="${k === "overview" && state.view === "courses" || k === state.view ? "selected" : ""}">${icon(["Today", "Pen", "Bell", "File", "More", "User", "Info", "HelpCircle", "Book", "Mail", "Camera", "Star", "Pen"][i2])}${["\u6982\u89C8", "\u4F5C\u4E1A", "\u901A\u77E5", "\u6587\u4EF6", "\u8BA8\u8BBA", "\u5206\u7EC4", "\u8BFE\u7A0B\u4FE1\u606F", "\u7B54\u7591", "\u95EE\u5377", "\u90AE\u4EF6", "\u5728\u7EBF\u8BFE\u5802", "\u6536\u85CF", "\u5907\u6CE8"][i2]}</button>`).join("")}</div>`;
     }
-    function homeworkRow(h, compact = false) {
-      const deadline = deadlineInfo(h.deadline, h.submitted);
-      const tone = h.graded ? "done" : h.submitted ? "submitted" : deadline.tone;
-      return `<button class="row ${compact ? "compact" : ""} task-${tone}" data-open="homework" data-id="${esc(h.id)}"><span class="row-icon ${tone}">${icon(h.graded ? "Check" : h.submitted ? "Upload" : "Pen")}</span><span class="row-main"><strong>${esc(h.title)}</strong><span>${esc(name(h.courseId))}</span><small class="deadline ${deadline.tone}">${icon("Clock")}<span>${esc(h.deadline || "\u622A\u6B62\u65F6\u95F4\u672A\u63D0\u4F9B")}</span>${!h.submitted && deadline.label ? `<b>${esc(deadline.label)}</b>` : ""}</small></span><span class="badge ${tone}">${h.graded ? "\u5DF2\u6279\u6539" + (h.grade !== void 0 && h.grade !== "" ? " \xB7 " + esc(h.grade) : "") : h.submitted ? "\u5DF2\u63D0\u4EA4" : deadline.tone === "urgent" ? "\u5DF2\u903E\u671F" : "\u672A\u63D0\u4EA4"}</span></button>`;
+    function homeworkRow(h2, compact = false) {
+      const deadline = deadlineInfo(h2.deadline, h2.submitted);
+      const tone = h2.graded ? "done" : h2.submitted ? "submitted" : deadline.tone;
+      return `<button class="row ${compact ? "compact" : ""} task-${tone}" data-open="homework" data-id="${esc(h2.id)}"><span class="row-icon ${tone}">${icon(h2.graded ? "Check" : h2.submitted ? "Upload" : "Pen")}</span><span class="row-main"><strong>${esc(h2.title)}</strong><span>${esc(name(h2.courseId))}</span><small class="deadline ${deadline.tone}">${icon("Clock")}<span>${esc(h2.deadline || "\u622A\u6B62\u65F6\u95F4\u672A\u63D0\u4F9B")}</span>${!h2.submitted && deadline.label ? `<b>${esc(deadline.label)}</b>` : ""}</small></span><span class="badge ${tone}">${h2.graded ? "\u5DF2\u6279\u6539" + (h2.grade !== void 0 && h2.grade !== "" ? " \xB7 " + esc(h2.grade) : "") : h2.submitted ? "\u5DF2\u63D0\u4EA4" : deadline.tone === "urgent" ? "\u5DF2\u903E\u671F" : "\u672A\u63D0\u4EA4"}</span></button>`;
     }
-    function noticeRow(n, compact = false) {
-      return `<button class="row ${compact ? "compact" : ""}" data-open="notices" data-id="${esc(n.id)}"><span class="row-icon ${!n.hasRead ? "submitted" : ""}">${icon("Bell")}</span><span class="row-main"><strong>${esc(n.title)}</strong><span>${esc(name(n.courseId))} \xB7 ${esc(n.publishTime)}</span></span>${n.important ? '<span class="badge warning">\u91CD\u8981</span>' : !n.hasRead ? '<span class="badge submitted">\u672A\u8BFB</span>' : ""}</button>`;
+    function noticeRow(n2, compact = false) {
+      return `<button class="row ${compact ? "compact" : ""}" data-open="notices" data-id="${esc(n2.id)}"><span class="row-icon ${!n2.hasRead ? "submitted" : ""}">${icon("Bell")}</span><span class="row-main"><strong>${esc(n2.title)}</strong><span>${esc(name(n2.courseId))} \xB7 ${esc(n2.publishTime)}</span></span>${n2.important ? '<span class="badge warning">\u91CD\u8981</span>' : !n2.hasRead ? '<span class="badge submitted">\u672A\u8BFB</span>' : ""}</button>`;
     }
-    function fileRow(f, compact = false) {
-      return `<button class="row ${compact ? "compact" : ""}" data-open="files" data-id="${esc(f.id)}" data-cid="${esc(f.courseId)}"><span class="row-icon file-type">${icon("File")}</span><span class="row-main"><strong>${esc(f.title)}</strong><span>${esc(name(f.courseId))} \xB7 ${esc(f.uploadTime)}</span></span><span class="badge">${esc(f.fileType || "\u6587\u4EF6")}</span></button>`;
+    function fileRow(f2, compact = false) {
+      return `<button class="row ${compact ? "compact" : ""}" data-open="files" data-id="${esc(f2.id)}" data-cid="${esc(f2.courseId)}"><span class="row-icon file-type">${icon("File")}</span><span class="row-main"><strong>${esc(f2.title)}</strong><span>${esc(name(f2.courseId))} \xB7 ${esc(f2.uploadTime)}</span></span><span class="badge">${esc(f2.fileType || "\u6587\u4EF6")}</span></button>`;
     }
-    function metric(v, label, value, sub) {
+    function metric(v2, label, value, sub) {
       const positive = Number.parseInt(value) > 0;
-      return `<button class="metric metric-${v} ${positive ? "has-count" : ""}" data-section="${v}" data-summary-filter="${v === "notices" ? "unread" : v === "homework" ? "pending" : "all"}"><span class="metric-label">${icon(v === "notices" ? "Bell" : v === "homework" ? "Pen" : "File")}<span class="metric-label-text">${label}</span></span><b>${value}</b><small>${sub} ${icon("Chevron")}</small></button>`;
+      return `<button class="metric metric-${v2} ${positive ? "has-count" : ""}" data-section="${v2}" data-summary-filter="${v2 === "notices" ? "unread" : v2 === "homework" ? "pending" : "all"}"><span class="metric-label">${icon(v2 === "notices" ? "Bell" : v2 === "homework" ? "Pen" : "File")}<span class="metric-label-text">${label}</span></span><b>${value}</b><small>${sub} ${icon("Chevron")}</small></button>`;
     }
     function schoolCount(key) {
       const rows = state.cid ? state.courses.filter((c) => c.id === state.cid) : state.courses;
       const nums = rows.map((c) => c.summary?.[key]);
-      return nums.every((x) => x !== void 0) ? String(nums.reduce((a, b) => a + b, 0)) : "\u2014";
+      return nums.every((x2) => x2 !== void 0) ? String(nums.reduce((a2, b2) => a2 + b2, 0)) : "\u2014";
     }
     function overview() {
-      const hw = byCid(state.homework.rows).filter(pending).sort((a, b) => time(a.deadline) - time(b.deadline));
-      const notices = byCid(state.notices.rows).slice().sort((a, b) => time(b.publishTime) - time(a.publishTime));
-      const files = byCid(state.files.rows).slice().sort((a, b) => time(b.uploadTime) - time(a.uploadTime));
-      return `<div class="metrics">${metric("notices", "\u672A\u6D4F\u89C8\u901A\u77E5", schoolCount("unreadNotices"), "\u67E5\u770B\u672A\u8BFB\u901A\u77E5")}${metric("homework", "\u672A\u63D0\u4EA4\u4F5C\u4E1A", schoolCount("pendingHomework"), "\u67E5\u770B\u672A\u63D0\u4EA4\u4F5C\u4E1A")}${metric("files", "\u672A\u6D4F\u89C8\u6587\u4EF6", schoolCount("unreadFiles"), "\u67E5\u770B\u8BFE\u7A0B\u6587\u4EF6")}</div><div class="overview-columns"><section class="panel"><div class="section-line"><h2>\u5F85\u529E\u4F5C\u4E1A</h2><button data-section="homework">\u5168\u90E8 ${count(state.homework)} ${icon("Chevron")}</button></div>${status(state.homework)}${hw.slice(0, 6).map((h) => homeworkRow(h, true)).join("") || (state.homework.state !== "loading" ? empty("\u6682\u65E0\u5F85\u529E\u4F5C\u4E1A") : "")}</section><section class="panel"><div class="section-line"><h2>\u8BFE\u7A0B\u901A\u77E5</h2><button data-section="notices">\u5168\u90E8 ${count(state.notices)} ${icon("Chevron")}</button></div>${status(state.notices)}${notices.slice(0, 6).map((n) => noticeRow(n, true)).join("") || (state.notices.state !== "loading" ? empty("\u6682\u65E0\u901A\u77E5") : "")}</section><section class="panel"><div class="section-line"><h2>\u6700\u65B0\u6587\u4EF6</h2><button data-section="files">\u5168\u90E8 ${count(state.files)} ${icon("Chevron")}</button></div>${status(state.files)}${files.slice(0, 6).map((f) => fileRow(f, true)).join("") || (state.files.state !== "loading" ? empty("\u6682\u65E0\u6587\u4EF6") : "")}</section></div>`;
+      const hw = byCid(state.homework.rows).filter(pending).sort((a2, b2) => time(a2.deadline) - time(b2.deadline));
+      const notices = byCid(state.notices.rows).slice().sort((a2, b2) => time(b2.publishTime) - time(a2.publishTime));
+      const files = byCid(state.files.rows).slice().sort((a2, b2) => time(b2.uploadTime) - time(a2.uploadTime));
+      return `<div class="metrics">${metric("notices", "\u672A\u6D4F\u89C8\u901A\u77E5", schoolCount("unreadNotices"), "\u67E5\u770B\u672A\u8BFB\u901A\u77E5")}${metric("homework", "\u672A\u63D0\u4EA4\u4F5C\u4E1A", schoolCount("pendingHomework"), "\u67E5\u770B\u672A\u63D0\u4EA4\u4F5C\u4E1A")}${metric("files", "\u672A\u6D4F\u89C8\u6587\u4EF6", schoolCount("unreadFiles"), "\u67E5\u770B\u8BFE\u7A0B\u6587\u4EF6")}</div><div class="overview-columns"><section class="panel"><div class="section-line"><h2>\u5F85\u529E\u4F5C\u4E1A</h2><button data-section="homework">\u5168\u90E8 ${count(state.homework)} ${icon("Chevron")}</button></div>${status(state.homework)}${hw.slice(0, 6).map((h2) => homeworkRow(h2, true)).join("") || (state.homework.state !== "loading" ? empty("\u6682\u65E0\u5F85\u529E\u4F5C\u4E1A") : "")}</section><section class="panel"><div class="section-line"><h2>\u8BFE\u7A0B\u901A\u77E5</h2><button data-section="notices">\u5168\u90E8 ${count(state.notices)} ${icon("Chevron")}</button></div>${status(state.notices)}${notices.slice(0, 6).map((n2) => noticeRow(n2, true)).join("") || (state.notices.state !== "loading" ? empty("\u6682\u65E0\u901A\u77E5") : "")}</section><section class="panel"><div class="section-line"><h2>\u6700\u65B0\u6587\u4EF6</h2><button data-section="files">\u5168\u90E8 ${count(state.files)} ${icon("Chevron")}</button></div>${status(state.files)}${files.slice(0, 6).map((f2) => fileRow(f2, true)).join("") || (state.files.state !== "loading" ? empty("\u6682\u65E0\u6587\u4EF6") : "")}</section></div>`;
     }
     function courses() {
-      const rows = state.courses.filter((c) => matches(c.name, c.englishName, c.teacherName, c.courseNumber)).sort((a, b) => Number(state.pinned.has(b.id)) - Number(state.pinned.has(a.id)));
-      return `<div class="course-grid">${rows.map((c) => `<article class="course-card"><div class="course-top"><span>${esc(c.courseNumber)}\u2013${c.courseIndex}</span><button data-pin="${esc(c.id)}" class="pin ${state.pinned.has(c.id) ? "is-pinned" : ""}" title="${state.pinned.has(c.id) ? "\u53D6\u6D88\u7F6E\u9876" : "\u7F6E\u9876\u8BFE\u7A0B"}">${icon("Star")}</button></div><button class="course-title" data-section="courses" data-cid="${esc(c.id)}">${esc(c.name || c.englishName)} <span>${icon("Chevron")}</span></button><p>${esc(c.teacherName)}</p><p class="schedule-text">${esc(c.timeAndLocation.join("\uFF1B") || "\u672A\u63D0\u4F9B\u4E0A\u8BFE\u65F6\u95F4\u5730\u70B9")}</p><div class="course-stats">${["notices", "homework", "files"].map((v, i) => `<button data-section="${v}" data-cid="${esc(c.id)}"><b class="stat-number" data-tone="${v}" data-positive="${Number(c.summary?.[["unreadNotices", "pendingHomework", "unreadFiles"][i]]) > 0}">${c.summary?.[["unreadNotices", "pendingHomework", "unreadFiles"][i]] ?? "\u2014"}</b><span>${["\u901A\u77E5\u672A\u8BFB", "\u4F5C\u4E1A\u672A\u4EA4", "\u6587\u4EF6\u672A\u8BFB"][i]}</span></button>`).join("")}</div><div class="course-actions"><button data-section="courses" data-cid="${esc(c.id)}">\u8FDB\u5165\u8BFE\u7A0B</button><button data-action="forum" data-cid="${esc(c.id)}">${icon("More")}\u8BA8\u8BBA</button><button data-action="groups" data-cid="${esc(c.id)}">${icon("User")}\u5206\u7EC4</button></div></article>`).join("") || empty("\u6CA1\u6709\u627E\u5230\u8BFE\u7A0B")}</div>`;
+      const rows = state.courses.filter((c) => matches(c.name, c.englishName, c.teacherName, c.courseNumber)).sort((a2, b2) => Number(state.pinned.has(b2.id)) - Number(state.pinned.has(a2.id)));
+      return `<div class="course-grid">${rows.map((c) => `<article class="course-card"><div class="course-top"><span>${esc(c.courseNumber)}\u2013${c.courseIndex}</span><button data-pin="${esc(c.id)}" class="pin ${state.pinned.has(c.id) ? "is-pinned" : ""}" title="${state.pinned.has(c.id) ? "\u53D6\u6D88\u7F6E\u9876" : "\u7F6E\u9876\u8BFE\u7A0B"}">${icon("Star")}</button></div><button class="course-title" data-section="courses" data-cid="${esc(c.id)}">${esc(c.name || c.englishName)} <span>${icon("Chevron")}</span></button><p>${esc(c.teacherName)}</p><p class="schedule-text">${esc(c.timeAndLocation.join("\uFF1B") || "\u672A\u63D0\u4F9B\u4E0A\u8BFE\u65F6\u95F4\u5730\u70B9")}</p><div class="course-stats">${["notices", "homework", "files"].map((v2, i2) => `<button data-section="${v2}" data-cid="${esc(c.id)}"><b class="stat-number" data-tone="${v2}" data-positive="${Number(c.summary?.[["unreadNotices", "pendingHomework", "unreadFiles"][i2]]) > 0}">${c.summary?.[["unreadNotices", "pendingHomework", "unreadFiles"][i2]] ?? "\u2014"}</b><span>${["\u901A\u77E5\u672A\u8BFB", "\u4F5C\u4E1A\u672A\u4EA4", "\u6587\u4EF6\u672A\u8BFB"][i2]}</span></button>`).join("")}</div><div class="course-actions"><button data-section="courses" data-cid="${esc(c.id)}">\u8FDB\u5165\u8BFE\u7A0B</button><button data-action="forum" data-cid="${esc(c.id)}">${icon("More")}\u8BA8\u8BBA</button><button data-action="groups" data-cid="${esc(c.id)}">${icon("User")}\u5206\u7EC4</button></div></article>`).join("") || empty("\u6CA1\u6709\u627E\u5230\u8BFE\u7A0B")}</div>`;
     }
     function render() {
       if (!ready) return;
@@ -5732,9 +6090,9 @@
       $("#count-homework").textContent = state.homework.state === "loading" ? "\u2026" : String(state.homework.rows.filter(pending).length) + (state.homework.failed.length ? "+" : "");
       $("#count-notices").textContent = count(state.notices);
       $("#count-files").textContent = count(state.files);
-      for (const v of ["homework", "notices", "files"]) {
-        const n = $("#count-" + v);
-        n.classList.toggle("has-count", Number.parseInt(n.textContent || "0") > 0);
+      for (const v2 of ["homework", "notices", "files"]) {
+        const n2 = $("#count-" + v2);
+        n2.classList.toggle("has-count", Number.parseInt(n2.textContent || "0") > 0);
       }
       if (state.view === "native" && nativeLoaded) return;
       const prefix = courseTabs();
@@ -5745,17 +6103,17 @@
         html = state.cid ? prefix + overview() : heading("\u5168\u90E8\u8BFE\u7A0B", `${state.semester} \xB7 ${state.courses.length} \u95E8\u8BFE\u7A0B`) + toolbar("\u641C\u7D22\u8BFE\u7A0B\u3001\u6559\u5E08\u6216\u8BFE\u7A0B\u53F7") + courses();
       } else if (state.view === "homework") {
         const data = state.homework;
-        const rows = currentRows().filter((h) => matches(h.title, name(h.courseId))).filter((h) => state.filter === "ignored" ? state.ignored.has(h.id) : !state.ignored.has(h.id)).filter((h) => state.filter === "pending" ? pending(h) : state.filter === "new" ? pending(h) && !overdue(h) : state.filter === "overdue" ? overdue(h) : state.filter === "submitted" ? h.submitted && !h.graded : state.filter === "graded" ? h.graded : true).sort((a, b) => Number(a.submitted) - Number(b.submitted) || Number(a.graded) - Number(b.graded) || time(a.deadline) - time(b.deadline));
-        html = prefix + heading(state.cid ? "\u8BFE\u7A0B\u4F5C\u4E1A" : "\u5168\u90E8\u4F5C\u4E1A", "\u6B63\u6587\u3001\u9644\u4EF6\u3001\u63D0\u4EA4\u548C\u6279\u6539\u7ED3\u679C\u90FD\u5728\u8FD9\u91CC\u3002", btn("export-calendar", icon("Calendar") + "\u5BFC\u51FA\u622A\u6B62\u65E5\u5386", 'class="button-link"')) + toolbar("\u641C\u7D22\u4F5C\u4E1A\u6216\u8BFE\u7A0B", [["all", "\u5168\u90E8"], ["pending", "\u672A\u63D0\u4EA4"], ["new", "\u8FDB\u884C\u4E2D"], ["overdue", "\u5DF2\u903E\u671F"], ["submitted", "\u5DF2\u63D0\u4EA4"], ["graded", "\u5DF2\u6279\u6539"], ["ignored", "\u5DF2\u5FFD\u7565"]]) + status(data) + `<div class="list">${rows.map((h) => `<div class="homework-list-row">${homeworkRow(h)}<button class="ignore-btn" data-ignore="${esc(h.id)}" title="${state.ignored.has(h.id) ? "\u6062\u590D" : "\u5FFD\u7565"}\u4F5C\u4E1A">${state.ignored.has(h.id) ? "\u6062\u590D" : "\u5FFD\u7565"}</button></div>`).join("") || (data.state !== "loading" ? empty("\u6CA1\u6709\u5339\u914D\u7684\u4F5C\u4E1A") : "")}</div>`;
+        const rows = currentRows().filter((h2) => matches(h2.title, name(h2.courseId))).filter((h2) => state.filter === "ignored" ? state.ignored.has(h2.id) : !state.ignored.has(h2.id)).filter((h2) => state.filter === "pending" ? pending(h2) : state.filter === "new" ? pending(h2) && !overdue(h2) : state.filter === "overdue" ? overdue(h2) : state.filter === "submitted" ? h2.submitted && !h2.graded : state.filter === "graded" ? h2.graded : true).sort((a2, b2) => Number(a2.submitted) - Number(b2.submitted) || Number(a2.graded) - Number(b2.graded) || time(a2.deadline) - time(b2.deadline));
+        html = prefix + heading(state.cid ? "\u8BFE\u7A0B\u4F5C\u4E1A" : "\u5168\u90E8\u4F5C\u4E1A", "\u6B63\u6587\u3001\u9644\u4EF6\u3001\u63D0\u4EA4\u548C\u6279\u6539\u7ED3\u679C\u90FD\u5728\u8FD9\u91CC\u3002", btn("export-calendar", icon("Calendar") + "\u5BFC\u51FA\u622A\u6B62\u65E5\u5386", 'class="button-link"')) + toolbar("\u641C\u7D22\u4F5C\u4E1A\u6216\u8BFE\u7A0B", [["all", "\u5168\u90E8"], ["pending", "\u672A\u63D0\u4EA4"], ["new", "\u8FDB\u884C\u4E2D"], ["overdue", "\u5DF2\u903E\u671F"], ["submitted", "\u5DF2\u63D0\u4EA4"], ["graded", "\u5DF2\u6279\u6539"], ["ignored", "\u5DF2\u5FFD\u7565"]]) + status(data) + `<div class="list">${rows.map((h2) => `<div class="homework-list-row">${homeworkRow(h2)}<button class="ignore-btn" data-ignore="${esc(h2.id)}" title="${state.ignored.has(h2.id) ? "\u6062\u590D" : "\u5FFD\u7565"}\u4F5C\u4E1A">${state.ignored.has(h2.id) ? "\u6062\u590D" : "\u5FFD\u7565"}</button></div>`).join("") || (data.state !== "loading" ? empty("\u6CA1\u6709\u5339\u914D\u7684\u4F5C\u4E1A") : "")}</div>`;
       } else if (state.view === "notices") {
-        const d = state.filter === "expired" ? state.expiredNotices : state.notices;
-        const rows = byCid(d.rows).filter((n) => matches(n.title, name(n.courseId))).filter((n) => state.filter === "unread" ? !n.hasRead : state.filter === "important" ? n.important : true).sort((a, b) => time(b.publishTime) - time(a.publishTime));
-        html = prefix + heading("\u8BFE\u7A0B\u901A\u77E5", "\u9605\u8BFB\u901A\u77E5\u6B63\u6587\u548C\u9644\u4EF6\u3002") + toolbar("\u641C\u7D22\u901A\u77E5\u6216\u8BFE\u7A0B", [["all", "\u5168\u90E8"], ["unread", "\u672A\u8BFB"], ["important", "\u91CD\u8981"], ["expired", "\u5DF2\u8FC7\u671F"]]) + status(d) + `<div class="list">${rows.map((n) => noticeRow(n)).join("") || (d.state !== "loading" ? empty("\u6CA1\u6709\u5339\u914D\u7684\u901A\u77E5") : "")}</div>`;
+        const d2 = state.filter === "expired" ? state.expiredNotices : state.notices;
+        const rows = byCid(d2.rows).filter((n2) => matches(n2.title, name(n2.courseId))).filter((n2) => state.filter === "unread" ? !n2.hasRead : state.filter === "important" ? n2.important : true).sort((a2, b2) => time(b2.publishTime) - time(a2.publishTime));
+        html = prefix + heading("\u8BFE\u7A0B\u901A\u77E5", "\u9605\u8BFB\u901A\u77E5\u6B63\u6587\u548C\u9644\u4EF6\u3002") + toolbar("\u641C\u7D22\u901A\u77E5\u6216\u8BFE\u7A0B", [["all", "\u5168\u90E8"], ["unread", "\u672A\u8BFB"], ["important", "\u91CD\u8981"], ["expired", "\u5DF2\u8FC7\u671F"]]) + status(d2) + `<div class="list">${rows.map((n2) => noticeRow(n2)).join("") || (d2.state !== "loading" ? empty("\u6CA1\u6709\u5339\u914D\u7684\u901A\u77E5") : "")}</div>`;
       } else if (state.view === "files") {
-        const d = state.files;
-        const rows = byCid(d.rows).filter((f) => matches(f.title, f.description, name(f.courseId))).filter((f) => state.filter === "pdf" ? f.fileType?.toLowerCase() === "pdf" : state.filter === "slides" ? /^(ppt|pptx)$/i.test(f.fileType || "") : true).sort((a, b) => time(b.uploadTime) - time(a.uploadTime));
-        html = prefix + heading("\u8BFE\u7A0B\u6587\u4EF6", "\u9884\u89C8\u3001\u4E0B\u8F7D\u5E76\u67E5\u627E\u8BFE\u7A0B\u8D44\u6599\u3002") + toolbar("\u641C\u7D22\u6587\u4EF6\u6216\u8BFE\u7A0B", [["all", "\u5168\u90E8"], ["pdf", "PDF"], ["slides", "\u6F14\u793A\u6587\u7A3F"]]) + status(d) + `<div class="list">${rows.map((f) => fileRow(f)).join("") || (d.state !== "loading" ? empty("\u6CA1\u6709\u5339\u914D\u7684\u6587\u4EF6") : "")}</div>`;
-      } else if (state.view === "native" && [state.homework, state.notices, state.files].some((d) => d.state === "loading")) {
+        const d2 = state.files;
+        visibleFiles = fileRows().sort((a2, b2) => time(b2.uploadTime) - time(a2.uploadTime));
+        html = prefix + heading("\u8BFE\u7A0B\u6587\u4EF6", "\u9884\u89C8\u3001\u4E0B\u8F7D\u5E76\u67E5\u627E\u8BFE\u7A0B\u8D44\u6599\u3002", zipButton()) + toolbar("\u641C\u7D22\u6587\u4EF6\u6216\u8BFE\u7A0B", [["all", "\u5168\u90E8"], ["pdf", "PDF"], ["slides", "\u6F14\u793A\u6587\u7A3F"]]) + status(d2) + `<div class="list">${selectionBar()}${visibleFiles.map(selectableFile).join("") || (d2.state !== "loading" ? empty("\u6CA1\u6709\u5339\u914D\u7684\u6587\u4EF6") : "")}</div>`;
+      } else if (state.view === "native" && [state.homework, state.notices, state.files].some((d2) => d2.state === "loading")) {
         html = prefix + loading("\u6B63\u5728\u6062\u590D\u8BFE\u7A0B\u670D\u52A1\u2026");
       } else if (state.view === "native") {
         html = prefix + `<div class="native-toolbar"><span>\u8BFE\u7A0B\u9875\u9762</span><button data-action="reload-native">${icon("Refresh")}\u91CD\u65B0\u52A0\u8F7D</button><a href="${esc(originalUrl(state.native))}" target="_blank" rel="noopener">\u5728\u72EC\u7ACB\u7A97\u53E3\u6253\u5F00 ${icon("External")}</a></div><div id="native-load-status">${loading("\u6B63\u5728\u8F7D\u5165\u5B66\u6821\u9875\u9762\u2026")}</div><iframe class="native-frame" id="native-frame" title="\u8BFE\u7A0B\u670D\u52A1"></iframe>`;
@@ -5765,6 +6123,7 @@
       const searchFocused = focused?.id === "search";
       const pos = searchFocused ? focused.selectionStart : null;
       body.innerHTML = html;
+      if (state.view === "files") syncSelection(false);
       if (state.view === "native") {
         const frame = $("#native-frame");
         if (frame) {
@@ -5795,9 +6154,9 @@
       }
     }
     function embedded(raw) {
-      const u = new URL(directUrl(raw));
-      u.searchParams.set("ntl", "embedded");
-      return u.href;
+      const u2 = new URL(directUrl(raw));
+      u2.searchParams.set("ntl", "embedded");
+      return u2.href;
     }
     const servicePaths = { info: "/f/wlxt/kc/v_kcxx_jskcxx/student/beforeXskcxx", questions: "/f/wlxt/bbs/bbs_kcdy/student/beforePageDyList", questionnaires: "/f/wlxt/kcwj/wlkc_wjb/student/beforePageList_wks", mail: "/f/wlxt/mail/yj_yjxxb/student/beforePageList", online: "/f/wlxt/zxkt/wlkc_zxktb/student/beforePageList", favorites: "/f/xt/wlkc_xsscb/student/mysc", notes: "/f/wlxt/xt/wlkc_xsbjb/student/mybz" };
     function service(kind) {
@@ -5832,13 +6191,15 @@
     function loadExpired() {
       if (state.expiredNotices.state === "loading" && !expiredLoading) {
         expiredLoading = true;
-        void collect((id) => client.getNotificationList(id, true), state.generation, (d) => {
-          state.expiredNotices = d;
+        void collect((id) => client.getNotificationList(id, true), state.generation, (d2) => {
+          state.expiredNotices = d2;
           expiredLoading = false;
         });
       }
     }
     async function loadCourses() {
+      selectedFiles.clear();
+      visibleFiles = [];
       const gen = ++state.generation;
       state.homework = fresh();
       state.notices = fresh();
@@ -5854,7 +6215,7 @@
         ready = true;
         render();
         if (state.view === "notices" && state.filter === "expired") loadExpired();
-        await Promise.all([collect((id) => client.getAllHomework([id]), gen, (d) => state.homework = d), collect((id) => client.getNotificationList(id), gen, (d) => state.notices = d), collect((id) => client.getFileList(id), gen, (d) => state.files = d)]);
+        await Promise.all([collect((id) => client.getAllHomework([id]), gen, (d2) => state.homework = d2), collect((id) => client.getNotificationList(id), gen, (d2) => state.notices = d2), collect((id) => client.getFileList(id), gen, (d2) => state.files = d2)]);
         if (pendingRoute) {
           pendingRoute = false;
           await deepDetail();
@@ -5866,11 +6227,11 @@
     async function deepDetail() {
       const cid = params.get("wlkcid"), hw = params.get("xszyid"), nid = params.get("id");
       if (hw && cid) {
-        const h = state.homework.rows.find((h2) => h2.id === hw && h2.courseId === cid);
-        if (h) void detail.hw(h);
+        const h2 = state.homework.rows.find((h3) => h3.id === hw && h3.courseId === cid);
+        if (h2) void detail.hw(h2);
       } else if (location.pathname.includes("beforeViewXs") && nid) {
-        const n = state.notices.rows.find((n2) => n2.id === nid);
-        if (n) void detail.notice(n);
+        const n2 = state.notices.rows.find((n3) => n3.id === nid);
+        if (n2) void detail.notice(n2);
       }
     }
     async function load() {
@@ -5884,7 +6245,7 @@
         state.semesters = Array.from(/* @__PURE__ */ new Set([current.id, ...semesters]));
         state.semester = state.semester || current.id;
         const select = $("#semester");
-        select.innerHTML = state.semesters.map((s) => `<option value="${esc(s)}" ${s === state.semester ? "selected" : ""}>${esc(s)}</option>`).join("");
+        select.innerHTML = state.semesters.map((s2) => `<option value="${esc(s2)}" ${s2 === state.semester ? "selected" : ""}>${esc(s2)}</option>`).join("");
         select.disabled = false;
         await loadCourses();
       } catch {
@@ -5896,20 +6257,20 @@
     }
     function exportCalendar() {
       const hw = byCid(state.homework.rows).filter(pending);
-      const format = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const format = (d2) => d2.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
       const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OneTHU//NextTHULearn//ZH"];
-      for (const h of hw) {
-        const deadline = parseLearnTime(h.deadline);
+      for (const h2 of hw) {
+        const deadline = parseLearnTime(h2.deadline);
         if (!deadline) continue;
-        lines.push("BEGIN:VEVENT", "UID:" + h.id + "@nextthulearn", "DTSTAMP:" + format(/* @__PURE__ */ new Date()), "DTSTART:" + format(deadline), "SUMMARY:" + h.title.replace(/[\r\n]/g, " ").replace(/[,;\\]/g, "\\$&"), "DESCRIPTION:" + name(h.courseId).replace(/[\r\n]/g, " ").replace(/[,;\\]/g, "\\$&"), "END:VEVENT");
+        lines.push("BEGIN:VEVENT", "UID:" + h2.id + "@nextthulearn", "DTSTAMP:" + format(/* @__PURE__ */ new Date()), "DTSTART:" + format(deadline), "SUMMARY:" + h2.title.replace(/[\r\n]/g, " ").replace(/[,;\\]/g, "\\$&"), "DESCRIPTION:" + name(h2.courseId).replace(/[\r\n]/g, " ").replace(/[,;\\]/g, "\\$&"), "END:VEVENT");
       }
       lines.push("END:VCALENDAR");
-      const u = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
-      const a = document.createElement("a");
-      a.href = u;
-      a.download = "\u7F51\u7EDC\u5B66\u5802\u4F5C\u4E1A\u622A\u6B62.ics";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(u), 1e3);
+      const u2 = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
+      const a2 = document.createElement("a");
+      a2.href = u2;
+      a2.download = "\u7F51\u7EDC\u5B66\u5802\u4F5C\u4E1A\u622A\u6B62.ics";
+      a2.click();
+      setTimeout(() => URL.revokeObjectURL(u2), 1e3);
     }
     root.addEventListener("input", (ev) => {
       const el = ev.target;
@@ -5920,6 +6281,16 @@
     });
     root.addEventListener("change", (ev) => {
       const el = ev.target;
+      if (el instanceof HTMLInputElement && (el.id === "select-visible" || el.hasAttribute("data-file-index"))) {
+        const boxes = el.id === "select-visible" ? Array.from(root.querySelectorAll("[data-file-index]")) : [el];
+        for (const box of boxes) {
+          const file = visibleFiles[Number(box.dataset.fileIndex)];
+          box.checked = el.checked;
+          if (box.checked) selectedFiles.add(file);
+          else selectedFiles.delete(file);
+        }
+        syncSelection();
+      }
       if (el.id === "resource-course") {
         state.resourceCid = el.value;
         render();
@@ -5953,16 +6324,16 @@
         render();
       }
       if (el.dataset.open === "homework") {
-        const h = state.homework.rows.find((h2) => h2.id === el.dataset.id);
-        if (h) void detail.hw(h);
+        const h2 = state.homework.rows.find((h3) => h3.id === el.dataset.id);
+        if (h2) void detail.hw(h2);
       }
       if (el.dataset.open === "notices") {
-        const n = [...state.notices.rows, ...state.expiredNotices.rows].find((n2) => n2.id === el.dataset.id);
-        if (n) void detail.notice(n);
+        const n2 = [...state.notices.rows, ...state.expiredNotices.rows].find((n3) => n3.id === el.dataset.id);
+        if (n2) void detail.notice(n2);
       }
       if (el.dataset.open === "files") {
-        const f = state.files.rows.find((f2) => f2.id === el.dataset.id && f2.courseId === el.dataset.cid);
-        if (f) detail.file(f);
+        const f2 = state.files.rows.find((f3) => f3.id === el.dataset.id && f3.courseId === el.dataset.cid);
+        if (f2) detail.file(f2);
       }
       if (el.dataset.courseTab) {
         const k = el.dataset.courseTab;
@@ -5987,6 +6358,13 @@
         host.dataset.theme = host.dataset.theme === "dark" ? "light" : "dark";
         localStorage.setItem("nextthulearn:theme", host.dataset.theme);
       }
+      if (el.dataset.action === "clear-selection") {
+        selectedFiles.clear();
+        root.querySelectorAll("[data-file-index]").forEach((box) => box.checked = false);
+        syncSelection();
+      }
+      if (el.dataset.action === "download-zip") void exportFiles();
+      if (el.dataset.action === "cancel-zip") fileBatch?.controller.abort();
       if (el.dataset.action === "export-calendar") exportCalendar();
       if (el.id === "refresh") void load();
     });
