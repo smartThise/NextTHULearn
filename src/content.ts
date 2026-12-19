@@ -1,4 +1,5 @@
-import { client, originalUrl, directUrl, resourceUrl } from './client.js';
+import { client, originalUrl, directUrl } from './client.js';
+import { downloadCourseZip } from './course-zip.js';
 import { esc as e, loading, empty, error, btn, nativeFrameCss } from './ui.js';
 import { details } from './details.js';
 import { parseLearnTime } from '../vendor/onethu/packages/core/src/learn/time.js';
@@ -43,6 +44,7 @@ async function start(){
   const name=(id:string)=>state.courses.find(c=>c.id===id)?.name||'课程';
   const course=()=>state.courses.find(c=>c.id===state.cid);
   function route(view:View,cid='',filter='all'){
+    if(view!=='files'||cid!==state.cid)selectedFiles.clear();
     state.view=view;state.cid=cid;state.resourceCid='';state.filter=filter;state.query='';nativeLoaded=false;nativeRetries=0;
     const hash=new URLSearchParams({view,...(cid?{course:cid}:{}),...(filter!=='all'?{filter}:{}),...(view==='native'?{native:state.native}:{})});history.replaceState(null,'','#'+hash);render();$('.content').scrollTop=0;if(view==='notices'&&filter==='expired')loadExpired();
   }
@@ -62,10 +64,86 @@ async function start(){
   const pending=(h:Homework)=>!h.submitted&&!state.ignored.has(h.id);
   const overdue=(h:Homework)=>pending(h)&&time(h.deadline)<Date.now();
   const currentRows=()=>byCid(state.homework.rows);
+  // Filters keep the same file objects until a new course load.
+  const selectedFiles = new Set<CourseFile>();
+  let visibleFiles: CourseFile[] = [];
+  let fileBatch: {controller: AbortController; current: number; total: number} | null = null;
+  function fileRows(filter = state.filter) {
+    return byCid(state.files.rows)
+      .filter(f => matches(f.title, f.description, name(f.courseId)))
+      .filter(f => filter === "pdf" ? /^pdf$/i.test(f.fileType || '') :
+        filter === "slides" ? /^pptx?$/i.test(f.fileType || '') : true);
+  }
+  function selectableFile(file: CourseFile, index: number) {
+    const label = e(`选择 ${file.title}（${name(file.courseId)}）`);
+    return `<div class="file-item"><label><input type="checkbox" data-file-index="${index}" aria-label="${label}" ${selectedFiles.has(file) ? "checked" : ""}></label>${fileRow(file)}</div>`;
+  }
+  function selectionBar() {
+    if (!visibleFiles.length && !selectedFiles.size) return "";
+    return `<div class="file-selection">
+      <label><input type="checkbox" id="select-visible" ${visibleFiles.length ? "" : "disabled"}>全选当前列表</label>
+      <span id="selection-summary" role="status"></span>
+      <button data-action="clear-selection" hidden>清空选择</button>
+    </div>`;
+  }
+  function syncSelection(updateButton = true) {
+    const all = $<HTMLInputElement>("#select-visible");
+    if (!all) return;
+    const count = visibleFiles.filter(file => selectedFiles.has(file)).length;
+    const hidden = selectedFiles.size - count;
+    all.checked = count > 0 && count === visibleFiles.length;
+    all.indeterminate = count > 0 && count < visibleFiles.length;
+    $("#selection-summary").textContent = selectedFiles.size
+      ? `已选 ${selectedFiles.size} 个` + (hidden ? `（含隐藏的 ${hidden} 个）` : "") : "";
+    $('[data-action="clear-selection"]').hidden = !selectedFiles.size;
+    if (updateButton && !fileBatch) $(".zip-action").outerHTML = zipButton();
+  }
+  function zipButton() {
+    if (fileBatch) {
+      return `<button class="button-link zip-action" data-action="cancel-zip"><span>打包中 ${fileBatch.current}/${fileBatch.total}</span> · 取消</button>`;
+    }
+    const total = selectedFiles.size || visibleFiles.length;
+    const label = selectedFiles.size ? "下载所选" : state.query || state.filter !== "all" ? "下载筛选结果" : "下载全部";
+    return `<button class="button-link primary zip-action" data-action="download-zip" title="${label}，打包为 ZIP" ${total ? "" : "disabled"}>${icon("Download")}${label}（${total}）</button>`;
+  }
+  async function exportFiles() {
+    if (fileBatch) return;
+    const files = selectedFiles.size ? [...selectedFiles] : visibleFiles;
+    if (!files.length) return;
+    const cid = selectedFiles.size
+      ? (files.every(f => f.courseId === files[0].courseId) ? files[0].courseId : "")
+      : state.cid || state.resourceCid;
+    const courseNames = new Map(state.courses.map(c => [c.id, c.name]));
+    const title = (cid ? name(cid) : state.semester) + "-课程文件";
+    const controller = new AbortController();
+    fileBatch = { controller, current: 0, total: files.length };
+    $(".zip-action").outerHTML = zipButton();
+    try {
+      const { count, failed } = await downloadCourseZip(files, {
+        title, signal: controller.signal,
+        folderFor: cid ? null : id => courseNames.get(id) || "课程",
+        progress(index) {
+          fileBatch.current = index;
+          const status = $(".zip-action span");
+          if (status) status.textContent = `打包中 ${index}/${files.length}`;
+        }
+      });
+      if (controller.signal.aborted) toast("已取消打包");
+      else if (!count) toast("未能下载文件，请检查网络和登录状态后重试");
+      else if (failed) toast(`已打包 ${count} 个文件，${failed} 个失败，详见压缩包内的清单`);
+      else toast(`已打包 ${count} 个文件，已发起下载`);
+    } catch {
+      toast(controller.signal.aborted ? "已取消打包" : "打包失败，请重试或分批下载");
+    } finally {
+      fileBatch = null;
+      const button = $(".zip-action");
+      if (button) button.outerHTML = zipButton();
+    }
+  }
   function filterCount(key:string):string {
     if(state.view==='homework'){if(state.homework.state==='loading')return '…';const all=byCid(state.homework.rows).filter(h=>matches(h.title,name(h.courseId)));const live=all.filter(h=>!state.ignored.has(h.id));const sets:Record<string,Homework[]>={all:live,pending:live.filter(pending),new:live.filter(h=>pending(h)&&!overdue(h)),overdue:live.filter(overdue),submitted:live.filter(h=>h.submitted&&!h.graded),graded:live.filter(h=>h.graded),ignored:all.filter(h=>state.ignored.has(h.id))};return String(sets[key]?.length??0);}
     if(state.view==='notices'){const d=key==='expired'?state.expiredNotices:state.notices;if(d.state==='loading')return '…';return String(byCid(d.rows).filter(n=>matches(n.title,name(n.courseId))).filter(n=>key==='unread'?!n.hasRead:key==='important'?n.important:true).length);}
-    if(state.view==='files'){if(state.files.state==='loading')return '…';return String(byCid(state.files.rows).filter(f=>matches(f.title,f.description,name(f.courseId))).filter(f=>key==='pdf'?f.fileType?.toLowerCase()==='pdf':key==='slides'?/^(ppt|pptx)$/i.test(f.fileType||''):true).length);}
+    if(state.view==='files')return state.files.state==='loading'?'…':String(fileRows(key).length);
     return '';
   }
   function toolbar(ph:string,filters:Array<[string,string]>=[]){return `<div class="toolbar"><div class="search"><span>${icon('Search')}</span><input id="search" aria-label="${ph}" placeholder="${ph}" value="${e(state.query)}"></div>${!state.cid&&['homework','notices','files'].includes(state.view)?`<select id="resource-course" aria-label="筛选课程"><option value="">全部课程</option>${state.courses.map(c=>`<option value="${e(c.id)}" ${c.id===state.resourceCid?'selected':''}>${e(c.name)}</option>`).join('')}</select>`:''}${filters.length?`<div class="segments">${filters.map(([k,v])=>`<button data-filter="${k}" class="${state.filter===k?'selected':''}">${v}<span class="filter-count">${filterCount(k)}</span></button>`).join('')}</div>`:''}</div>`;}
@@ -99,11 +177,18 @@ async function start(){
       const data=state.homework;const rows=currentRows().filter(h=>matches(h.title,name(h.courseId))).filter(h=>state.filter==='ignored'?state.ignored.has(h.id):!state.ignored.has(h.id)).filter(h=>state.filter==='pending'?pending(h):state.filter==='new'?pending(h)&&!overdue(h):state.filter==='overdue'?overdue(h):state.filter==='submitted'?h.submitted&&!h.graded:state.filter==='graded'?h.graded:true).sort((a,b)=>Number(a.submitted)-Number(b.submitted)||Number(a.graded)-Number(b.graded)||time(a.deadline)-time(b.deadline));
       html=prefix+heading(state.cid?'课程作业':'全部作业','正文、附件、提交和批改结果都在这里。',btn('export-calendar',icon('Calendar')+'导出截止日历','class="button-link"'))+toolbar('搜索作业或课程',[['all','全部'],['pending','未提交'],['new','进行中'],['overdue','已逾期'],['submitted','已提交'],['graded','已批改'],['ignored','已忽略']])+status(data)+`<div class="list">${rows.map(h=>`<div class="homework-list-row">${homeworkRow(h)}<button class="ignore-btn" data-ignore="${e(h.id)}" title="${state.ignored.has(h.id)?'恢复':'忽略'}作业">${state.ignored.has(h.id)?'恢复':'忽略'}</button></div>`).join('')||(data.state!=='loading'?empty('没有匹配的作业'):'')}</div>`;
     }else if(state.view==='notices'){const d=state.filter==='expired'?state.expiredNotices:state.notices;const rows=byCid(d.rows).filter(n=>matches(n.title,name(n.courseId))).filter(n=>state.filter==='unread'?!n.hasRead:state.filter==='important'?n.important:true).sort((a,b)=>time(b.publishTime)-time(a.publishTime));html=prefix+heading('课程通知','阅读通知正文和附件。')+toolbar('搜索通知或课程',[['all','全部'],['unread','未读'],['important','重要'],['expired','已过期']])+status(d)+`<div class="list">${rows.map(n=>noticeRow(n)).join('')||(d.state!=='loading'?empty('没有匹配的通知'):'')}</div>`;}
-    else if(state.view==='files'){const d=state.files;const rows=byCid(d.rows).filter(f=>matches(f.title,f.description,name(f.courseId))).filter(f=>state.filter==='pdf'?f.fileType?.toLowerCase()==='pdf':state.filter==='slides'?/^(ppt|pptx)$/i.test(f.fileType||''):true).sort((a,b)=>time(b.uploadTime)-time(a.uploadTime));html=prefix+heading('课程文件','预览、下载并查找课程资料。')+toolbar('搜索文件或课程',[['all','全部'],['pdf','PDF'],['slides','演示文稿']])+status(d)+`<div class="list">${rows.map(f=>fileRow(f)).join('')||(d.state!=='loading'?empty('没有匹配的文件'):'')}</div>`;}
+    else if(state.view==='files'){
+      const d=state.files;
+      visibleFiles=fileRows().sort((a,b)=>time(b.uploadTime)-time(a.uploadTime));
+      html=prefix+heading('课程文件','预览、下载并查找课程资料。',zipButton())
+        +toolbar('搜索文件或课程',[['all','全部'],['pdf','PDF'],['slides','演示文稿']])+status(d)
+        +`<div class="list">${selectionBar()}${visibleFiles.map(selectableFile).join('')||(d.state!=='loading'?empty('没有匹配的文件'):'')}</div>`;
+    }
     else if(state.view==='native'&&[state.homework,state.notices,state.files].some(d=>d.state==='loading')){html=prefix+loading('正在恢复课程服务…');}
     else if(state.view==='native'){html=prefix+`<div class="native-toolbar"><span>课程页面</span><button data-action="reload-native">${icon('Refresh')}重新加载</button><a href="${e(originalUrl(state.native))}" target="_blank" rel="noopener">在独立窗口打开 ${icon('External')}</a></div><div id="native-load-status">${loading('正在载入学校页面…')}</div><iframe class="native-frame" id="native-frame" title="课程服务"></iframe>`;nativeLoaded=true;}
     const focused=root.activeElement as HTMLInputElement;const searchFocused=focused?.id==='search';const pos=searchFocused?focused.selectionStart:null;
     body.innerHTML=html;
+    if(state.view==='files')syncSelection(false);
     if(state.view==='native'){const frame=$<HTMLIFrameElement>('#native-frame');if(frame){const feedback=$('#native-load-status');const loaded=()=>!!frame.contentDocument?.body?.childElementCount;frame.addEventListener('load',()=>{if(loaded()&&feedback)feedback.hidden=true;});frame.src=embedded(state.native);setTimeout(()=>{if(!frame.isConnected)return;if(loaded()){if(feedback)feedback.hidden=true;}else if(nativeRetries<1){nativeRetries++;nativeLoaded=false;render();}else if(feedback){feedback.innerHTML=error('学校页面未能载入，请点击重新加载，或在独立窗口打开。');}},2500);}}
     if(searchFocused){const next=$<HTMLInputElement>('#search');next?.focus();if(pos!==null)next?.setSelectionRange(pos,pos);}
   }
@@ -112,12 +197,27 @@ async function start(){
   function service(kind:string){if(!state.cid)return;if(kind==='forum')void detail.threads(state.cid);else if(kind==='groups')void detail.groups(state.cid);else if(servicePaths[kind]){state.native=servicePaths[kind]+'?wlkcid='+encodeURIComponent(state.cid);route('native',state.cid);}}
   async function collect<T>(fn:(id:string)=>Promise<T[]>,gen:number,apply:(d:Data<T>)=>void){const rows:T[]=[];const failed:string[]=[];const ids=state.courses.map(c=>c.id);let cursor=0;async function worker(){while(cursor<ids.length&&gen===state.generation){const cid=ids[cursor++]!;try{rows.push(...await fn(cid));}catch{failed.push(cid);}}}await Promise.all(Array.from({length:Math.min(3,ids.length)},worker));if(gen!==state.generation)return;apply({state:failed.length?'error':'ready',rows,failed});render();}
   function loadExpired(){if(state.expiredNotices.state==='loading'&&!expiredLoading){expiredLoading=true;void collect(id=>client.getNotificationList(id,true),state.generation,d=>{state.expiredNotices=d;expiredLoading=false;});}}
-  async function loadCourses(){const gen=++state.generation;state.homework=fresh();state.notices=fresh();state.expiredNotices=fresh();expiredLoading=false;state.files=fresh();nativeLoaded=false;nativeRetries=0;try{const cs=await client.getCourseList(state.semester);if(gen!==state.generation)return;state.courses=cs;ready=true;render();if(state.view==='notices'&&state.filter==='expired')loadExpired();await Promise.all([collect(id=>client.getAllHomework([id]),gen,d=>state.homework=d),collect(id=>client.getNotificationList(id),gen,d=>state.notices=d),collect(id=>client.getFileList(id),gen,d=>state.files=d)]);if(pendingRoute){pendingRoute=false;await deepDetail();}}catch{if(gen===state.generation)body.innerHTML=error('课程读取失败，请刷新重试。');}}
+  async function loadCourses(){
+    selectedFiles.clear();
+    visibleFiles=[];
+    const gen=++state.generation;state.homework=fresh();state.notices=fresh();state.expiredNotices=fresh();expiredLoading=false;state.files=fresh();nativeLoaded=false;nativeRetries=0;try{const cs=await client.getCourseList(state.semester);if(gen!==state.generation)return;state.courses=cs;ready=true;render();if(state.view==='notices'&&state.filter==='expired')loadExpired();await Promise.all([collect(id=>client.getAllHomework([id]),gen,d=>state.homework=d),collect(id=>client.getNotificationList(id),gen,d=>state.notices=d),collect(id=>client.getFileList(id),gen,d=>state.files=d)]);if(pendingRoute){pendingRoute=false;await deepDetail();}}catch{if(gen===state.generation)body.innerHTML=error('课程读取失败，请刷新重试。');}}
   async function deepDetail(){const cid=params.get('wlkcid'),hw=params.get('xszyid'),nid=params.get('id');if(hw&&cid){const h=state.homework.rows.find(h=>h.id===hw&&h.courseId===cid);if(h)void detail.hw(h);}else if(location.pathname.includes('beforeViewXs')&&nid){const n=state.notices.rows.find(n=>n.id===nid);if(n)void detail.notice(n);}}
   async function load(){if(busy)return;busy=true;$('#refresh').setAttribute('disabled','');body.innerHTML=loading('正在连接网络学堂…');try{if(!await client.resume())throw 0;const [current,semesters]=await Promise.all([client.getCurrentSemester(),client.getSemesterIdList()]);state.semesters=Array.from(new Set([current.id,...semesters]));state.semester=state.semester||current.id;const select=$<HTMLSelectElement>('#semester');select.innerHTML=state.semesters.map(s=>`<option value="${e(s)}" ${s===state.semester?'selected':''}>${e(s)}</option>`).join('');select.disabled=false;await loadCourses();}catch{body.innerHTML=error('登录状态失效或网络不可用，请先在原网站登录。')+`<a class="action" href="${e(originalUrl(location.href))}">打开原版网站</a>`;}finally{busy=false;$('#refresh').removeAttribute('disabled');}}
   function exportCalendar(){const hw=byCid(state.homework.rows).filter(pending);const format=(d:Date)=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OneTHU//NextTHULearn//ZH'];for(const h of hw){const deadline=parseLearnTime(h.deadline);if(!deadline)continue;lines.push('BEGIN:VEVENT','UID:'+h.id+'@nextthulearn','DTSTAMP:'+format(new Date()),'DTSTART:'+format(deadline),'SUMMARY:'+h.title.replace(/[\r\n]/g,' ').replace(/[,;\\]/g,'\\$&'),'DESCRIPTION:'+name(h.courseId).replace(/[\r\n]/g,' ').replace(/[,;\\]/g,'\\$&'),'END:VEVENT');}lines.push('END:VCALENDAR');const u=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='网络学堂作业截止.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
   root.addEventListener('input',ev=>{const el=ev.target as HTMLInputElement;if(el.id==='search'){state.query=el.value;render();}});
-  root.addEventListener('change',ev=>{const el=ev.target as HTMLSelectElement;if(el.id==='resource-course'){state.resourceCid=el.value;render();}if(el.id==='semester'){state.semester=el.value;state.cid='';state.view='dashboard';pendingRoute=false;void loadCourses();}});
+  root.addEventListener('change',ev=>{
+    const el=ev.target as HTMLSelectElement|HTMLInputElement;
+    if(el instanceof HTMLInputElement && (el.id==='select-visible'||el.hasAttribute('data-file-index'))){
+      const boxes=el.id==='select-visible'?Array.from(root.querySelectorAll<HTMLInputElement>('[data-file-index]')):[el];
+      for(const box of boxes){
+        const file=visibleFiles[Number(box.dataset.fileIndex)];
+        box.checked=el.checked;
+        if(box.checked)selectedFiles.add(file);
+        else selectedFiles.delete(file);
+      }
+      syncSelection();
+    }
+    if(el.id==='resource-course'){state.resourceCid=el.value;render();}if(el.id==='semester'){state.semester=el.value;state.cid='';state.view='dashboard';pendingRoute=false;void loadCourses();}});
   root.addEventListener('click',ev=>{const el=(ev.target as Element).closest('button,[data-open]') as HTMLElement|null;if(!el)return;
     if(el.dataset.view)route(el.dataset.view as View,'',el.dataset.view==='homework'?'pending':'all');
     if(el.dataset.section)route(el.dataset.section as View,el.dataset.cid??state.cid,el.dataset.summaryFilter||'all');
@@ -135,6 +235,13 @@ async function start(){
     if(el.dataset.action==='groups'&&el.dataset.cid)void detail.groups(el.dataset.cid);
     if(el.dataset.action==='close-detail')close();
     if(el.dataset.action==='toggle-theme'){host.dataset.theme=host.dataset.theme==='dark'?'light':'dark';localStorage.setItem('nextthulearn:theme',host.dataset.theme);}
+    if(el.dataset.action==='clear-selection'){
+      selectedFiles.clear();
+      root.querySelectorAll<HTMLInputElement>('[data-file-index]').forEach(box=>box.checked=false);
+      syncSelection();
+    }
+    if(el.dataset.action==='download-zip')void exportFiles();
+    if(el.dataset.action==='cancel-zip')fileBatch?.controller.abort();
     if(el.dataset.action==='export-calendar')exportCalendar();
     if(el.id==='refresh')void load();
   });

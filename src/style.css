@@ -809,6 +809,56 @@ h1 {
 .course-actions .icon { width: 13px; height: 13px; }
 
 /* ── Lists, Rows & Razor-Sharp Straight Accent Bars (Zero Curved Parentheses!) ── */
+/* Course file selection and ZIP download */
+.page-head:has(.zip-action) { flex-wrap: wrap; gap: 12px; }
+.zip-action { min-height: 38px; white-space: nowrap; }
+.zip-action .icon { width: 16px; height: 16px; }
+.zip-action:disabled { cursor: default; }
+.zip-action span { font-variant-numeric: tabular-nums; }
+.file-selection, .file-item {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+.file-selection {
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 44px;
+  padding-right: 14px;
+  gap: 0 12px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.file-selection label { color: var(--ink); font-weight: 600; }
+.file-selection label, .file-item label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  min-height: 42px;
+}
+.file-selection input, .file-item input {
+  width: 16px;
+  height: 16px;
+  margin: 0 12px 0 16px;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.file-selection button {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.file-selection button:hover { text-decoration: underline; }
+.file-item:last-child { border: 0; }
+.file-item .row { flex: 1; min-width: 0; padding-left: 0; }
+.file-item:has(:checked) { background: var(--well); }
+@media (max-width: 520px) {
+  .file-selection { gap: 0 7px; padding-right: 10px; }
+  .file-selection input, .file-item input { margin: 0 10px; }
+  .file-item .row-icon { display: none; }
+}
+
 .list {
   background: var(--surface);
   border: 1px solid var(--line);
